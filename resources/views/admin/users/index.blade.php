@@ -10,10 +10,24 @@
             <h1 class="text-xl font-bold text-slate-900 tracking-tight">Quản lý tài khoản</h1>
             <p class="text-xs text-slate-500 mt-0.5">Danh sách tài khoản giảng viên và sinh viên trong toàn hệ thống</p>
         </div>
-        <div class="flex items-center gap-2">
-            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
+        <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-1.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
                 Tổng cộng: <strong class="ml-1 text-slate-900">{{ $users->total() }}</strong>
             </span>
+            <a href="{{ route('admin.users.create', ['role' => 'student']) }}"
+               class="inline-flex items-center h-9 px-3.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-md shadow-xs transition-colors">
+                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                Thêm Sinh viên
+            </a>
+            <a href="{{ route('admin.users.create', ['role' => 'teacher']) }}"
+               class="inline-flex items-center h-9 px-3.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold rounded-md shadow-xs transition-colors">
+                <svg class="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                Thêm Giảng viên
+            </a>
         </div>
     </div>
 
@@ -80,6 +94,20 @@
         </div>
     @endif
 
+    @if(session('error'))
+        <div class="p-3.5 rounded-md bg-rose-50 border border-rose-200 text-rose-700 text-sm flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span>{{ session('error') }}</span>
+            </div>
+            <button type="button" onclick="this.parentElement.remove()" class="text-rose-500 hover:text-rose-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+    @endif
+
     <!-- Users Table -->
     <div class="bg-white border border-slate-200 rounded-lg overflow-hidden">
         <div class="overflow-x-auto">
@@ -93,6 +121,7 @@
                         <th class="py-3 px-4">Face ID (AI)</th>
                         <th class="py-3 px-4">Trạng thái</th>
                         <th class="py-3 px-4">Ngày tạo</th>
+                        <th class="py-3 px-4 text-right">Thao tác</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 text-sm">
@@ -213,10 +242,20 @@
                             <td class="py-3 px-4 text-slate-500 text-xs font-mono">
                                 {{ $user->created_at ? $user->created_at->format('d/m/Y H:i') : '-' }}
                             </td>
+
+                            <!-- Actions -->
+                            <td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
+                                <a href="{{ route('admin.users.edit', $user) }}" class="text-blue-600 hover:text-blue-800 font-medium text-xs">Sửa</a>
+                                <form action="{{ route('admin.users.destroy', $user) }}" method="POST" class="inline" onsubmit="return confirm('Bạn có chắc chắn muốn xóa tài khoản {{ addslashes($user->name) }}?');">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="text-rose-600 hover:text-rose-800 font-medium text-xs">Xóa</button>
+                                </form>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="py-12 px-4 text-center">
+                            <td colspan="8" class="py-12 px-4 text-center">
                                 <div class="max-w-xs mx-auto text-center">
                                     <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
                                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>

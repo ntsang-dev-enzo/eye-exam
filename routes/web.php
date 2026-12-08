@@ -34,6 +34,11 @@ Route::middleware('auth')->group(function () {
 
         // User Account Management
         Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+        Route::get('/users/tao-moi', [AdminUserController::class, 'create'])->name('users.create');
+        Route::post('/users', [AdminUserController::class, 'store'])->name('users.store');
+        Route::get('/users/{user}/sua', [AdminUserController::class, 'edit'])->name('users.edit');
+        Route::put('/users/{user}', [AdminUserController::class, 'update'])->name('users.update');
+        Route::delete('/users/{user}', [AdminUserController::class, 'destroy'])->name('users.destroy');
         Route::post('/users/{user}/reset-face', [AdminUserController::class, 'resetFaceId'])->name('users.reset-face');
         Route::post('/users/{user}/avatar', [AdminUserController::class, 'updateAvatar'])->name('users.update-avatar');
         Route::delete('/users/{user}/avatar', [AdminUserController::class, 'deleteAvatar'])->name('users.delete-avatar');
