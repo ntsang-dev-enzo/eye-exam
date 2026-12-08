@@ -21,8 +21,8 @@
             </p>
         </div>
 
-        <!-- Right: 3 Prominent Stat Cards (Tín chỉ tích lũy, Tín chỉ đang học, GPA) -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4 shrink-0 w-full lg:w-auto">
+        <!-- Right: 2 Prominent Stat Cards (Tín chỉ tích lũy, Tín chỉ đang học) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 shrink-0 w-full lg:w-auto">
             
             <!-- Card 1: Số tín chỉ đã tích lũy -->
             <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-4.5 border border-slate-200/80 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-md hover:border-blue-200 transition-all duration-200 flex items-center gap-3.5 min-w-[200px] group">
@@ -62,25 +62,6 @@
                     <span class="text-[11px] font-semibold text-emerald-600 mt-0.5 inline-flex items-center gap-1">
                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                         Kỳ hiện tại
-                    </span>
-                </div>
-            </div>
-
-            <!-- Card 3: GPA tích lũy -->
-            <div class="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-4.5 border border-slate-200/80 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-md hover:border-blue-200 transition-all duration-200 flex items-center gap-3.5 min-w-[175px] group">
-                <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 border border-blue-100 flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 group-hover:bg-blue-600 group-hover:text-white transition-all duration-200">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
-                    </svg>
-                </div>
-                <div class="flex-1 min-w-0">
-                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block mb-0.5">GPA tích lũy</span>
-                    <div class="flex items-baseline gap-1">
-                        <span class="text-lg sm:text-xl font-black text-[#0a2540] font-mono">{{ number_format($gpa ?? 3.65, 2) }}</span>
-                        <span class="text-xs font-bold text-slate-400 font-mono">/ 4.0</span>
-                    </div>
-                    <span class="inline-flex items-center px-2 py-0.2 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-100 mt-0.5">
-                        Xếp loại Giỏi
                     </span>
                 </div>
             </div>

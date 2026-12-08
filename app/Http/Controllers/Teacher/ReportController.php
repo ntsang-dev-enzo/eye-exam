@@ -408,7 +408,16 @@ class ReportController extends Controller
      */
     public function exportCsv(Request $request)
     {
+        $teacherId = auth()->id();
+        $homeroomClassIds = SchoolClass::where('teacher_id', $teacherId)->pluck('id')->toArray();
+        $subjectClassIds = DB::table('class_subject_teacher')->where('teacher_id', $teacherId)->pluck('class_id')->toArray();
+        $allowedClassIds = array_values(array_unique(array_merge($homeroomClassIds, $subjectClassIds)));
+
         $classId = $request->input('class_id');
+        if (!in_array((int) $classId, $allowedClassIds, true)) {
+            abort(403, 'Bạn không có quyền xuất báo cáo lớp học này.');
+        }
+
         $class = SchoolClass::with('students')->findOrFail($classId);
 
         $exams = Exam::whereHas('assignments', function ($q) use ($classId) {

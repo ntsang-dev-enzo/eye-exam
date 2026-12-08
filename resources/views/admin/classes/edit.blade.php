@@ -9,7 +9,12 @@
             <h1 class="text-xl font-bold text-slate-900 tracking-tight">Chỉnh sửa Lớp học phần</h1>
             <p class="text-sm text-slate-500 mt-0.5">Cập nhật: {{ $class->name }} ({{ $class->code }})</p>
         </div>
-        <a href="{{ route('admin.classes.index') }}" class="text-sm text-slate-600 hover:text-slate-900">Quay lại</a>
+        <div class="flex items-center gap-3">
+            <a href="{{ route('admin.classes.show', $class) }}" class="px-3 py-1.5 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 rounded-md text-xs font-semibold transition-colors">
+                + Quản lý / Thêm sinh viên
+            </a>
+            <a href="{{ route('admin.classes.index') }}" class="text-sm text-slate-600 hover:text-slate-900">Quay lại</a>
+        </div>
     </div>
 
     @if($errors->any())

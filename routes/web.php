@@ -168,13 +168,9 @@ Route::middleware('auth')->group(function () {
         Route::get('/tai-lieu/{document}/xem', [TeacherDocumentController::class, 'view'])->name('documents.view');
         Route::get('/tai-lieu/{document}/tai-ve', [TeacherDocumentController::class, 'download'])->name('documents.download');
 
-        // Chuyển hướng trang báo cáo thống kê cũ sang Quản lý kỳ thi
-        Route::get('/bao-cao-thong-ke', function () {
-            return redirect()->route('teacher.exams.index');
-        })->name('reports.index');
-        Route::get('/bao-cao-thong-ke/xuat-csv', function () {
-            return redirect()->route('teacher.exams.index');
-        })->name('reports.export');
+        // Báo cáo thống kê giảng viên
+        Route::get('/bao-cao-thong-ke', [TeacherReportController::class, 'index'])->name('reports.index');
+        Route::get('/bao-cao-thong-ke/xuat-csv', [TeacherReportController::class, 'exportCsv'])->name('reports.export');
     });
 
     // Student routes (Protected by role:student)

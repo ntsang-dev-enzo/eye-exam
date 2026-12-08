@@ -158,9 +158,10 @@
                                 @php
                                     $isFull = $class->students_count >= $class->max_students;
                                 @endphp
-                                <span class="text-xs font-mono font-semibold {{ $isFull ? 'text-rose-600' : 'text-slate-700' }}">
+                                <a href="{{ route('admin.classes.show', $class) }}" title="Xem và thêm sinh viên vào lớp"
+                                   class="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-semibold hover:underline {{ $isFull ? 'text-rose-600 bg-rose-50' : 'text-slate-700 bg-slate-100 hover:bg-blue-50 hover:text-blue-700' }}">
                                     {{ $class->students_count }} / {{ $class->max_students }}
-                                </span>
+                                </a>
                             </td>
                             <td class="py-3 px-4 text-center">
                                 @if($class->status === 'open')
@@ -180,7 +181,10 @@
                                     </span>
                                 @endif
                             </td>
-                            <td class="py-3 px-4 text-right space-x-2">
+                            <td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
+                                <a href="{{ route('admin.classes.show', $class) }}" class="inline-flex items-center px-2 py-1 rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-medium text-xs transition-colors">
+                                    + Sinh viên
+                                </a>
                                 <a href="{{ route('admin.classes.edit', $class) }}" class="text-blue-600 hover:text-blue-800 font-medium text-xs">Sửa</a>
                                 <form action="{{ route('admin.classes.destroy', $class) }}" method="POST" class="inline" onsubmit="return confirm('Bạn có chắc muốn xóa lớp học phần này?');">
                                     @csrf

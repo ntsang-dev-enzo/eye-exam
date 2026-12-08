@@ -20,9 +20,14 @@ class ClassEnrollmentController extends Controller
             // Lock dòng để đảm bảo tính đúng đắn khi nhiều request đồng thời
             $lockedClass = SchoolClass::where('id', $class->id)->lockForUpdate()->first();
 
-            $currentCount = $lockedClass->students()->count();
-            $newStudentIds = $request->student_ids;
+            $existingIds = $lockedClass->students()->pluck('users.id')->toArray();
+            $currentCount = count($existingIds);
+            $newStudentIds = array_values(array_diff(array_unique($request->student_ids), $existingIds));
             $newCount = count($newStudentIds);
+
+            if ($newCount === 0) {
+                return back()->with('info', 'Các sinh viên đã chọn đều đã có trong lớp học phần.');
+            }
 
             if ($currentCount + $newCount > $lockedClass->max_students) {
                 return back()->with('error', "Không thể ghi danh: Tổng số sinh viên sau khi thêm (" . ($currentCount + $newCount) . ") sẽ vượt quá sĩ số tối đa của lớp ({$lockedClass->max_students}).");

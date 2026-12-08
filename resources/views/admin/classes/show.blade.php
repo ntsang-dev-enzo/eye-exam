@@ -40,6 +40,26 @@
         </div>
     @endif
 
+    @if(session('info'))
+        <div class="p-3.5 bg-blue-50 border border-blue-200 rounded-md flex items-center justify-between text-blue-800 text-sm font-medium">
+            <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                <span>{{ session('info') }}</span>
+            </div>
+            <button onclick="this.parentElement.remove()" class="text-blue-500 hover:text-blue-700">&times;</button>
+        </div>
+    @endif
+
+    @if($errors->any())
+        <div class="p-3.5 bg-rose-50 border border-rose-200 rounded-md text-rose-800 text-sm">
+            <ul class="list-disc pl-5 space-y-1">
+                @foreach($errors->all() as $err)
+                    <li>{{ $err }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
     <!-- Thông tin tổng quan lớp -->
     <div class="bg-white rounded-lg border border-slate-200 p-4 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
         <div>
@@ -123,28 +143,65 @@
         <div class="space-y-6">
             <!-- Ghi danh sinh viên thủ công -->
             <div class="bg-white rounded-lg border border-slate-200 p-4 space-y-4">
-                <h3 class="font-bold text-slate-900 text-sm">Thêm sinh viên vào lớp</h3>
-                
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-slate-900 text-sm">Thêm sinh viên vào lớp</h3>
+                    <span class="text-[11px] font-medium text-slate-500">Còn trống {{ max(0, $class->max_students - $class->students->count()) }} chỗ</span>
+                </div>
+
                 @if($class->students->count() >= $class->max_students)
                     <div class="p-3 bg-amber-50 border border-amber-200 rounded text-amber-800 text-xs">
                         Lớp học phần này đã đạt sĩ số tối đa ({{ $class->max_students }}). Vui lòng nâng sĩ số tối đa nếu muốn thêm tiếp.
                     </div>
+                @elseif($availableStudents->isEmpty())
+                    <div class="p-3 bg-slate-50 border border-slate-200 rounded text-slate-500 text-xs text-center">
+                        Tất cả sinh viên đang hoạt động đều đã có trong lớp này.
+                    </div>
                 @else
-                    <form action="{{ route('admin.classes.enroll', $class) }}" method="POST" class="space-y-3">
+                    <form action="{{ route('admin.classes.enroll', $class) }}" method="POST" class="space-y-3"
+                          x-data="studentPicker({{ $availableStudents->map(fn($s) => ['id' => $s->id, 'code' => $s->code ?? '', 'name' => $s->name, 'email' => $s->email])->values()->toJson() }})">
                         @csrf
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Chọn sinh viên khả dụng</label>
-                            <select name="student_ids[]" multiple size="6" required class="w-full p-2 border border-slate-200 rounded-md text-xs bg-white focus:border-blue-600 focus:outline-none">
-                                @forelse($availableStudents as $st)
-                                    <option value="{{ $st->id }}">{{ $st->code }} - {{ $st->name }} ({{ $st->email }})</option>
-                                @empty
-                                    <option value="" disabled>Tất cả sinh viên đều đã có trong lớp</option>
-                                @endforelse
-                            </select>
-                            <p class="text-[11px] text-slate-400 mt-1">Giữ Ctrl / Cmd để chọn nhiều sinh viên cùng lúc.</p>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Tìm và chọn sinh viên</label>
+                            <input type="text" x-model="search" placeholder="Tìm theo mã SV, họ tên, email..."
+                                   class="w-full h-9 px-3 border border-slate-200 rounded-md text-xs bg-white focus:border-blue-600 focus:outline-none">
                         </div>
-                        <button type="submit" class="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-md shadow-xs transition-colors">
-                            Ghi danh vào lớp
+
+                        <div class="flex items-center justify-between text-[11px]">
+                            <div class="flex items-center gap-2">
+                                <button type="button" @click="selectFiltered()" class="text-blue-600 hover:underline font-semibold">Chọn tất cả</button>
+                                <span class="text-slate-300">•</span>
+                                <button type="button" @click="clearSelection()" class="text-slate-500 hover:underline">Bỏ chọn</button>
+                            </div>
+                            <span class="text-slate-600">Đã chọn: <strong class="text-blue-600" x-text="selected.length"></strong></span>
+                        </div>
+
+                        <div class="max-h-60 overflow-y-auto border border-slate-200 rounded-md divide-y divide-slate-100 bg-slate-50/40">
+                            <template x-for="st in filteredStudents" :key="st.id">
+                                <label class="flex items-start gap-2.5 px-3 py-2 hover:bg-blue-50/60 cursor-pointer text-xs select-none">
+                                    <input type="checkbox" :value="String(st.id)" x-model="selected"
+                                           class="mt-0.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="font-semibold text-slate-800 truncate">
+                                            <span class="font-mono text-blue-700" x-text="st.code ? st.code + ' - ' : ''"></span>
+                                            <span x-text="st.name"></span>
+                                        </div>
+                                        <div class="text-[11px] text-slate-500 truncate" x-text="st.email"></div>
+                                    </div>
+                                </label>
+                            </template>
+                            <div x-show="filteredStudents.length === 0" class="py-4 text-center text-xs text-slate-400">
+                                Không tìm thấy sinh viên phù hợp.
+                            </div>
+                        </div>
+
+                        <template x-for="id in selected" :key="'selected-' + id">
+                            <input type="hidden" name="student_ids[]" :value="id">
+                        </template>
+
+                        <button type="submit" :disabled="selected.length === 0"
+                                :class="selected.length === 0 ? 'bg-slate-300 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-700'"
+                                class="w-full py-2 text-white text-xs font-medium rounded-md shadow-xs transition-colors">
+                            Ghi danh vào lớp (<span x-text="selected.length"></span>)
                         </button>
                     </form>
                 @endif
@@ -174,4 +231,31 @@
         </div>
     </div>
 </div>
+
+<script>
+function studentPicker(students) {
+    return {
+        students: students,
+        search: '',
+        selected: [],
+        get filteredStudents() {
+            const q = this.search.trim().toLowerCase();
+            if (!q) return this.students;
+            return this.students.filter(s =>
+                (s.code && s.code.toLowerCase().includes(q)) ||
+                (s.name && s.name.toLowerCase().includes(q)) ||
+                (s.email && s.email.toLowerCase().includes(q))
+            );
+        },
+        selectFiltered() {
+            const ids = new Set(this.selected);
+            this.filteredStudents.forEach(s => ids.add(String(s.id)));
+            this.selected = Array.from(ids);
+        },
+        clearSelection() {
+            this.selected = [];
+        }
+    };
+}
+</script>
 @endsection
