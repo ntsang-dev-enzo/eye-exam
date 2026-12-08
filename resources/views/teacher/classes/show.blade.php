@@ -153,6 +153,38 @@
         @endif
     </div>
 
+    <!-- Đề thi đã giao & Xem bảng điểm lớp -->
+    @if(isset($classExams) && $classExams->isNotEmpty())
+        <div class="bg-white/80 backdrop-blur-sm rounded-3xl border border-blue-100 shadow-[0_10px_35px_-10px_rgba(59,130,246,0.08)] p-6 sm:p-8 space-y-4">
+            <div class="flex items-center justify-between border-b border-blue-50 pb-4">
+                <div>
+                    <h3 class="text-lg font-extrabold text-[#0a2540] tracking-tight">Đề thi của lớp & Xem điểm</h3>
+                    <p class="text-xs text-slate-400 font-medium">Bấm vào từng đề thi để xem bảng điểm riêng của lớp {{ $class->name }}</p>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-100 font-mono">
+                    {{ $classExams->count() }} đề thi
+                </span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                @foreach($classExams as $ce)
+                    <div class="p-4 rounded-2xl border border-slate-200 bg-white flex flex-col justify-between gap-3 hover:border-blue-300 transition-colors">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-700 font-mono">{{ $ce->code }}</span>
+                                <span class="text-[11px] font-semibold text-blue-600">{{ $ce->subject->name ?? 'N/A' }}</span>
+                            </div>
+                            <h4 class="text-sm font-bold text-slate-900">{{ $ce->title }}</h4>
+                        </div>
+                        <a href="{{ route('teacher.exams.results', ['exam' => $ce->id, 'class_id' => $class->id]) }}"
+                            class="w-full py-2 px-3 bg-blue-50 hover:bg-blue-600 text-blue-700 hover:text-white font-bold text-xs rounded-xl border border-blue-200 text-center transition-colors">
+                            Xem điểm lớp {{ $class->name }}
+                        </a>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    @endif
+
     <!-- Student List -->
     <div class="bg-white/80 backdrop-blur-sm rounded-3xl border border-blue-100 shadow-[0_10px_35px_-10px_rgba(59,130,246,0.08)] overflow-hidden">
         <div class="px-6 py-5 border-b border-blue-50 bg-blue-50/30 flex flex-col md:flex-row justify-between items-center gap-4">

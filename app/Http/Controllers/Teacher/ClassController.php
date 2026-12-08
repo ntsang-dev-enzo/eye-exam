@@ -74,6 +74,15 @@ class ClassController extends Controller
             )
             ->get();
 
-        return view('teacher.classes.show', compact('class', 'students', 'isHomeroom', 'classSubjects'));
+        // Get exams assigned to this class (created by or visible to teacher)
+        $classExams = \App\Models\ExamAssignment::with(['exam.subject'])
+            ->where('class_id', $class->id)
+            ->get()
+            ->pluck('exam')
+            ->filter()
+            ->unique('id')
+            ->values();
+
+        return view('teacher.classes.show', compact('class', 'students', 'isHomeroom', 'classSubjects', 'classExams'));
     }
 }

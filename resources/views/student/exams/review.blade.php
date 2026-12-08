@@ -10,6 +10,11 @@
     @php
         $canViewScore = (bool) ($exam->allow_view_score ?? true);
         $totalQuestions = $exam->questions->count();
+        $maxExamPoints = round((float) $exam->questions->sum(fn($q) => (float) ($q->pivot->points ?? 1)), 2);
+        if ($maxExamPoints <= 0) {
+            $maxExamPoints = 10;
+        }
+        $isPendingEssay = ($attempt->grading_status ?? 'graded') === 'pending_essay';
     @endphp
 
     <!-- Header -->
@@ -29,7 +34,13 @@
                 </div>
                 <div class="flex items-center gap-2.5 text-xs text-slate-500 font-medium mt-1 flex-wrap">
                     @if($canViewScore)
-                        <span class="uppercase tracking-wider font-semibold">Điểm số: <strong class="text-blue-600 font-extrabold text-sm">{{ $attempt->score_value !== null ? $attempt->score_value . ' / 10' : 'Chưa có' }}</strong></span>
+                        @if($isPendingEssay)
+                            <span class="text-amber-800 bg-amber-50 px-2.5 py-0.5 rounded-lg font-bold border border-amber-200">
+                                Chờ giảng viên chấm tự luận
+                            </span>
+                        @else
+                            <span class="uppercase tracking-wider font-semibold">Điểm số: <strong class="text-blue-600 font-extrabold text-sm">{{ $attempt->score_value !== null ? $attempt->score_value . ' / ' . $maxExamPoints : 'Chưa có' }}</strong></span>
+                        @endif
                     @else
                         <span class="text-amber-700 bg-amber-50 px-2 py-0.5 rounded font-semibold flex items-center gap-1 border border-amber-200/60">
                             <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
@@ -53,7 +64,7 @@
                     @foreach($allAttempts as $idx => $att)
                         <option value="{{ route('student.exams.review', ['exam' => $exam->id, 'attempt_id' => $att->id]) }}" {{ $att->id == $attempt->id ? 'selected' : '' }}>
                             Lần {{ $idx + 1 }} ({{ $att->submitted_at ? $att->submitted_at->format('H:i d/m') : '#' . $att->id }})
-                            @if($canViewScore && $att->score_value !== null) - {{ $att->score_value }}đ @endif
+                            @if($canViewScore && !$att->is_pending_essay && $att->grading_status !== 'pending_essay' && $att->score_value !== null) - {{ $att->score_value }}đ @endif
                         </option>
                     @endforeach
                 </select>
@@ -69,12 +80,19 @@
                 @foreach($exam->questions as $index => $question)
                     @php
                         $studentAns = $studentAnswers->get($question->id);
+                        $isEssay = ($question->type === 'essay');
+                        $isEssayGraded = $isEssay && $studentAns && $studentAns->graded_at !== null;
                         $isCorrect = $studentAns ? (bool) $studentAns->is_correct : false;
                         
                         // Border styling
                         if ($canViewScore) {
-                            $cardBorder = $isCorrect ? 'border-emerald-200 shadow-emerald-500/5' : 'border-rose-200 shadow-rose-500/5';
-                            $badgeColor = $isCorrect ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 'bg-rose-50 text-rose-600 border-rose-100';
+                            if ($isEssay && !$isEssayGraded) {
+                                $cardBorder = 'border-amber-200 shadow-amber-500/5';
+                                $badgeColor = 'bg-amber-50 text-amber-700 border-amber-200';
+                            } else {
+                                $cardBorder = $isCorrect ? 'border-emerald-200 shadow-emerald-500/5' : 'border-rose-200 shadow-rose-500/5';
+                                $badgeColor = $isCorrect ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 'bg-rose-50 text-rose-600 border-rose-100';
+                            }
                         } else {
                             $cardBorder = 'border-slate-200 shadow-slate-500/5';
                             $badgeColor = 'bg-blue-50 text-blue-700 border-blue-100';
@@ -151,12 +169,34 @@
                                         @endforeach
                                     </div>
                                 @else
-                                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/80">
-                                        <div class="flex items-center justify-between mb-2">
+                                    @php
+                                        $maxQPoints = round((float) ($question->pivot->points ?? 1), 2);
+                                        $earnedQPoints = ($studentAns && $studentAns->graded_at !== null) ? round((float) $studentAns->points_earned, 2) : null;
+                                    @endphp
+                                    <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/80 space-y-3">
+                                        <div class="flex items-center justify-between flex-wrap gap-2">
                                             <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Bài làm tự luận:</span>
-                                            <span class="text-xs text-blue-600 font-semibold bg-blue-50 px-2 py-0.5 rounded">Tự luận</span>
+                                            <div class="flex items-center gap-2 flex-wrap">
+                                                @if($canViewScore)
+                                                    @if($isEssayGraded)
+                                                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full {{ $isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800' }}">
+                                                            {{ $isCorrect ? '✓ Đúng' : '✕ Sai' }} • {{ $earnedQPoints }} / {{ $maxQPoints }} điểm
+                                                        </span>
+                                                    @else
+                                                        <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                                                            Chờ giảng viên chấm
+                                                        </span>
+                                                    @endif
+                                                @endif
+                                                <span class="text-xs text-blue-600 font-semibold bg-blue-50 px-2 py-0.5 rounded">Tự luận</span>
+                                            </div>
                                         </div>
                                         <p class="text-slate-800 whitespace-pre-wrap text-sm leading-relaxed font-normal">{{ $studentAns->text_answer ?? $studentAns->answer_text ?? 'Không có câu trả lời' }}</p>
+                                        @if($canViewScore && $isEssayGraded && !empty($studentAns->teacher_comment))
+                                            <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 text-xs text-indigo-900">
+                                                <span class="font-bold">Nhận xét giảng viên:</span> {{ $studentAns->teacher_comment }}
+                                            </div>
+                                        @endif
                                     </div>
                                 @endif
                             </div>
@@ -180,11 +220,15 @@
                     @foreach($exam->questions as $index => $question)
                         @php
                             $studentAns = $studentAnswers->get($question->id);
+                            $isEssay = ($question->type === 'essay');
+                            $isEssayGraded = $isEssay && $studentAns && $studentAns->graded_at !== null;
                             $isCorrect = $studentAns ? (bool) $studentAns->is_correct : false;
                             
                             if ($canViewScore) {
                                 $btnClass = 'border-slate-200 text-slate-400 bg-white';
-                                if ($studentAns) {
+                                if ($isEssay && !$isEssayGraded) {
+                                    $btnClass = 'border-amber-400 bg-amber-50 text-amber-700';
+                                } elseif ($studentAns) {
                                     $btnClass = $isCorrect ? 'border-emerald-500 bg-emerald-50 text-emerald-700' : 'border-rose-500 bg-rose-50 text-rose-700';
                                 }
                             } else {

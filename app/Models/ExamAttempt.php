@@ -13,6 +13,8 @@ class ExamAttempt extends Model
         'submitted_at',
         'expired_at',
         'status',
+        'grading_status',
+        'graded_at',
         'score',
         'score_value',
         'correct_answers',
@@ -32,6 +34,7 @@ class ExamAttempt extends Model
         'started_at' => 'datetime',
         'submitted_at' => 'datetime',
         'expired_at' => 'datetime',
+        'graded_at' => 'datetime',
         'face_verified_at' => 'datetime',
         'face_similarity' => 'decimal:2',
     ];

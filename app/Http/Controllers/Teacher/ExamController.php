@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Teacher;
 
 use App\Http\Controllers\Controller;
 use App\Models\Exam;
+use App\Models\ExamAnswer;
 use App\Models\ExamAttempt;
 use App\Models\Question;
 use App\Models\Subject;
@@ -75,6 +76,7 @@ class ExamController extends Controller
             'end_at' => 'nullable|date|after_or_equal:start_at',
             'questions' => 'required|array|min:1', // Array of question IDs
             'points' => 'required|array', // Array of points per question
+            'points.*' => 'required|numeric|min:0|max:1000',
             'proctor_interval_seconds' => 'nullable|integer|min:15|max:1800',
         ]);
 
@@ -154,6 +156,7 @@ class ExamController extends Controller
             'status' => 'required|in:published,closed',
             'questions' => 'required|array|min:1', // Array of question IDs
             'points' => 'required|array', // Array of points per question
+            'points.*' => 'required|numeric|min:0|max:1000',
             'proctor_interval_seconds' => 'nullable|integer|min:15|max:1800',
         ]);
 
@@ -276,14 +279,26 @@ class ExamController extends Controller
         return back()->with('success', 'Cập nhật cài đặt đề thi thành công!');
     }
 
-    public function results(Exam $exam)
+    public function results(Request $request, Exam $exam)
     {
         if ($exam->created_by !== auth()->id()) {
             abort(403, 'Bạn không có quyền xem kết quả đề thi này.');
         }
 
-        $attempts = ExamAttempt::with([
-                'student',
+        $exam->load([
+            'questions' => function($q) {
+                $q->orderBy('exam_questions.question_order');
+            },
+            'assignments.schoolClass',
+        ]);
+        $essayQuestions = $exam->questions->where('type', 'essay')->values();
+        $hasEssay = $essayQuestions->isNotEmpty();
+        $essayQuestionIds = $essayQuestions->pluck('id')->all();
+        $maxTotalPoints = round((float) $exam->questions->sum(fn($q) => (float) ($q->pivot->points ?? 1)), 2);
+
+        $allAttempts = ExamAttempt::with([
+                'student.schoolClasses',
+                'answers',
                 'proctorSnapshots' => function($q) {
                     $q->orderBy('captured_at', 'desc');
                 }
@@ -293,6 +308,70 @@ class ExamController extends Controller
             ->orderBy('submitted_at', 'desc')
             ->orderBy('id', 'desc')
             ->get();
+
+        // Collect all classes linked via assignments or participating students
+        $assignedClasses = $exam->assignments->pluck('schoolClass')->filter();
+        $studentClasses = $allAttempts->pluck('student.schoolClasses')->flatten()->filter();
+        $examClasses = $assignedClasses->merge($studentClasses)
+            ->unique('id')
+            ->sortBy('name')
+            ->values();
+
+        // Count attempts per class and unassigned attempts
+        $classCounts = [];
+        foreach ($examClasses as $cls) {
+            $classCounts[$cls->id] = $allAttempts->filter(function ($att) use ($cls) {
+                return $att->student && $att->student->schoolClasses->contains('id', $cls->id);
+            })->count();
+        }
+        $unassignedCount = $allAttempts->filter(function ($att) {
+            return !$att->student || $att->student->schoolClasses->isEmpty();
+        })->count();
+        $totalAllAttempts = $allAttempts->count();
+
+        // Default to the first class (if classes exist) instead of showing all students combined
+        $requestedClassId = $request->query('class_id');
+        if ($requestedClassId !== null && $requestedClassId !== '') {
+            $selectedClassId = (string) $requestedClassId;
+        } elseif ($examClasses->isNotEmpty()) {
+            $selectedClassId = (string) $examClasses->first()->id;
+        } else {
+            $selectedClassId = 'all';
+        }
+
+        $selectedClass = null;
+        if ($selectedClassId === 'all') {
+            $attempts = $allAttempts;
+        } elseif ($selectedClassId === 'unassigned') {
+            $attempts = $allAttempts->filter(function ($att) {
+                return !$att->student || $att->student->schoolClasses->isEmpty();
+            })->values();
+        } else {
+            $numericClassId = (int) $selectedClassId;
+            $selectedClass = $examClasses->firstWhere('id', $numericClassId);
+            if ($selectedClass) {
+                $attempts = $allAttempts->filter(function ($att) use ($numericClassId) {
+                    return $att->student && $att->student->schoolClasses->contains('id', $numericClassId);
+                })->values();
+            } else {
+                $selectedClassId = 'all';
+                $attempts = $allAttempts;
+            }
+        }
+
+        foreach ($attempts as $att) {
+            if ($hasEssay) {
+                $gradedCount = $att->answers
+                    ->whereIn('question_id', $essayQuestionIds)
+                    ->whereNotNull('graded_at')
+                    ->count();
+                $att->graded_essay_count = $gradedCount;
+                $att->total_essay_count = count($essayQuestionIds);
+            } else {
+                $att->graded_essay_count = 0;
+                $att->total_essay_count = 0;
+            }
+        }
             
         $submittedAttempts = $attempts->where('status', 'submitted');
         $stats = [
@@ -301,11 +380,24 @@ class ExamController extends Controller
             'max' => $submittedAttempts->max('score_value') ?? 0,
             'min' => $submittedAttempts->min('score_value') ?? 0,
             'passed' => $submittedAttempts->where('score_value', '>=', 5)->count(),
+            'pending_essay' => $hasEssay ? $submittedAttempts->where('grading_status', 'pending_essay')->count() : 0,
         ];
         
         $stats['pass_rate'] = $stats['total'] > 0 ? round(($stats['passed'] / $stats['total']) * 100) : 0;
 
-        return view('teacher.exams.results', compact('exam', 'attempts', 'stats'));
+        return view('teacher.exams.results', compact(
+            'exam',
+            'attempts',
+            'stats',
+            'hasEssay',
+            'maxTotalPoints',
+            'examClasses',
+            'selectedClassId',
+            'selectedClass',
+            'classCounts',
+            'unassignedCount',
+            'totalAllAttempts'
+        ));
     }
 
     public function monitor(Exam $exam)
@@ -465,15 +557,223 @@ class ExamController extends Controller
     }
 
     /**
+     * Get essay questions & student answers for a submitted attempt so teacher can grade them.
+     */
+    public function getEssayGrading(Exam $exam, ExamAttempt $attempt)
+    {
+        if ($exam->created_by !== auth()->id()) {
+            return response()->json(['error' => 'Unauthorized'], 403);
+        }
+
+        if ($attempt->exam_id !== $exam->id) {
+            return response()->json(['error' => 'Invalid attempt for this exam'], 404);
+        }
+
+        $exam->load(['questions' => function($q) {
+            $q->orderBy('exam_questions.question_order');
+        }]);
+        $attempt->load(['student', 'answers']);
+
+        $answersByQuestion = $attempt->answers->keyBy('question_id');
+        $essayItems = [];
+        $mcScore = 0.0;
+        $mcMaxPoints = 0.0;
+        $essayMaxPoints = 0.0;
+
+        foreach ($exam->questions as $idx => $question) {
+            $maxPoints = round((float) ($question->pivot->points ?? 1), 2);
+            $ans = $answersByQuestion->get($question->id);
+
+            if ($question->type === 'essay') {
+                $essayMaxPoints += $maxPoints;
+                $isGraded = $ans && $ans->graded_at !== null;
+                $essayItems[] = [
+                    'question_id' => $question->id,
+                    'order' => $idx + 1,
+                    'content' => $question->content,
+                    'max_points' => $maxPoints,
+                    'student_answer' => $ans ? (string) ($ans->text_answer ?? '') : '',
+                    'is_graded' => $isGraded,
+                    'is_correct' => $isGraded ? (bool) $ans->is_correct : null,
+                    'points_earned' => $isGraded ? round((float) $ans->points_earned, 2) : null,
+                    'teacher_comment' => $ans ? (string) ($ans->teacher_comment ?? '') : '',
+                ];
+            } else {
+                $mcMaxPoints += $maxPoints;
+                if ($ans && $ans->answer_id) {
+                    $mcScore += (float) $ans->points_earned;
+                }
+            }
+        }
+
+        return response()->json([
+            'student' => [
+                'name' => $attempt->student->name ?? 'Sinh viên',
+                'code' => $attempt->student->code ?? 'N/A',
+                'email' => $attempt->student->email ?? '',
+            ],
+            'attempt' => [
+                'id' => $attempt->id,
+                'status' => $attempt->status,
+                'grading_status' => $attempt->grading_status ?? 'graded',
+                'score_value' => $attempt->score_value !== null ? round((float) $attempt->score_value, 2) : 0,
+                'submitted_at' => $attempt->submitted_at ? $attempt->submitted_at->format('H:i:s d/m/Y') : 'N/A',
+            ],
+            'summary' => [
+                'mc_score' => round($mcScore, 2),
+                'mc_max_points' => round($mcMaxPoints, 2),
+                'essay_max_points' => round($essayMaxPoints, 2),
+                'total_max_points' => round($mcMaxPoints + $essayMaxPoints, 2),
+            ],
+            'essays' => $essayItems,
+        ]);
+    }
+
+    /**
+     * Save teacher grading (is_correct & points_earned) for essay questions in an attempt.
+     */
+    public function saveEssayGrading(Request $request, Exam $exam, ExamAttempt $attempt)
+    {
+        if ($exam->created_by !== auth()->id()) {
+            return response()->json(['error' => 'Unauthorized'], 403);
+        }
+
+        if ($attempt->exam_id !== $exam->id) {
+            return response()->json(['error' => 'Invalid attempt for this exam'], 404);
+        }
+
+        $validated = $request->validate([
+            'grades' => 'required|array|min:1',
+            'grades.*.question_id' => 'required|integer',
+            'grades.*.is_correct' => 'required|boolean',
+            'grades.*.points_earned' => 'required|numeric|min:0',
+            'grades.*.teacher_comment' => 'nullable|string|max:2000',
+        ]);
+
+        $exam->load(['questions' => function($q) {
+            $q->orderBy('exam_questions.question_order');
+        }]);
+        $examQuestions = $exam->questions->keyBy('id');
+
+        foreach ($validated['grades'] as $item) {
+            $qId = (int) $item['question_id'];
+            $question = $examQuestions->get($qId);
+            if (!$question || $question->type !== 'essay') {
+                continue;
+            }
+
+            $maxPoints = round((float) ($question->pivot->points ?? 1), 2);
+            $pointsEarned = round((float) $item['points_earned'], 2);
+
+            if ($pointsEarned > $maxPoints + 0.001) {
+                return response()->json([
+                    'error' => "Điểm chấm cho câu #{$question->id} ({$pointsEarned}) vượt quá điểm tối đa ({$maxPoints})."
+                ], 422);
+            }
+
+            $pointsEarned = min($maxPoints, max(0.0, $pointsEarned));
+
+            ExamAnswer::updateOrCreate(
+                ['attempt_id' => $attempt->id, 'question_id' => $qId],
+                [
+                    'is_correct' => (bool) $item['is_correct'],
+                    'points_earned' => $pointsEarned,
+                    'teacher_comment' => isset($item['teacher_comment']) && trim((string) $item['teacher_comment']) !== ''
+                        ? trim((string) $item['teacher_comment'])
+                        : null,
+                    'graded_at' => now(),
+                ]
+            );
+        }
+
+        $this->recalculateAttemptGrading($attempt, $exam);
+        $attempt->refresh();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Đã lưu kết quả chấm tự luận thành công!',
+            'attempt' => [
+                'id' => $attempt->id,
+                'score_value' => round((float) $attempt->score_value, 2),
+                'correct_answers' => $attempt->correct_answers,
+                'wrong_answers' => $attempt->wrong_answers,
+                'unanswered' => $attempt->unanswered,
+                'grading_status' => $attempt->grading_status,
+            ],
+        ]);
+    }
+
+    /**
+     * Recalculate attempt total score, correct/wrong/unanswered counts, and grading status.
+     */
+    protected function recalculateAttemptGrading(ExamAttempt $attempt, Exam $exam): void
+    {
+        $allAnswers = ExamAnswer::where('attempt_id', $attempt->id)->get()->keyBy('question_id');
+
+        $totalScore = 0.0;
+        $correct = 0;
+        $wrong = 0;
+        $unanswered = 0;
+        $hasEssay = false;
+        $allEssaysGraded = true;
+
+        foreach ($exam->questions as $question) {
+            $ans = $allAnswers->get($question->id);
+
+            if ($question->type === 'essay') {
+                $hasEssay = true;
+                $hasText = $ans && !empty(trim((string) ($ans->text_answer ?? '')));
+                $isGraded = $ans && $ans->graded_at !== null;
+
+                if ($isGraded) {
+                    $totalScore += (float) $ans->points_earned;
+                    if ($ans->is_correct === true) {
+                        $correct++;
+                    } elseif ($ans->is_correct === false) {
+                        $wrong++;
+                    }
+                } else {
+                    $allEssaysGraded = false;
+                    if (!$hasText) {
+                        $unanswered++;
+                    }
+                }
+            } else {
+                if ($ans && $ans->answer_id) {
+                    $totalScore += (float) $ans->points_earned;
+                    if ($ans->is_correct === true) {
+                        $correct++;
+                    } elseif ($ans->is_correct === false) {
+                        $wrong++;
+                    }
+                } else {
+                    $unanswered++;
+                }
+            }
+        }
+
+        $isFullyGraded = !$hasEssay || $allEssaysGraded;
+
+        $attempt->update([
+            'score_value' => round($totalScore, 2),
+            'correct_answers' => $correct,
+            'wrong_answers' => $wrong,
+            'unanswered' => $unanswered,
+            'grading_status' => $isFullyGraded ? 'graded' : 'pending_essay',
+            'graded_at' => $isFullyGraded ? ($attempt->graded_at ?? now()) : null,
+        ]);
+    }
+
+    /**
      * Export exam results and statistics to Excel (.xls formatted table).
      */
-    public function exportExcel(Exam $exam)
+    public function exportExcel(Request $request, Exam $exam)
     {
         if ($exam->created_by !== auth()->id()) {
             abort(403, 'Bạn không có quyền xuất báo cáo đề thi này.');
         }
 
-        $data = $this->getExamReportData($exam);
+        $data = $this->getExamReportData($exam, $request->query('class_id'));
 
         $sanitizedSubject = Str::slug($exam->subject->name ?? 'mon_hoc', '_');
         $sanitizedTitle = Str::slug($exam->title, '_');
@@ -493,13 +793,13 @@ class ExamController extends Controller
     /**
      * Display printable PDF report of an exam for a subject.
      */
-    public function exportPdf(Exam $exam)
+    public function exportPdf(Request $request, Exam $exam)
     {
         if ($exam->created_by !== auth()->id()) {
             abort(403, 'Bạn không có quyền xuất báo cáo đề thi này.');
         }
 
-        $data = $this->getExamReportData($exam);
+        $data = $this->getExamReportData($exam, $request->query('class_id'));
 
         return view('teacher.exams.export-pdf', $data);
     }
@@ -507,7 +807,7 @@ class ExamController extends Controller
     /**
      * Helper to prepare statistics and attempts data for a single exam of a subject.
      */
-    protected function getExamReportData(Exam $exam): array
+    protected function getExamReportData(Exam $exam, ?string $classId = null): array
     {
         $exam->load([
             'subject',
@@ -524,6 +824,21 @@ class ExamController extends Controller
             ->where('status', 'submitted')
             ->orderByDesc('score_value')
             ->get();
+
+        $filteredClassName = null;
+        if (!empty($classId) && $classId !== 'all') {
+            if ($classId === 'unassigned') {
+                $attempts = $attempts->filter(fn($a) => !$a->student || $a->student->schoolClasses->isEmpty())->values();
+                $filteredClassName = 'Chưa xếp lớp';
+            } elseif (is_numeric($classId)) {
+                $cid = (int) $classId;
+                $attempts = $attempts->filter(fn($a) => $a->student && $a->student->schoolClasses->contains('id', $cid))->values();
+                $cls = \App\Models\SchoolClass::find($cid);
+                if ($cls) {
+                    $filteredClassName = $cls->name;
+                }
+            }
+        }
 
         $totalAttempts = $attempts->count();
         $averageScore = $totalAttempts > 0 ? round((float) $attempts->avg('score_value'), 2) : 0;
@@ -542,7 +857,9 @@ class ExamController extends Controller
             'weak' => $attempts->where('score_value', '<', 5.0)->count(),
         ];
 
-        $assignedClasses = $exam->assignments->map(fn($a) => $a->schoolClass->name ?? null)->filter()->unique()->values()->implode(', ');
+        $assignedClasses = $filteredClassName
+            ? $filteredClassName
+            : $exam->assignments->map(fn($a) => $a->schoolClass->name ?? null)->filter()->unique()->values()->implode(', ');
         if (empty($assignedClasses)) {
             $assignedClasses = 'Tất cả sinh viên theo danh sách';
         }

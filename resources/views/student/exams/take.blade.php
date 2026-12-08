@@ -7,7 +7,18 @@
     <title>Làm bài thi: {{ $exam->title }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     <!-- MediaPipe Face Mesh -->
+    <script>
+        window.__mediapipeBaseUrl = (window.location.protocol === 'https:'
+            ? '{{ asset("vendor/mediapipe") }}'.replace(/^http:\/\//i, 'https://')
+            : '{{ asset("vendor/mediapipe") }}');
+    </script>
     <script src="{{ asset('vendor/mediapipe/face_mesh.js') }}"></script>
+    <script>
+        if (typeof FaceMesh === 'undefined') {
+            window.__mediapipeBaseUrl = 'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619';
+            document.write('<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.js" crossorigin="anonymous"><\/script>');
+        }
+    </script>
     <!-- ONNX Runtime Web for Lightweight Client YOLOv8 Realtime Detection -->
     <script src="{{ asset('vendor/yolo/ort.min.js') }}"></script>
     <style>
@@ -23,6 +34,52 @@
         }
         .toast-animate {
             animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .nav-q-btn {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.75rem;
+            font-size: 0.875rem;
+            line-height: 1;
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+        .nav-q-unanswered {
+            background-color: #ffffff;
+            color: #64748b;
+            border: 1px solid #e2e8f0;
+            font-weight: 600;
+        }
+        .nav-q-unanswered:hover {
+            border-color: #818cf8;
+            color: #4f46e5;
+        }
+        .nav-q-unanswered-active {
+            background-color: #eef2ff;
+            color: #312e81;
+            border: 2px solid #4f46e5;
+            font-weight: 800;
+            box-shadow: 0 0 0 2px #c7d2fe;
+            transform: scale(1.04);
+        }
+        .nav-q-unanswered-active:hover {
+            background-color: #e0e7ff;
+        }
+        .nav-q-answered {
+            background-color: #4f46e5;
+            color: #ffffff;
+            border: 1px solid #4338ca;
+            font-weight: 700;
+        }
+        .nav-q-answered-active {
+            background-color: #3730a3;
+            color: #ffffff;
+            border: 2px solid #1e1b4b;
+            font-weight: 900;
+            box-shadow: 0 0 0 2px #818cf8, 0 4px 6px -1px rgba(49, 46, 129, 0.25);
+            transform: scale(1.05);
         }
     </style>
 </head>
@@ -115,17 +172,20 @@
                 
                 @php 
                     $questions = $exam->questions;
-                    if($exam->shuffle_questions) $questions = $questions->shuffle(); 
-                    $questionChunks = $questions->chunk(5);
+                    if ($exam->shuffle_questions) {
+                        $questions = $questions->shuffle();
+                    }
+                    $questions = $questions->values();
+                    $questionChunks = $questions->chunk(5)->values();
                     $totalPages = $questionChunks->count();
                 @endphp
 
                 <!-- Loop chunks of 5 questions -->
                 @foreach($questionChunks as $chunkIndex => $chunk)
                     <div class="question-page space-y-8 {{ $chunkIndex === 0 ? '' : 'hidden' }}" id="page-{{ $chunkIndex + 1 }}" data-page="{{ $chunkIndex + 1 }}">
-                        @foreach($chunk as $chunkItemIndex => $question)
+                        @foreach($chunk as $question)
                             @php
-                                $globalIndex = ($chunkIndex * 5) + $chunkItemIndex + 1;
+                                $globalIndex = ($chunkIndex * 5) + $loop->iteration;
                                 $savedAnswer = $savedAnswers->get($question->id);
                                 $savedAnswerId = $savedAnswer ? $savedAnswer->answer_id : null;
                             @endphp
@@ -201,7 +261,7 @@
 
             <!-- Bottom Pagination Control Bar (5 questions per page) -->
             <div class="max-w-4xl mx-auto w-full pt-4 pb-8 flex items-center justify-between border-t border-slate-200">
-                <button type="button" id="btnPrevPage" onclick="changePage(currentPage - 1)" class="px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-2 shadow-sm">
+                <button type="button" id="btnPrevPage" onclick="changePage(currentPage - 1)" class="px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-2 shadow-sm cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                     Trang trước
                 </button>
@@ -211,7 +271,7 @@
                     <span class="text-xs text-slate-400 font-normal">(5 câu / trang)</span>
                 </div>
 
-                <button type="button" id="btnNextPage" onclick="changePage(currentPage + 1)" class="px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-2 shadow-sm">
+                <button type="button" id="btnNextPage" onclick="changePage(currentPage + 1)" class="px-5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition-colors flex items-center gap-2 shadow-sm cursor-pointer">
                     Trang sau
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
                 </button>
@@ -220,11 +280,14 @@
 
         <!-- Navigator Sidebar (Right) -->
         <div class="w-80 bg-white border-l border-slate-200 flex flex-col shrink-0 shadow-[-4px_0_15px_-3px_rgba(0,0,0,0.05)] z-20 hidden md:flex">
-            <div class="p-6 border-b border-slate-100 bg-slate-50/50">
-                <h3 class="font-bold text-slate-800 mb-4 flex items-center gap-2">
-                    <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
-                    Bảng câu hỏi
-                </h3>
+            <div class="p-6 border-b border-slate-100 bg-slate-50/50 space-y-3">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-slate-800 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                        Bảng câu hỏi
+                    </h3>
+                    <span id="sidebarRangeLabel" class="text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-lg">Câu 1–{{ min(5, count($questions)) }}</span>
+                </div>
                 
                 <div class="flex items-center justify-between text-sm">
                     <div class="flex items-center gap-2">
@@ -244,9 +307,10 @@
                         @php
                             $ansObj = $savedAnswers->get($question->id);
                             $isPreAnswered = $ansObj && ($ansObj->answer_id !== null || !empty(trim($ansObj->text_answer ?? $ansObj->answer_text ?? '')));
+                            $isFirstPage = ($index < 5);
                         @endphp
                         <button type="button" id="nav-{{ $index + 1 }}" onclick="jumpToQuestion({{ $index + 1 }})" 
-                            class="aspect-square flex items-center justify-center rounded-xl border {{ $isPreAnswered ? 'bg-indigo-600 text-white border-indigo-600' : 'border-slate-200 bg-white text-slate-600' }} font-bold text-sm transition-all hover:border-indigo-400 hover:text-indigo-600">
+                            class="nav-q-btn {{ $isFirstPage ? ($isPreAnswered ? 'nav-q-answered-active' : 'nav-q-unanswered-active') : ($isPreAnswered ? 'nav-q-answered' : 'nav-q-unanswered') }}">
                             {{ $index + 1 }}
                         </button>
                     @endforeach
@@ -382,15 +446,62 @@
         let isSubmitting = false;
         let originalPageTitle = document.title;
 
+        function ensureHttps(url) {
+            if (window.location.protocol === 'https:' && typeof url === 'string' && url.startsWith('http://')) {
+                return url.replace(/^http:\/\//i, 'https://');
+            }
+            return url;
+        }
+
         // Auto-save & sync API endpoints
-        const saveAnswerUrl = '{{ route("student.exams.save-answer", $attempt->id) }}';
-        const syncOfflineUrl = '{{ route("student.exams.sync-offline", $attempt->id) }}';
-        const cheatLogUrl = '{{ route("student.exams.cheat", $attempt->id) }}';
+        const saveAnswerUrl = ensureHttps('{{ route("student.exams.save-answer", $attempt->id) }}');
+        const syncOfflineUrl = ensureHttps('{{ route("student.exams.sync-offline", $attempt->id) }}');
+        const cheatLogUrl = ensureHttps('{{ route("student.exams.cheat", $attempt->id) }}');
+        const proctorSnapshotUrl = ensureHttps('{{ route("student.exams.proctor-snapshot", $attempt->id) }}');
         const csrfToken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
 
         // ====================================================
         // 1. 5 QUESTIONS PER PAGE PAGINATION & JUMPING
         // ====================================================
+        function getPageQuestionRange(pageNum) {
+            const start = (pageNum - 1) * 5 + 1;
+            const end = Math.min(totalQuestions, pageNum * 5);
+            return { start, end };
+        }
+
+        function updateNavButtonAppearance(index) {
+            const navBtn = document.getElementById('nav-' + index);
+            if (!navBtn) return;
+
+            const isAnswered = answeredQuestions.has(index);
+            const { start, end } = getPageQuestionRange(currentPage);
+            const isCurrentPage = (index >= start && index <= end);
+
+            if (isCurrentPage) {
+                navBtn.className = isAnswered
+                    ? 'nav-q-btn nav-q-answered-active'
+                    : 'nav-q-btn nav-q-unanswered-active';
+            } else {
+                navBtn.className = isAnswered
+                    ? 'nav-q-btn nav-q-answered'
+                    : 'nav-q-btn nav-q-unanswered';
+            }
+        }
+
+        function refreshNavigatorHighlight() {
+            for (let i = 1; i <= totalQuestions; i++) {
+                updateNavButtonAppearance(i);
+            }
+
+            const { start, end } = getPageQuestionRange(currentPage);
+            const rangeText = totalQuestions === 0
+                ? '0 câu'
+                : (start === end ? `Câu ${start}` : `Câu ${start}–${end}`);
+
+            const sidebarRangeLabel = document.getElementById('sidebarRangeLabel');
+            if (sidebarRangeLabel) sidebarRangeLabel.textContent = rangeText;
+        }
+
         function changePage(pageNum, targetQuestionIndex = null) {
             if (pageNum < 1 || pageNum > totalPages) return;
             currentPage = pageNum;
@@ -405,10 +516,11 @@
                 }
             });
 
-            // Update Pagination controls
+            // Update Pagination controls & bold active 5-question window
             document.getElementById('currentPageNum').textContent = currentPage;
             document.getElementById('btnPrevPage').disabled = (currentPage === 1);
             document.getElementById('btnNextPage').disabled = (currentPage === totalPages);
+            refreshNavigatorHighlight();
 
             // Scroll action
             if (targetQuestionIndex) {
@@ -433,9 +545,6 @@
             const targetPage = Math.ceil(index / 5);
             changePage(targetPage, index);
         }
-
-        // Initial pagination state
-        changePage(1);
 
         // ====================================================
         // 2. TIMER & AUTO SUBMIT LOGIC
@@ -467,25 +576,25 @@
             }
         }, 1000);
 
-        function markAnswered(index, value = true) {
-            const navBtn = document.getElementById('nav-' + index);
-            if (!navBtn) return;
-            
-            if (value && value.toString().trim() !== '') {
-                answeredQuestions.add(index);
-                navBtn.classList.remove('border-slate-200', 'text-slate-600', 'bg-white');
-                navBtn.classList.add('bg-indigo-600', 'text-white', 'border-indigo-600');
-            } else {
-                answeredQuestions.delete(index);
-                navBtn.classList.add('border-slate-200', 'text-slate-600', 'bg-white');
-                navBtn.classList.remove('bg-indigo-600', 'text-white', 'border-indigo-600');
-            }
-            
+        function updateAnsweredCounters() {
             document.getElementById('answeredCount').textContent = answeredQuestions.size;
             document.getElementById('unansweredCount').textContent = Math.max(0, totalQuestions - answeredQuestions.size);
         }
 
-        // Initialize pre-answered questions
+        function markAnswered(index, value = true) {
+            if (index < 1 || index > totalQuestions) return;
+
+            if (value && value.toString().trim() !== '') {
+                answeredQuestions.add(index);
+            } else {
+                answeredQuestions.delete(index);
+            }
+
+            updateNavButtonAppearance(index);
+            updateAnsweredCounters();
+        }
+
+        // Initialize pre-answered questions BEFORE rendering initial page highlight
         @foreach($questions as $index => $question)
             @php 
                 $ansObj = $savedAnswers->get($question->id);
@@ -495,8 +604,8 @@
                 answeredQuestions.add({{ $index + 1 }});
             @endif
         @endforeach
-        document.getElementById('answeredCount').textContent = answeredQuestions.size;
-        document.getElementById('unansweredCount').textContent = Math.max(0, totalQuestions - answeredQuestions.size);
+        updateAnsweredCounters();
+        changePage(1);
 
         // ====================================================
         // 3. REAL-TIME AUTO SAVE ENGINE & OFFLINE QUEUE
@@ -1284,9 +1393,9 @@
                     initRealtimeProctorEngine();
                 };
                 proctorVideo.play().catch(e => console.log('Video play policy handled:', e));
-
-                // Start In-Browser Realtime Proctor Engine (MediaPipe Face Mesh & YOLOv8)
-                initRealtimeProctorEngine();
+                if (proctorVideo.readyState >= 1) {
+                    initRealtimeProctorEngine();
+                }
 
                 // Nếu kỳ thi không yêu cầu toàn màn hình thì bắt đầu snapshot sau 6s, ngược lại sẽ bắt đầu khi thí sinh bấm Bật toàn màn hình
                 if (isExamActive) {
@@ -1342,11 +1451,11 @@
             const snapData = proctorCanvas.toDataURL('image/jpeg', 0.85);
 
             try {
-                const response = await fetch('{{ route("student.exams.proctor-snapshot", $attempt->id) }}', {
+                const response = await fetch(proctorSnapshotUrl, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                        'X-CSRF-TOKEN': csrfToken,
                         'Accept': 'application/json'
                     },
                     body: JSON.stringify({ 
@@ -1385,6 +1494,15 @@
         // ----------------------------------------------------
         let isRealtimeEngineRunning = false;
         let faceMeshInstance = null;
+        let isFaceMeshReady = false;
+        let faceMeshErrorCount = 0;
+        let lastFaceMeshResultTime = 0;
+        let fallbackFaceDetectorReady = false;
+        let isFallbackFaceInitializing = false;
+        let isFallbackFaceProcessing = false;
+        let lastFallbackFaceTime = 0;
+        let cachedFallbackBoxes = [];
+        let hasFallbackFaceResult = false;
         let yoloSession = null;
         let isYoloInferencing = false;
         let isFaceMeshProcessing = false;
@@ -1463,19 +1581,21 @@
                 const padX = 5;
                 const tagWidth = textMetrics.width + padX * 2;
                 const tagHeight = 16;
+                const maxCanvasW = ctx.canvas ? ctx.canvas.width : 640;
+                const tagX = Math.max(2, Math.min(x, maxCanvasW - tagWidth - 2));
                 const tagY = Math.max(2, y - tagHeight - 3);
 
                 ctx.fillStyle = strokeColor;
                 ctx.beginPath();
                 if (ctx.roundRect) {
-                    ctx.roundRect(x, tagY, tagWidth, tagHeight, 4);
+                    ctx.roundRect(tagX, tagY, tagWidth, tagHeight, 4);
                 } else {
-                    ctx.rect(x, tagY, tagWidth, tagHeight);
+                    ctx.rect(tagX, tagY, tagWidth, tagHeight);
                 }
                 ctx.fill();
 
                 ctx.fillStyle = textColor;
-                ctx.fillText(label, x + padX, tagY + 12);
+                ctx.fillText(label, tagX + padX, tagY + 12);
             }
             ctx.restore();
         }
@@ -1492,7 +1612,7 @@
 
             // 1. Gửi ảnh lên proctor-snapshot kèm detections client-side
             try {
-                fetch('{{ route("student.exams.proctor-snapshot", $attempt->id) }}', {
+                fetch(proctorSnapshotUrl, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -1560,20 +1680,24 @@
             return selected;
         }
 
+        let isYoloInitializing = false;
         async function initClientYolo() {
+            if (yoloSession || isYoloInitializing) return;
+
             if (typeof ort === 'undefined') {
                 console.warn('[AI Proctor] ONNX Runtime Web chưa sẵn sàng, thử lại sau 500ms...');
                 setTimeout(initClientYolo, 500);
                 return;
             }
 
+            isYoloInitializing = true;
             try {
                 if (ort.env && ort.env.wasm) {
-                    ort.env.wasm.wasmPaths = '{{ asset("vendor/yolo") }}/';
+                    ort.env.wasm.wasmPaths = `${window.location.origin}/vendor/yolo/`;
                     ort.env.wasm.numThreads = 1;
                 }
 
-                const modelUrl = '{{ asset("vendor/yolo/yolov8n.onnx") }}';
+                const modelUrl = ensureHttps('{{ asset("vendor/yolo/yolov8n.onnx") }}');
                 console.log('[AI Proctor] Đang nạp model YOLOv8n nhẹ (ONNX Runtime Web):', modelUrl);
 
                 try {
@@ -1590,6 +1714,7 @@
                 }
                 console.log('[AI Proctor] Nạp thành công YOLOv8n Client-Side (In-Browser Realtime)!');
             } catch (err) {
+                isYoloInitializing = false;
                 console.warn('[AI Proctor] Lỗi nạp YOLOv8n trên trình duyệt:', err);
             }
         }
@@ -1660,6 +1785,10 @@
 
                 currentDetections = applyNMS(rawCandidates);
 
+                if (!isFaceMeshReady) {
+                    renderFallbackOverlay();
+                }
+
                 // Check anomaly events for detected cheat objects (chỉ ghi log khi thí sinh đã bắt đầu làm bài)
                 if (isExamActive) {
                     const now = Date.now();
@@ -1722,11 +1851,11 @@
             };
         }
 
-        function drawYoloDetections(ctx, overlayCanvas) {
+        function drawYoloDetections(ctx, overlayCanvas, includePerson = false) {
             if (!currentDetections || currentDetections.length === 0) return;
 
             for (const det of currentDetections) {
-                if (det.label === 'person') continue; // Handled by Face Mesh
+                if (det.label === 'person' && !includePerson) continue;
 
                 const b = det.box;
                 const w = b[2] - b[0];
@@ -1736,7 +1865,10 @@
                 let color = '#f43f5e';
                 let label = `${det.label} (${det.confidence}%)`;
 
-                if (det.label === 'cell phone') {
+                if (det.label === 'person') {
+                    label = `Người (${det.confidence}%)`;
+                    color = '#10b981';
+                } else if (det.label === 'cell phone') {
                     label = `Điện thoại (${det.confidence}%)`;
                     color = '#f43f5e';
                 } else if (det.label === 'book') {
@@ -1751,19 +1883,214 @@
             }
         }
 
-        function onFaceMeshResults(results) {
-            const video = document.getElementById('proctorVideo');
+        function syncOverlayCanvas(video) {
             const overlayCanvas = document.getElementById('proctorOverlayCanvas');
-            if (!overlayCanvas || !video || video.videoWidth === 0) return;
+            if (!overlayCanvas || !video || video.videoWidth === 0 || video.videoHeight === 0) return null;
 
             if (overlayCanvas.width !== video.videoWidth || overlayCanvas.height !== video.videoHeight) {
                 overlayCanvas.width = video.videoWidth;
                 overlayCanvas.height = video.videoHeight;
             }
+            const wrapperEl = document.getElementById('proctorVideoWrapper');
+            if (wrapperEl) {
+                const targetAspect = `${video.videoWidth} / ${video.videoHeight}`;
+                if (wrapperEl.style.aspectRatio !== targetAspect) {
+                    wrapperEl.style.aspectRatio = targetAspect;
+                }
+            }
             const ctx = overlayCanvas.getContext('2d');
             ctx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
+            return { overlayCanvas, ctx, wrapperEl };
+        }
 
-            const wrapperEl = document.getElementById('proctorVideoWrapper');
+        function handleZeroFacesUI(ctx, overlayCanvas, wrapperEl, countText, countDot, countBadge, alertBanner, alertText, now) {
+            currentSustainedDirection = null;
+            sustainedDirectionStartTime = null;
+            multipleFacesStartTime = null;
+
+            if (countText) countText.innerText = '0 khuôn mặt';
+            if (countDot) countDot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping';
+            if (countBadge) countBadge.className = 'absolute top-1.5 right-1.5 px-2 py-0.5 bg-rose-950/85 border border-rose-500/50 rounded-md text-[9px] font-bold text-rose-300 flex items-center gap-1.5 transition-all z-10';
+            if (wrapperEl) {
+                wrapperEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-500/50');
+                wrapperEl.classList.remove('border-slate-800', 'border-amber-500');
+            }
+            if (alertBanner) alertBanner.classList.remove('hidden');
+            if (alertText) alertText.innerText = 'Cảnh báo: 0 khuôn mặt!';
+
+            ctx.save();
+            ctx.strokeStyle = 'rgba(244, 63, 94, 0.5)';
+            ctx.setLineDash([8, 6]);
+            ctx.lineWidth = 2;
+            ctx.strokeRect(overlayCanvas.width * 0.18, overlayCanvas.height * 0.15, overlayCanvas.width * 0.64, overlayCanvas.height * 0.7);
+            ctx.restore();
+
+            if (absentStartTime === null) {
+                absentStartTime = now;
+            } else {
+                const absentMs = now - absentStartTime;
+                if (absentMs >= ABSENT_THRESHOLD_MS && (now - lastAbsentLogTime >= ANOMALY_LOG_COOLDOWN_MS)) {
+                    lastAbsentLogTime = now;
+                    const absentSec = Math.max(2, Math.round(absentMs / 1000));
+                    const msg = `Camera không phát hiện thấy thí sinh trước màn hình (Vắng mặt ${absentSec} giây)`;
+                    if (isExamActive) {
+                        showToastAlert('Cảnh báo vắng mặt', 'Không phát hiện thấy khuôn mặt thí sinh trước camera! Vui lòng ngồi trước màn hình.', 'danger');
+                        triggerInstantAnomalySnapshot('face_absent', msg, 0, absentSec, null, currentDetections);
+                    }
+                }
+            }
+        }
+
+        function handleMultipleFacesUI(ctx, boxes, wrapperEl, countText, countDot, countBadge, alertBanner, alertText, now) {
+            currentSustainedDirection = null;
+            sustainedDirectionStartTime = null;
+            const faceCount = boxes.length;
+
+            if (countText) countText.innerText = `${faceCount} người`;
+            if (countDot) countDot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping';
+            if (countBadge) countBadge.className = 'absolute top-1.5 right-1.5 px-2 py-0.5 bg-rose-950/85 border border-rose-500/50 rounded-md text-[9px] font-bold text-rose-300 flex items-center gap-1.5 transition-all z-10';
+            if (wrapperEl) {
+                wrapperEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-500/50');
+                wrapperEl.classList.remove('border-slate-800', 'border-amber-500');
+            }
+            if (alertBanner) alertBanner.classList.remove('hidden');
+            if (alertText) alertText.innerText = `Cảnh báo: Phát hiện ${faceCount} người!`;
+
+            boxes.forEach((box, idx) => {
+                drawFaceBoundingBox(ctx, box.flippedX, box.y, box.width, box.height, `Người #${idx + 1} (Vi phạm)`, '#f43f5e', '#ffffff');
+            });
+
+            if (multipleFacesStartTime === null) {
+                multipleFacesStartTime = now;
+            } else {
+                const multiMs = now - multipleFacesStartTime;
+                if (multiMs >= MULTIPLE_THRESHOLD_MS && (now - lastMultipleLogTime >= ANOMALY_LOG_COOLDOWN_MS)) {
+                    lastMultipleLogTime = now;
+                    const msg = `Phát hiện ${faceCount} người cùng xuất hiện trước camera (Nghi vấn có người trợ giúp)`;
+                    if (isExamActive) {
+                        showToastAlert('Cảnh báo vi phạm', `Phát hiện ${faceCount} người trước camera! Vui lòng chỉ một mình làm bài thi.`, 'danger');
+                        triggerInstantAnomalySnapshot('multiple_persons', msg, faceCount, null, null, currentDetections);
+                    }
+                }
+            }
+        }
+
+        async function initFallbackFaceDetector() {
+            if (fallbackFaceDetectorReady || isFallbackFaceInitializing) return;
+            if (typeof faceapi === 'undefined' || !faceapi.nets || !faceapi.nets.tinyFaceDetector) return;
+
+            isFallbackFaceInitializing = true;
+            try {
+                if (!faceapi.nets.tinyFaceDetector.params) {
+                    const modelsUrl = ensureHttps('{{ asset("vendor/face-api/models") }}');
+                    await faceapi.nets.tinyFaceDetector.loadFromUri(modelsUrl);
+                }
+                fallbackFaceDetectorReady = true;
+                console.log('[AI Proctor] Đã sẵn sàng bộ nhận diện khuôn mặt dự phòng (TinyFaceDetector).');
+            } catch (err) {
+                isFallbackFaceInitializing = false;
+                console.warn('[AI Proctor] Không thể nạp TinyFaceDetector dự phòng:', err);
+            }
+        }
+
+        function renderFallbackOverlay() {
+            const video = document.getElementById('proctorVideo');
+            const canvasState = syncOverlayCanvas(video);
+            if (!canvasState) return;
+
+            const { overlayCanvas, ctx, wrapperEl } = canvasState;
+            const countBadge = document.getElementById('proctorFaceCountBadge');
+            const countDot = document.getElementById('proctorFaceCountDot');
+            const countText = document.getElementById('proctorFaceCountText');
+            const alertBanner = document.getElementById('proctorAlertBanner');
+            const alertText = document.getElementById('proctorAlertText');
+            const now = Date.now();
+
+            let boxes = cachedFallbackBoxes;
+            let hasFaceSource = hasFallbackFaceResult;
+
+            if (!hasFaceSource && yoloSession) {
+                boxes = currentDetections
+                    .filter(d => d.label === 'person')
+                    .map(d => {
+                        const w = d.box[2] - d.box[0];
+                        const h = d.box[3] - d.box[1];
+                        return {
+                            flippedX: overlayCanvas.width - (d.box[0] + w),
+                            y: d.box[1],
+                            width: w,
+                            height: h
+                        };
+                    });
+                hasFaceSource = true;
+            }
+
+            if (hasFaceSource) {
+                const faceCount = boxes.length;
+                currentFaceCount = faceCount;
+
+                if (faceCount === 0) {
+                    handleZeroFacesUI(ctx, overlayCanvas, wrapperEl, countText, countDot, countBadge, alertBanner, alertText, now);
+                } else if (faceCount > 1) {
+                    absentStartTime = null;
+                    handleMultipleFacesUI(ctx, boxes, wrapperEl, countText, countDot, countBadge, alertBanner, alertText, now);
+                } else {
+                    absentStartTime = null;
+                    multipleFacesStartTime = null;
+                    if (countText) countText.innerText = '1 thí sinh';
+                    if (countDot) countDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
+                    if (countBadge) countBadge.className = 'absolute top-1.5 right-1.5 px-2 py-0.5 bg-black/75 border border-white/10 rounded-md text-[9px] font-bold text-emerald-400 flex items-center gap-1.5 transition-all z-10';
+                    if (wrapperEl) {
+                        wrapperEl.classList.remove('border-rose-500', 'ring-2', 'ring-rose-500/50', 'border-amber-500');
+                        wrapperEl.classList.add('border-slate-800');
+                    }
+                    if (alertBanner) alertBanner.classList.add('hidden');
+
+                    const box = boxes[0];
+                    drawFaceBoundingBox(ctx, box.flippedX, box.y, box.width, box.height, 'Thí sinh (Hợp lệ)', '#10b981', '#ffffff');
+                }
+            }
+
+            drawYoloDetections(ctx, overlayCanvas, false);
+        }
+
+        async function runFallbackFaceDetection(video) {
+            if (!fallbackFaceDetectorReady || isFallbackFaceProcessing || isSubmitting) return;
+            isFallbackFaceProcessing = true;
+            try {
+                const detections = await faceapi.detectAllFaces(
+                    video,
+                    new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.4 })
+                );
+                const vw = video.videoWidth || 640;
+                cachedFallbackBoxes = detections.map(det => {
+                    const b = det.box;
+                    return {
+                        flippedX: vw - (b.x + b.width),
+                        y: b.y,
+                        width: b.width,
+                        height: b.height
+                    };
+                });
+                hasFallbackFaceResult = true;
+                if (!isFaceMeshReady) {
+                    renderFallbackOverlay();
+                }
+            } catch (err) {
+                console.warn('[AI Proctor] Fallback FaceDetector error:', err);
+            } finally {
+                isFallbackFaceProcessing = false;
+            }
+        }
+
+        function onFaceMeshResults(results) {
+            const video = document.getElementById('proctorVideo');
+            const canvasState = syncOverlayCanvas(video);
+            if (!canvasState) return;
+
+            lastFaceMeshResultTime = Date.now();
+            const { overlayCanvas, ctx, wrapperEl } = canvasState;
+
             const countBadge = document.getElementById('proctorFaceCountBadge');
             const countDot = document.getElementById('proctorFaceCountDot');
             const countText = document.getElementById('proctorFaceCountText');
@@ -1776,41 +2103,7 @@
 
             // 1. PHÁT HIỆN 0 KHUÔN MẶT (VẮNG MẶT >= 2.5s)
             if (faceCount === 0) {
-                currentSustainedDirection = null;
-                sustainedDirectionStartTime = null;
-                multipleFacesStartTime = null;
-
-                if (countText) countText.innerText = '0 khuôn mặt';
-                if (countDot) countDot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping';
-                if (countBadge) countBadge.className = 'absolute top-1.5 right-1.5 px-2 py-0.5 bg-rose-950/85 border border-rose-500/50 rounded-md text-[9px] font-bold text-rose-300 flex items-center gap-1.5 transition-all z-10';
-                if (wrapperEl) {
-                    wrapperEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-500/50');
-                    wrapperEl.classList.remove('border-slate-800', 'border-amber-500');
-                }
-                if (alertBanner) alertBanner.classList.remove('hidden');
-                if (alertText) alertText.innerText = 'Cảnh báo: 0 khuôn mặt!';
-
-                ctx.save();
-                ctx.strokeStyle = 'rgba(244, 63, 94, 0.5)';
-                ctx.setLineDash([8, 6]);
-                ctx.lineWidth = 2;
-                ctx.strokeRect(overlayCanvas.width * 0.18, overlayCanvas.height * 0.15, overlayCanvas.width * 0.64, overlayCanvas.height * 0.7);
-                ctx.restore();
-
-                if (absentStartTime === null) {
-                    absentStartTime = now;
-                } else {
-                    const absentMs = now - absentStartTime;
-                    if (absentMs >= ABSENT_THRESHOLD_MS && (now - lastAbsentLogTime >= ANOMALY_LOG_COOLDOWN_MS)) {
-                        lastAbsentLogTime = now;
-                        const absentSec = Math.max(2, Math.round(absentMs / 1000));
-                        const msg = `Camera không phát hiện thấy thí sinh trước màn hình (Vắng mặt ${absentSec} giây)`;
-                        if (isExamActive) {
-                            showToastAlert('Cảnh báo vắng mặt', 'Không phát hiện thấy khuôn mặt thí sinh trước camera! Vui lòng ngồi trước màn hình.', 'danger');
-                            triggerInstantAnomalySnapshot('face_absent', msg, 0, absentSec, null, currentDetections);
-                        }
-                    }
-                }
+                handleZeroFacesUI(ctx, overlayCanvas, wrapperEl, countText, countDot, countBadge, alertBanner, alertText, now);
                 drawYoloDetections(ctx, overlayCanvas);
                 return;
             } else {
@@ -1819,37 +2112,8 @@
 
             // 2. PHÁT HIỆN TỪ 2 KHUÔN MẶT TRỞ LÊN (> 1 NGƯỜI >= 1.0s)
             if (faceCount > 1) {
-                currentSustainedDirection = null;
-                sustainedDirectionStartTime = null;
-
-                if (countText) countText.innerText = `${faceCount} người`;
-                if (countDot) countDot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping';
-                if (countBadge) countBadge.className = 'absolute top-1.5 right-1.5 px-2 py-0.5 bg-rose-950/85 border border-rose-500/50 rounded-md text-[9px] font-bold text-rose-300 flex items-center gap-1.5 transition-all z-10';
-                if (wrapperEl) {
-                    wrapperEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-500/50');
-                    wrapperEl.classList.remove('border-slate-800', 'border-amber-500');
-                }
-                if (alertBanner) alertBanner.classList.remove('hidden');
-                if (alertText) alertText.innerText = `Cảnh báo: Phát hiện ${faceCount} người!`;
-
-                results.multiFaceLandmarks.forEach((lm, idx) => {
-                    const box = computeLandmarkBox(lm, overlayCanvas.width, overlayCanvas.height);
-                    drawFaceBoundingBox(ctx, box.flippedX, box.y, box.width, box.height, `Người #${idx + 1} (Vi phạm)`, '#f43f5e', '#ffffff');
-                });
-
-                if (multipleFacesStartTime === null) {
-                    multipleFacesStartTime = now;
-                } else {
-                    const multiMs = now - multipleFacesStartTime;
-                    if (multiMs >= MULTIPLE_THRESHOLD_MS && (now - lastMultipleLogTime >= ANOMALY_LOG_COOLDOWN_MS)) {
-                        lastMultipleLogTime = now;
-                        const msg = `Phát hiện ${faceCount} người cùng xuất hiện trước camera (Nghi vấn có người trợ giúp)`;
-                        if (isExamActive) {
-                            showToastAlert('Cảnh báo vi phạm', `Phát hiện ${faceCount} người trước camera! Vui lòng chỉ một mình làm bài thi.`, 'danger');
-                            triggerInstantAnomalySnapshot('multiple_persons', msg, faceCount, null, null, currentDetections);
-                        }
-                    }
-                }
+                const boxes = results.multiFaceLandmarks.map(lm => computeLandmarkBox(lm, overlayCanvas.width, overlayCanvas.height));
+                handleMultipleFacesUI(ctx, boxes, wrapperEl, countText, countDot, countBadge, alertBanner, alertText, now);
                 drawYoloDetections(ctx, overlayCanvas);
                 return;
             } else {
@@ -1953,32 +2217,44 @@
             drawYoloDetections(ctx, overlayCanvas);
         }
 
+        let isFaceMeshInitializing = false;
         async function initMediaPipeFaceMesh() {
+            if (isFaceMeshReady || isFaceMeshInitializing) return;
+
             if (typeof FaceMesh === 'undefined') {
-                console.warn('[AI Proctor] MediaPipe FaceMesh chưa sẵn sàng, thử lại sau 500ms...');
-                setTimeout(initMediaPipeFaceMesh, 500);
+                console.warn('[AI Proctor] MediaPipe FaceMesh chưa sẵn sàng, chuyển sang bộ nhận diện dự phòng...');
+                initFallbackFaceDetector();
                 return;
             }
 
+            isFaceMeshInitializing = true;
             try {
-                faceMeshInstance = new FaceMesh({
-                    locateFile: (file) => {
-                        return `{{ asset('vendor/mediapipe') }}/${file}`;
-                    }
+                const baseUrl = window.__mediapipeBaseUrl || ensureHttps('{{ asset("vendor/mediapipe") }}');
+                const fm = new FaceMesh({
+                    locateFile: (file) => `${baseUrl}/${file}`
                 });
 
-                faceMeshInstance.setOptions({
+                fm.setOptions({
                     maxNumFaces: 4,
                     refineLandmarks: true,
                     minDetectionConfidence: 0.5,
                     minTrackingConfidence: 0.5
                 });
 
-                faceMeshInstance.onResults(onFaceMeshResults);
-                await faceMeshInstance.initialize();
+                fm.onResults(onFaceMeshResults);
+                await fm.initialize();
+
+                // Chỉ gán instance & bật cờ sẵn sàng SAU KHI WASM initialize() hoàn tất để tránh crash Emscripten Module.arguments
+                faceMeshInstance = fm;
+                isFaceMeshReady = true;
+                faceMeshErrorCount = 0;
                 console.log('[AI Proctor] MediaPipe Face Mesh đã khởi tạo thành công!');
             } catch (err) {
-                console.error('[AI Proctor] Lỗi khởi tạo MediaPipe Face Mesh:', err);
+                faceMeshInstance = null;
+                isFaceMeshReady = false;
+                isFaceMeshInitializing = false;
+                console.error('[AI Proctor] Lỗi khởi tạo MediaPipe Face Mesh, kích hoạt chế độ dự phòng:', err);
+                initFallbackFaceDetector();
             }
         }
 
@@ -1994,20 +2270,40 @@
             try {
                 const video = document.getElementById('proctorVideo');
                 if (video && !video.paused && !video.ended && video.readyState >= 2 && video.videoWidth > 0 && video.videoHeight > 0) {
-                    // 1. Gửi frame tới MediaPipe Face Mesh
-                    if (faceMeshInstance && !isFaceMeshProcessing) {
+                    const now = Date.now();
+
+                    // 1. Gửi frame tới MediaPipe Face Mesh (chỉ khi đã initialize() xong)
+                    if (faceMeshInstance && isFaceMeshReady && !isFaceMeshProcessing) {
                         isFaceMeshProcessing = true;
                         faceMeshInstance.send({ image: video })
+                            .then(() => {
+                                faceMeshErrorCount = 0;
+                            })
                             .catch(fmErr => {
-                                // Bỏ qua frame rơi
+                                faceMeshErrorCount++;
+                                if (faceMeshErrorCount <= 3) {
+                                    console.warn('[AI Proctor] MediaPipe send error:', fmErr);
+                                }
+                                if (faceMeshErrorCount >= 10) {
+                                    console.warn('[AI Proctor] MediaPipe lỗi liên tiếp, chuyển sang bộ nhận diện dự phòng.');
+                                    isFaceMeshReady = false;
+                                    initFallbackFaceDetector();
+                                }
                             })
                             .finally(() => {
                                 isFaceMeshProcessing = false;
                             });
+                    } else if (!isFaceMeshReady) {
+                        // Chế độ dự phòng khi MediaPipe đang tải hoặc gặp lỗi: chạy TinyFaceDetector + render YOLO box
+                        if (fallbackFaceDetectorReady && !isFallbackFaceProcessing && (now - lastFallbackFaceTime >= 220)) {
+                            lastFallbackFaceTime = now;
+                            runFallbackFaceDetection(video);
+                        } else if (!fallbackFaceDetectorReady && (now - lastFaceMeshResultTime >= 400)) {
+                            renderFallbackOverlay();
+                        }
                     }
 
                     // 2. Chạy YOLOv8 Client-side định kỳ mỗi 800ms
-                    const now = Date.now();
                     if (yoloSession && !isYoloInferencing && (now - yoloLastInferenceTime >= YOLO_INTERVAL_MS)) {
                         yoloLastInferenceTime = now;
                         runYoloInference().catch(err => {
@@ -2030,9 +2326,25 @@
             // Bắt đầu loop ngay để hiển thị camera và giao diện
             scheduleNextVideoFrame();
 
-            // Khởi tạo song song ngầm cả Face Mesh và YOLOv8
-            initMediaPipeFaceMesh();
-            initClientYolo();
+            // Nếu MediaPipe mất hơn 2s để nạp WASM, bật sẵn bộ nhận diện dự phòng để khung & đếm khuôn mặt hiện ngay
+            setTimeout(() => {
+                if (!isFaceMeshReady && isRealtimeEngineRunning && !isSubmitting) {
+                    initFallbackFaceDetector();
+                }
+            }, 2000);
+
+            // Khởi tạo tuần tự (FaceMesh trước, sau đó YOLO) để triệt tiêu va chạm WebAssembly Module trong trình duyệt
+            try {
+                await initMediaPipeFaceMesh();
+            } catch (e) {
+                console.warn('[AI Proctor] Bỏ qua lỗi khởi tạo FaceMesh:', e);
+            }
+
+            try {
+                await initClientYolo();
+            } catch (e) {
+                console.warn('[AI Proctor] Bỏ qua lỗi khởi tạo YOLOv8:', e);
+            }
         }
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -2605,9 +2917,9 @@
                 <canvas id="proctorOverlayCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
                 <!-- Face Count HUD Badge (Top Right) -->
-                <div id="proctorFaceCountBadge" class="absolute top-1.5 right-1.5 px-2 py-0.5 bg-black/75 backdrop-blur-md rounded-md text-[9px] font-bold text-emerald-400 flex items-center gap-1.5 transition-all z-10 border border-white/10 shadow-sm">
-                    <span id="proctorFaceCountDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    <span id="proctorFaceCountText">1 khuôn mặt</span>
+                <div id="proctorFaceCountBadge" class="absolute top-1.5 right-1.5 px-2 py-0.5 bg-black/75 backdrop-blur-md rounded-md text-[9px] font-bold text-slate-300 flex items-center gap-1.5 transition-all z-10 border border-white/10 shadow-sm">
+                    <span id="proctorFaceCountDot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="proctorFaceCountText">Đang khởi động AI...</span>
                 </div>
 
                 <!-- Alert Overlay Banner (Appears when 0 or >1 faces) -->

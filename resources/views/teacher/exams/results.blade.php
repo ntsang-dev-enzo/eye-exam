@@ -11,11 +11,11 @@
             <span class="text-sm font-semibold text-gray-900">Kết quả Đề thi</span>
         </div>
         <div class="flex flex-wrap items-center gap-2.5">
-            <a href="{{ route('teacher.exams.export-excel', $exam) }}" class="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 rounded-xl transition-colors font-semibold text-sm flex items-center gap-2 shadow-2xs" title="Tải bảng điểm Excel (.xls)">
+            <a href="{{ route('teacher.exams.export-excel', ['exam' => $exam->id, 'class_id' => $selectedClassId ?? 'all']) }}" class="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 rounded-xl transition-colors font-semibold text-sm flex items-center gap-2 shadow-2xs" title="Tải bảng điểm Excel (.xls)">
                 <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                 Xuất Excel
             </a>
-            <a href="{{ route('teacher.exams.export-pdf', $exam) }}?print=1" target="_blank" class="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 rounded-xl transition-colors font-semibold text-sm flex items-center gap-2 shadow-2xs" title="In hoặc lưu báo cáo PDF">
+            <a href="{{ route('teacher.exams.export-pdf', ['exam' => $exam->id, 'class_id' => $selectedClassId ?? 'all', 'print' => 1]) }}" target="_blank" class="px-3.5 py-2 bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 rounded-xl transition-colors font-semibold text-sm flex items-center gap-2 shadow-2xs" title="In hoặc lưu báo cáo PDF">
                 <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
                 Xuất PDF
             </a>
@@ -31,14 +31,79 @@
     
     <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-            <h2 class="text-2xl font-bold text-gray-900">Kết quả: {{ $exam->title }}</h2>
-            <p class="text-sm text-gray-500 mt-1">Mã đề: <span class="font-bold text-gray-800">{{ $exam->code }}</span> - Môn: <span class="font-bold text-gray-800">{{ $exam->subject->name ?? 'N/A' }}</span></p>
+            <div class="flex items-center gap-2.5 flex-wrap">
+                <h2 class="text-2xl font-bold text-gray-900">Kết quả: {{ $exam->title }}</h2>
+                @if($hasEssay ?? false)
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-50 text-purple-700 border border-purple-200">
+                        Có phần tự luận
+                    </span>
+                @endif
+            </div>
+            <p class="text-sm text-gray-500 mt-1">Mã đề: <span class="font-bold text-gray-800">{{ $exam->code }}</span> - Môn: <span class="font-bold text-gray-800">{{ $exam->subject->name ?? 'N/A' }}</span> • Thang điểm: <span class="font-bold text-gray-800">{{ $maxTotalPoints ?? 10 }}</span></p>
         </div>
         <div class="text-right">
             <p class="text-sm text-gray-600">Tổng quan: <span class="font-bold text-blue-600">{{ $stats['total'] }}</span> lượt nộp bài</p>
-            <p class="text-xs text-gray-500 mt-1">Trạng thái đề: <span class="font-medium {{ $exam->status === 'published' ? 'text-blue-600' : 'text-rose-600' }}">{{ $exam->status === 'published' ? 'Mở' : 'Đóng' }}</span></p>
+            @if(($stats['pending_essay'] ?? 0) > 0)
+                <p class="text-xs font-bold text-amber-600 mt-1">Chờ chấm tự luận: {{ $stats['pending_essay'] }} bài</p>
+            @else
+                <p class="text-xs text-gray-500 mt-1">Trạng thái đề: <span class="font-medium {{ $exam->status === 'published' ? 'text-blue-600' : 'text-rose-600' }}">{{ $exam->status === 'published' ? 'Mở' : 'Đóng' }}</span></p>
+            @endif
         </div>
     </div>
+
+    <!-- Bộ lọc Xem điểm theo Lớp -->
+    @if(isset($examClasses) && $examClasses->isNotEmpty())
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-indigo-100 shadow-sm space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    </span>
+                    <div>
+                        <h3 class="text-sm font-bold text-gray-900">Xem điểm theo lớp học phần</h3>
+                        <p class="text-xs text-gray-500">Chọn lớp để xem riêng bảng điểm và thống kê của lớp đó</p>
+                    </div>
+                </div>
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 self-start sm:self-auto">
+                    @if($selectedClass)
+                        Đang xem: {{ $selectedClass->name }}
+                    @elseif(($selectedClassId ?? 'all') === 'unassigned')
+                        Đang xem: Chưa xếp lớp
+                    @else
+                        Đang xem: Tất cả lớp
+                    @endif
+                </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+                @foreach($examClasses as $cls)
+                    @php
+                        $isActiveClass = ((string)($selectedClassId ?? '') === (string)$cls->id);
+                        $clsCount = $classCounts[$cls->id] ?? 0;
+                    @endphp
+                    <a href="{{ route('teacher.exams.results', ['exam' => $exam->id, 'class_id' => $cls->id]) }}"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all {{ $isActiveClass ? 'bg-blue-600 text-white shadow-sm ring-2 ring-blue-200' : 'bg-slate-50 hover:bg-blue-50 text-slate-700 hover:text-blue-700 border border-slate-200' }}">
+                        <span>{{ $cls->name }}</span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[10px] {{ $isActiveClass ? 'bg-blue-700 text-white' : 'bg-white text-slate-500 border border-slate-200' }}">{{ $clsCount }}</span>
+                    </a>
+                @endforeach
+
+                @if(($unassignedCount ?? 0) > 0)
+                    <a href="{{ route('teacher.exams.results', ['exam' => $exam->id, 'class_id' => 'unassigned']) }}"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all {{ ($selectedClassId ?? '') === 'unassigned' ? 'bg-amber-600 text-white shadow-sm ring-2 ring-amber-200' : 'bg-slate-50 hover:bg-amber-50 text-slate-700 hover:text-amber-700 border border-slate-200' }}">
+                        <span>Chưa xếp lớp</span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[10px] {{ ($selectedClassId ?? '') === 'unassigned' ? 'bg-amber-700 text-white' : 'bg-white text-slate-500 border border-slate-200' }}">{{ $unassignedCount }}</span>
+                    </a>
+                @endif
+
+                <a href="{{ route('teacher.exams.results', ['exam' => $exam->id, 'class_id' => 'all']) }}"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all {{ ($selectedClassId ?? '') === 'all' ? 'bg-slate-800 text-white shadow-sm' : 'bg-white hover:bg-slate-100 text-slate-600 border border-slate-200' }}">
+                    <span>Tất cả lớp</span>
+                    <span class="px-1.5 py-0.5 rounded-md text-[10px] {{ ($selectedClassId ?? '') === 'all' ? 'bg-slate-700 text-white' : 'bg-slate-100 text-slate-500' }}">{{ $totalAllAttempts ?? $attempts->count() }}</span>
+                </a>
+            </div>
+        </div>
+    @endif
 
     <!-- Stats Cards -->
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
@@ -95,6 +160,13 @@
                                     <div>
                                         <p class="text-sm font-bold text-gray-900">{{ $attempt->student->name ?? 'Sinh viên vô danh' }}</p>
                                         <p class="text-xs text-gray-500 font-mono">{{ $attempt->student->code ?? '' }} • {{ $attempt->student->email ?? '' }}</p>
+                                        @if($attempt->student && $attempt->student->schoolClasses->isNotEmpty())
+                                            <div class="flex flex-wrap gap-1 mt-1">
+                                                @foreach($attempt->student->schoolClasses as $stClass)
+                                                    <span class="inline-block px-1.5 py-0.5 rounded text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">{{ $stClass->name }}</span>
+                                                @endforeach
+                                            </div>
+                                        @endif
                                     </div>
                                 </div>
                             </td>
@@ -115,7 +187,20 @@
                             </td>
                             <td class="px-6 py-4 text-center">
                                 @if($attempt->status === 'submitted')
-                                    <span class="text-lg font-black text-blue-600">{{ $attempt->score_value }}</span>
+                                    <div class="flex flex-col items-center gap-1">
+                                        <span class="text-lg font-black {{ ($hasEssay ?? false) && $attempt->grading_status === 'pending_essay' ? 'text-amber-600' : 'text-blue-600' }}">{{ $attempt->score_value }}</span>
+                                        @if($hasEssay ?? false)
+                                            @if($attempt->grading_status === 'pending_essay')
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">
+                                                    Chờ chấm TL ({{ $attempt->graded_essay_count ?? 0 }}/{{ $attempt->total_essay_count ?? 0 }})
+                                                </span>
+                                            @else
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                                    Đã chấm TL
+                                                </span>
+                                            @endif
+                                        @endif
+                                    </div>
                                 @else
                                     <span class="text-sm text-gray-400">-</span>
                                 @endif
@@ -173,9 +258,18 @@
                                 @endif
                             </td>
                             <td class="px-6 py-4 text-right">
-                                <button type="button" onclick="event.stopPropagation(); openStudentBehaviorModal({{ $attempt->id }});" class="inline-flex items-center px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs rounded-xl transition-colors border border-blue-200 shadow-sm">
-                                    Xem hành vi
-                                </button>
+                                <div class="inline-flex items-center justify-end gap-1.5 flex-wrap">
+                                    @if(($hasEssay ?? false) && $attempt->status === 'submitted')
+                                        <button type="button" onclick="event.stopPropagation(); openEssayGradingModal({{ $attempt->id }});"
+                                            class="inline-flex items-center gap-1 px-3 py-1.5 {{ $attempt->grading_status === 'pending_essay' ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-600 animate-pulse' : 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border-indigo-200' }} font-bold text-xs rounded-xl transition-colors border shadow-sm cursor-pointer">
+                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                                            {{ $attempt->grading_status === 'pending_essay' ? 'Chấm tự luận' : 'Sửa điểm TL' }}
+                                        </button>
+                                    @endif
+                                    <button type="button" onclick="event.stopPropagation(); openStudentBehaviorModal({{ $attempt->id }});" class="inline-flex items-center px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs rounded-xl transition-colors border border-blue-200 shadow-sm cursor-pointer">
+                                        Xem hành vi
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     @empty
@@ -368,6 +462,8 @@
                     <button type="button" onclick="closeBehaviorModal()" class="px-4 py-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl transition-colors shadow-2xs">
                         Đóng cửa sổ
                     </button>
+                </div>
+            </div>
         </div>
     </div>
 </div>
@@ -882,6 +978,323 @@
         });
 
         container.appendChild(timelineList);
+    }
+</script>
+
+<!-- ====================================================
+     ESSAY GRADING MODAL (CHẤM ĐIỂM TỰ LUẬN)
+     ==================================================== -->
+<div id="essayGradingModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity" onclick="closeEssayGradingModal()"></div>
+    <div class="flex items-center justify-center min-h-screen px-3 sm:px-4 py-4">
+        <div class="relative bg-white rounded-3xl text-left overflow-hidden shadow-2xl w-full max-w-4xl max-h-[92vh] flex flex-col z-10">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-indigo-50/80 to-purple-50/70 flex items-center justify-between shrink-0">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800">Chấm phần Tự luận</span>
+                        <h3 id="essayStudentName" class="text-lg font-black text-gray-900">Đang tải...</h3>
+                    </div>
+                    <p id="essayStudentMeta" class="text-xs text-gray-500 mt-0.5">...</p>
+                </div>
+                <button type="button" onclick="closeEssayGradingModal()" class="text-gray-400 hover:text-gray-600 p-1.5 rounded-xl hover:bg-white transition-colors">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Score Overview Strip -->
+            <div class="px-6 py-3 bg-slate-50 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-3 text-xs shrink-0">
+                <div class="flex items-center gap-4 flex-wrap">
+                    <span class="text-slate-600">Điểm trắc nghiệm: <strong id="essayMcScore" class="text-slate-900">0</strong></span>
+                    <span class="text-slate-300">|</span>
+                    <span class="text-slate-600">Tự luận tối đa: <strong id="essayMaxSectionScore" class="text-purple-700">0</strong></span>
+                </div>
+                <div class="bg-white px-3 py-1 rounded-xl border border-indigo-200 shadow-2xs">
+                    <span class="text-slate-600 font-semibold">Tổng điểm dự kiến: </span>
+                    <strong id="essayLiveTotalScore" class="text-indigo-700 font-black text-sm">0</strong>
+                </div>
+            </div>
+
+            <!-- Questions Body -->
+            <div id="essayQuestionsList" class="flex-1 overflow-y-auto p-6 space-y-5 bg-slate-50/50">
+                <div class="text-center py-12 text-gray-400 text-sm">Đang tải danh sách câu tự luận...</div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 border-t border-gray-100 bg-white flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <p id="essaySaveStatusMsg" class="text-xs text-slate-500">Chọn Đúng/Sai hoặc nhập số điểm trên điểm tối đa của từng câu rồi bấm Lưu.</p>
+                <div class="flex items-center gap-2.5">
+                    <button type="button" onclick="closeEssayGradingModal()" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold rounded-xl transition-colors cursor-pointer">
+                        Đóng
+                    </button>
+                    <button type="button" id="btnSaveEssayGrading" onclick="submitEssayGrading()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-md transition-colors flex items-center gap-1.5 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        <span>Lưu kết quả chấm bài</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let gradingAttemptId = null;
+    let gradingState = {
+        mcScore: 0,
+        totalMaxPoints: 10,
+        essays: []
+    };
+
+    function escapeHtmlText(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    async function openEssayGradingModal(attemptId) {
+        gradingAttemptId = attemptId;
+        document.getElementById('essayGradingModal').classList.remove('hidden');
+        document.getElementById('essayQuestionsList').innerHTML = '<div class="text-center py-12 text-gray-400 text-sm">Đang tải bài làm tự luận...</div>';
+        document.getElementById('essaySaveStatusMsg').className = 'text-xs text-slate-500';
+        document.getElementById('essaySaveStatusMsg').textContent = 'Chọn Đúng/Sai hoặc nhập số điểm trên điểm tối đa của từng câu rồi bấm Lưu.';
+
+        try {
+            const res = await fetch(`/giang-vien/de-thi/${examId}/luot-thi/${attemptId}/cham-tu-luan`, {
+                headers: { 'Accept': 'application/json' }
+            });
+            if (!res.ok) throw new Error('Không thể tải dữ liệu chấm bài');
+            const data = await res.json();
+
+            document.getElementById('essayStudentName').textContent = data.student.name;
+            document.getElementById('essayStudentMeta').textContent = `Mã SV: ${data.student.code} • Nộp lúc: ${data.attempt.submitted_at}`;
+            document.getElementById('essayMcScore').textContent = `${data.summary.mc_score} / ${data.summary.mc_max_points} đ`;
+            document.getElementById('essayMaxSectionScore').textContent = `${data.summary.essay_max_points} đ`;
+
+            gradingState.mcScore = Number(data.summary.mc_score || 0);
+            gradingState.totalMaxPoints = Number(data.summary.total_max_points || 10);
+            gradingState.essays = (data.essays || []).map(item => ({
+                ...item,
+                // Giữ nguyên null nếu chưa chấm để giảng viên tự xác nhận
+                draft_is_correct: item.is_graded ? Boolean(item.is_correct) : null,
+                draft_points: item.is_graded && item.points_earned !== null ? Number(item.points_earned) : '',
+                draft_comment: item.teacher_comment || ''
+            }));
+
+            renderEssayGradingCards();
+            updateLiveEssayTotal();
+        } catch (err) {
+            console.error(err);
+            document.getElementById('essayQuestionsList').innerHTML = '<div class="text-center py-12 text-rose-600 text-sm font-semibold">Lỗi tải dữ liệu bài tự luận. Vui lòng thử lại!</div>';
+        }
+    }
+
+    function closeEssayGradingModal() {
+        document.getElementById('essayGradingModal').classList.add('hidden');
+        gradingAttemptId = null;
+    }
+
+    function updateLiveEssayTotal() {
+        let essaySum = 0;
+        gradingState.essays.forEach(item => {
+            const p = parseFloat(item.draft_points);
+            if (!isNaN(p) && p > 0) essaySum += p;
+        });
+        const total = gradingState.mcScore + essaySum;
+        document.getElementById('essayLiveTotalScore').textContent = `${total.toFixed(2)} / ${gradingState.totalMaxPoints.toFixed(2)} đ`;
+    }
+
+    function setEssayCorrectness(idx, isCorrect) {
+        const item = gradingState.essays[idx];
+        if (!item) return;
+
+        item.draft_is_correct = isCorrect;
+        if (isCorrect) {
+            const currentVal = parseFloat(item.draft_points);
+            if (isNaN(currentVal) || currentVal === 0) {
+                item.draft_points = item.max_points;
+            }
+        } else {
+            item.draft_points = 0;
+        }
+        renderEssayGradingCards();
+        updateLiveEssayTotal();
+    }
+
+    function onEssayPointsInput(idx, rawVal) {
+        const item = gradingState.essays[idx];
+        if (!item) return;
+
+        if (rawVal === '') {
+            item.draft_points = '';
+            updateLiveEssayTotal();
+            return;
+        }
+
+        let val = parseFloat(rawVal);
+        if (isNaN(val) || val < 0) val = 0;
+        if (val > item.max_points) val = item.max_points;
+
+        item.draft_points = val;
+        // Gợi ý xác nhận đúng/sai theo điểm nhập (vẫn có thể đổi bằng nút Đúng/Sai)
+        item.draft_is_correct = val > 0;
+        syncEssayButtonStyles(idx);
+        updateLiveEssayTotal();
+    }
+
+    function syncEssayButtonStyles(idx) {
+        const item = gradingState.essays[idx];
+        const btnTrue = document.getElementById(`essayBtnTrue-${idx}`);
+        const btnFalse = document.getElementById(`essayBtnFalse-${idx}`);
+        if (!btnTrue || !btnFalse) return;
+
+        if (item.draft_is_correct === true) {
+            btnTrue.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white border border-emerald-700 shadow-sm cursor-pointer transition-all';
+            btnFalse.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-300 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300 cursor-pointer transition-all';
+        } else if (item.draft_is_correct === false) {
+            btnTrue.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-300 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300 cursor-pointer transition-all';
+            btnFalse.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-600 text-white border border-rose-700 shadow-sm cursor-pointer transition-all';
+        } else {
+            btnTrue.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-emerald-700 border border-emerald-300 hover:bg-emerald-50 cursor-pointer transition-all';
+            btnFalse.className = 'px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-rose-700 border border-rose-300 hover:bg-rose-50 cursor-pointer transition-all';
+        }
+    }
+
+    function renderEssayGradingCards() {
+        const container = document.getElementById('essayQuestionsList');
+        if (gradingState.essays.length === 0) {
+            container.innerHTML = '<div class="text-center py-10 text-gray-500 text-sm">Đề thi này không có câu hỏi tự luận nào.</div>';
+            return;
+        }
+
+        container.innerHTML = '';
+        gradingState.essays.forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'bg-white rounded-2xl border border-slate-200 shadow-xs p-5 space-y-4';
+
+            const statusBadge = item.draft_is_correct === true
+                ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Xác nhận: Đúng</span>'
+                : (item.draft_is_correct === false
+                    ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800">Xác nhận: Sai</span>'
+                    : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Chờ chấm</span>');
+
+            const studentAnsHtml = item.student_answer && item.student_answer.trim() !== ''
+                ? `<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">${escapeHtmlText(item.student_answer)}</div>`
+                : '<div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200 text-xs text-amber-800 italic">Sinh viên bỏ trống không trả lời câu này.</div>';
+
+            card.innerHTML = `
+                <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2.5 py-0.5 rounded-lg bg-indigo-50 text-indigo-700 font-black text-xs">Câu ${item.order}</span>
+                            <span class="text-xs font-bold text-slate-500">Điểm tối đa: <strong class="text-slate-900">${item.max_points} điểm</strong></span>
+                            ${statusBadge}
+                        </div>
+                        <p class="text-sm font-semibold text-slate-900 mt-2 leading-relaxed">${escapeHtmlText(item.content).replace(/\n/g, '<br>')}</p>
+                    </div>
+                </div>
+
+                <div>
+                    <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Bài làm của sinh viên:</p>
+                    ${studentAnsHtml}
+                </div>
+
+                <div class="pt-2 border-t border-slate-100 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+                    <div class="md:col-span-5 flex items-center gap-2 flex-wrap">
+                        <button type="button" id="essayBtnTrue-${idx}" onclick="setEssayCorrectness(${idx}, true)">
+                            ✓ Đúng (${item.max_points} đ)
+                        </button>
+                        <button type="button" id="essayBtnFalse-${idx}" onclick="setEssayCorrectness(${idx}, false)">
+                            ✕ Sai (0 đ)
+                        </button>
+                    </div>
+
+                    <div class="md:col-span-4 flex items-center gap-2">
+                        <label class="text-xs font-semibold text-slate-600 whitespace-nowrap">Điểm chấm:</label>
+                        <div class="relative flex-1 max-w-[140px]">
+                            <input type="number" step="0.01" min="0" max="${item.max_points}"
+                                value="${item.draft_points !== '' ? item.draft_points : ''}"
+                                placeholder="0 - ${item.max_points}"
+                                oninput="onEssayPointsInput(${idx}, this.value)"
+                                class="w-full px-3 py-1.5 pr-12 text-sm font-bold text-indigo-900 bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 text-right">
+                            <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] text-slate-500 font-semibold pointer-events-none">/ ${item.max_points}</span>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <input type="text"
+                            value="${escapeHtmlText(item.draft_comment)}"
+                            oninput="gradingState.essays[${idx}].draft_comment = this.value"
+                            placeholder="Nhận xét (tùy chọn)"
+                            class="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(card);
+            syncEssayButtonStyles(idx);
+        });
+    }
+
+    async function submitEssayGrading() {
+        if (!gradingAttemptId) return;
+
+        const msgEl = document.getElementById('essaySaveStatusMsg');
+        const btn = document.getElementById('btnSaveEssayGrading');
+
+        const grades = [];
+        for (let i = 0; i < gradingState.essays.length; i++) {
+            const item = gradingState.essays[i];
+            const pts = parseFloat(item.draft_points);
+            if (isNaN(pts) || pts < 0 || pts > item.max_points) {
+                msgEl.className = 'text-xs text-rose-600 font-bold';
+                msgEl.textContent = `Vui lòng nhập điểm hợp lệ (0 - ${item.max_points}) cho Câu ${item.order}.`;
+                return;
+            }
+            if (item.draft_is_correct === null) {
+                msgEl.className = 'text-xs text-rose-600 font-bold';
+                msgEl.textContent = `Vui lòng chọn xác nhận Đúng hoặc Sai cho Câu ${item.order}.`;
+                return;
+            }
+            grades.push({
+                question_id: item.question_id,
+                is_correct: item.draft_is_correct,
+                points_earned: Number(pts.toFixed(2)),
+                teacher_comment: item.draft_comment || ''
+            });
+        }
+
+        btn.disabled = true;
+        msgEl.className = 'text-xs text-indigo-600 font-semibold';
+        msgEl.textContent = 'Đang lưu kết quả chấm tự luận...';
+
+        try {
+            const res = await fetch(`/giang-vien/de-thi/${examId}/luot-thi/${gradingAttemptId}/cham-tu-luan`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({ grades })
+            });
+
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.error || 'Lỗi lưu kết quả chấm bài.');
+            }
+
+            closeEssayGradingModal();
+            window.location.reload();
+        } catch (err) {
+            msgEl.className = 'text-xs text-rose-600 font-bold';
+            msgEl.textContent = err.message || 'Có lỗi xảy ra khi lưu.';
+        } finally {
+            btn.disabled = false;
+        }
     }
 </script>
 @endsection

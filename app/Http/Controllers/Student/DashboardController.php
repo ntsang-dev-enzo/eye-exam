@@ -54,7 +54,8 @@ class DashboardController extends Controller
             $inProgressAttempt = $attempts->where('status', 'in_progress')->first();
             $submittedAttempts = $attempts->where('status', 'submitted');
             $submittedCount = $submittedAttempts->count();
-            $highestScore = $submittedAttempts->max('score_value');
+            $gradedAttempts = $submittedAttempts->where('grading_status', '!=', 'pending_essay');
+            $highestScore = $gradedAttempts->max('score_value');
 
             $isTimeEnded = $exam->end_at && $now->gt($exam->end_at);
             $isTimeNotStarted = $exam->start_at && $now->lt($exam->start_at);
@@ -64,7 +65,7 @@ class DashboardController extends Controller
 
             $exam->attempt_status = $latestAttempt ? $latestAttempt->status : null;
             $exam->submitted_count = $submittedCount;
-            $exam->score = $highestScore !== null ? $highestScore : ($latestAttempt ? $latestAttempt->score_value : null);
+            $exam->score = $highestScore;
             $exam->has_in_progress = (bool) $inProgressAttempt;
             $exam->can_review = ($submittedCount > 0 && (bool) $exam->allow_review);
             $exam->can_take = $isPublished && !$isTimeEnded && !$isTimeNotStarted && ($inProgressAttempt || $hasRetakeAvailable);

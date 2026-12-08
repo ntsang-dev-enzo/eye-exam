@@ -64,7 +64,8 @@ class ExamController extends Controller
             $inProgressAttempt = $attempts->where('status', 'in_progress')->first();
             $submittedAttempts = $attempts->where('status', 'submitted');
             $submittedCount = $submittedAttempts->count();
-            $highestScore = $submittedAttempts->max('score_value');
+            $gradedAttempts = $submittedAttempts->where('grading_status', '!=', 'pending_essay');
+            $highestScore = $gradedAttempts->max('score_value');
                 
             $isTimeEnded = $exam->end_at && $now->gt($exam->end_at);
             $isTimeNotStarted = $exam->start_at && $now->lt($exam->start_at);
@@ -74,8 +75,9 @@ class ExamController extends Controller
 
             $exam->attempt_status = $latestAttempt ? $latestAttempt->status : null;
             $exam->submitted_count = $submittedCount;
-            $exam->score = $highestScore !== null ? $highestScore : ($latestAttempt ? $latestAttempt->score_value : null);
-            $exam->latest_score = $latestAttempt ? $latestAttempt->score_value : null;
+            $exam->score = $highestScore;
+            $exam->latest_score = ($latestAttempt && $latestAttempt->grading_status !== 'pending_essay') ? $latestAttempt->score_value : null;
+            $exam->is_pending_essay = ($submittedCount > 0 && $gradedAttempts->isEmpty());
             $exam->has_in_progress = (bool) $inProgressAttempt;
             $exam->can_review = ($submittedCount > 0 && (bool) $exam->allow_review);
             $exam->can_take = $isPublished && !$isTimeEnded && !$isTimeNotStarted && ($inProgressAttempt || $hasRetakeAvailable);
@@ -536,8 +538,12 @@ class ExamController extends Controller
             return redirect()->route('student.exams.take', $exam)->with('error', "Không thể nộp bài! Bạn còn {$unanswered} câu hỏi chưa làm. Vui lòng hoàn thành 100% câu hỏi trước khi nộp.");
         }
 
+        $hasEssay = $exam->questions->contains('type', 'essay');
+
         $attempt->update([
             'status' => 'submitted',
+            'grading_status' => $hasEssay ? 'pending_essay' : 'graded',
+            'graded_at' => $hasEssay ? null : now(),
             'submitted_at' => now(),
             'score_value' => $totalScore,
             'correct_answers' => $correct,
@@ -545,7 +551,11 @@ class ExamController extends Controller
             'unanswered' => $unanswered,
         ]);
 
-        return redirect()->route('student.dashboard')->with('success', 'Nộp bài thi thành công!');
+        $msg = $hasEssay
+            ? 'Nộp bài thi thành công! Phần tự luận đang chờ giảng viên chấm điểm.'
+            : 'Nộp bài thi thành công!';
+
+        return redirect()->route('student.dashboard')->with('success', $msg);
     }
 
     public function cheat(Request $request, $attemptId)

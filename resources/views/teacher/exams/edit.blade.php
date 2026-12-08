@@ -273,6 +273,40 @@
                     </div>
                 </div>
 
+                <!-- Cấu hình Thang điểm mặc định & Chia đều điểm -->
+                <div class="mb-4 p-4 bg-gradient-to-r from-blue-50/80 to-indigo-50/70 rounded-xl border border-blue-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                    <div class="flex items-start sm:items-center gap-3">
+                        <div class="w-9 h-9 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-sm font-bold text-gray-900">Thang điểm đề thi</span>
+                                <label class="inline-flex items-center gap-1.5 cursor-pointer bg-white px-2.5 py-0.5 rounded-full border border-blue-200 text-xs font-semibold text-blue-800 shadow-2xs">
+                                    <input type="checkbox" id="autoDistributePoints" class="rounded text-blue-600 focus:ring-blue-500 w-3.5 h-3.5">
+                                    <span>Tự động chia đều theo số câu</span>
+                                </label>
+                            </div>
+                            <p class="text-xs text-gray-600 mt-0.5">Mặc định tổng <strong class="text-blue-700">10 điểm</strong> chia đều cho từng câu. Bạn có thể chọn thang điểm khác hoặc tự chỉnh điểm từng câu.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+                        <div class="flex items-center gap-1 bg-white p-1 rounded-lg border border-blue-200 shadow-2xs">
+                            <span class="text-[11px] font-semibold text-gray-500 pl-2 pr-1">Thang:</span>
+                            <button type="button" onclick="setScoreScale(10)" class="score-scale-preset px-2.5 py-1 text-xs font-bold rounded-md transition-colors text-gray-700 hover:bg-blue-50 cursor-pointer" data-scale="10">10</button>
+                            <button type="button" onclick="setScoreScale(20)" class="score-scale-preset px-2.5 py-1 text-xs font-bold rounded-md transition-colors text-gray-700 hover:bg-blue-50 cursor-pointer" data-scale="20">20</button>
+                            <button type="button" onclick="setScoreScale(100)" class="score-scale-preset px-2.5 py-1 text-xs font-bold rounded-md transition-colors text-gray-700 hover:bg-blue-50 cursor-pointer" data-scale="100">100</button>
+                        </div>
+                        <div class="relative w-28">
+                            <input type="number" id="scoreScaleInput" value="10" min="0.5" max="1000" step="0.5" class="w-full px-2.5 py-1.5 pr-10 text-xs font-bold text-blue-900 bg-white border border-blue-300 rounded-lg focus:ring-2 focus:ring-blue-500 text-right shadow-2xs" title="Nhập thang điểm tùy chọn">
+                            <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-blue-600 pointer-events-none">điểm</span>
+                        </div>
+                        <button type="button" id="btnDistributePointsNow" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-lg transition-colors shadow-xs cursor-pointer">
+                            Chia đều ngay
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Danh sách câu hỏi đã chọn -->
                 <div id="selectedQuestionsContainer" class="hidden">
                     <div class="overflow-x-auto border border-gray-200 rounded-xl mb-4">
@@ -292,15 +326,18 @@
                             </tbody>
                         </table>
                     </div>
-                    <div class="flex justify-between items-center text-sm font-medium text-gray-700 bg-gray-50 p-4 rounded-xl border border-gray-100">
+                    <div class="flex flex-wrap justify-between items-center gap-3 text-sm font-medium text-gray-700 bg-gray-50 p-4 rounded-xl border border-gray-100">
                         <span class="flex items-center gap-1.5">
                             <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
                             Tổng số câu: <span id="totalQuestionsCount" class="font-bold text-blue-700">0</span>
                         </span>
-                        <span class="flex items-center gap-1.5">
-                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
-                            Tổng điểm: <span id="totalPointsCount" class="font-bold text-emerald-700">0</span>
-                        </span>
+                        <div class="flex items-center gap-3">
+                            <span id="avgPointHint" class="text-xs text-gray-500 hidden sm:inline"></span>
+                            <span class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+                                Tổng điểm: <span id="totalPointsCount" class="font-bold text-emerald-700">0</span>
+                            </span>
+                        </div>
                     </div>
                 </div>
 
@@ -481,9 +518,9 @@
         const totalQ = document.getElementById('totalQuestionsCount');
         const totalP = document.getElementById('totalPointsCount');
         const mainForm = document.getElementById('examForm');
-
-        // Initial render
-        renderSelectedQuestions();
+        const autoDistributeCb = document.getElementById('autoDistributePoints');
+        const scoreScaleInput = document.getElementById('scoreScaleInput');
+        const avgPointHint = document.getElementById('avgPointHint');
 
         // 1. TỰ ĐỘNG TÍNH SỐ PHÚT LÀM BÀI KHI CHỌN NGÀY GIỜ MỞ/ĐÓNG
         function calculateDurationFromDates() {
@@ -544,13 +581,79 @@
             });
         });
 
-        // 2. RENDER SELECTED QUESTIONS
+        // 2. SCORE SCALE & RENDER SELECTED QUESTIONS
+        function updateScoreScalePresetUI(scaleVal) {
+            document.querySelectorAll('.score-scale-preset').forEach(btn => {
+                const btnScale = parseFloat(btn.getAttribute('data-scale'));
+                if (Math.abs(btnScale - scaleVal) < 0.001) {
+                    btn.className = 'score-scale-preset px-2.5 py-1 text-xs font-bold rounded-md transition-colors bg-blue-600 text-white cursor-pointer';
+                } else {
+                    btn.className = 'score-scale-preset px-2.5 py-1 text-xs font-bold rounded-md transition-colors text-gray-700 hover:bg-blue-50 cursor-pointer';
+                }
+            });
+        }
+
+        function getTargetScoreScale() {
+            const val = parseFloat(scoreScaleInput.value);
+            return (!isNaN(val) && val > 0) ? val : 10;
+        }
+
+        function distributePointsEqual(force = false) {
+            if (!force && !autoDistributeCb.checked) return;
+            const n = selectedQuestions.length;
+            if (n === 0) return;
+
+            const scale = getTargetScoreScale();
+            const totalCents = Math.round(scale * 100);
+            const baseCents = Math.floor(totalCents / n);
+            const remainder = totalCents % n;
+
+            selectedQuestions.forEach((q, idx) => {
+                const cents = baseCents + (idx >= n - remainder ? 1 : 0);
+                q.point = Number((cents / 100).toFixed(2));
+            });
+        }
+
+        window.setScoreScale = function(scale) {
+            scoreScaleInput.value = scale;
+            updateScoreScalePresetUI(scale);
+            autoDistributeCb.checked = true;
+            distributePointsEqual(true);
+            renderSelectedQuestions();
+        };
+
+        scoreScaleInput.addEventListener('input', function() {
+            const val = parseFloat(this.value);
+            updateScoreScalePresetUI(isNaN(val) ? -1 : val);
+            if (autoDistributeCb.checked && val > 0) {
+                distributePointsEqual(true);
+                renderSelectedQuestions();
+            }
+        });
+
+        autoDistributeCb.addEventListener('change', function() {
+            if (this.checked) {
+                distributePointsEqual(true);
+                renderSelectedQuestions();
+            }
+        });
+
+        document.getElementById('btnDistributePointsNow').addEventListener('click', function() {
+            const val = getTargetScoreScale();
+            scoreScaleInput.value = val;
+            updateScoreScalePresetUI(val);
+            autoDistributeCb.checked = true;
+            distributePointsEqual(true);
+            renderSelectedQuestions();
+        });
+
         function renderSelectedQuestions() {
             if (selectedQuestions.length === 0) {
                 emptyState.classList.remove('hidden');
                 container.classList.add('hidden');
                 totalQ.textContent = 0;
                 totalP.textContent = 0;
+                if (avgPointHint) avgPointHint.textContent = '';
                 return;
             }
 
@@ -561,7 +664,8 @@
             let tPoints = 0;
 
             selectedQuestions.forEach((q, index) => {
-                tPoints += parseFloat(q.point || 1);
+                const qPoint = (q.point !== undefined && q.point !== null && q.point !== '') ? parseFloat(q.point) : 0;
+                tPoints += isNaN(qPoint) ? 0 : qPoint;
                 
                 const typeBadge = q.type === 'multiple_choice' 
                     ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700">Trắc nghiệm</span>'
@@ -579,7 +683,7 @@
                     <td class="px-4 py-3 text-sm">${catBadge}</td>
                     <td class="px-4 py-3 text-center">${typeBadge}</td>
                     <td class="px-4 py-3">
-                        <input type="number" step="0.25" min="0" value="${q.point || 1}" class="w-full text-sm border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 point-input" data-idx="${index}">
+                        <input type="number" step="0.01" min="0" value="${isNaN(qPoint) ? 0 : Number(qPoint.toFixed(2))}" class="w-full text-sm border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 point-input text-right font-semibold" data-idx="${index}">
                     </td>
                     <td class="px-4 py-3 text-center">
                         <button type="button" class="text-gray-400 hover:text-red-600 btn-remove-q p-1 rounded hover:bg-red-50 transition-colors" data-idx="${index}">
@@ -592,21 +696,37 @@
 
             totalQ.textContent = selectedQuestions.length;
             totalP.textContent = tPoints.toFixed(2);
+            if (avgPointHint) {
+                const avg = tPoints / selectedQuestions.length;
+                avgPointHint.textContent = `(~ ${avg.toFixed(2)} đ/câu)`;
+            }
 
             document.querySelectorAll('.btn-remove-q').forEach(btn => {
                 btn.addEventListener('click', function() {
                     selectedQuestions.splice(this.getAttribute('data-idx'), 1);
+                    distributePointsEqual();
                     renderSelectedQuestions();
                 });
             });
 
             document.querySelectorAll('.point-input').forEach(inp => {
                 inp.addEventListener('change', function() {
-                    selectedQuestions[this.getAttribute('data-idx')].point = parseFloat(this.value) || 0;
+                    const parsed = parseFloat(this.value);
+                    selectedQuestions[this.getAttribute('data-idx')].point = (!isNaN(parsed) && parsed >= 0) ? Number(parsed.toFixed(2)) : 0;
+                    autoDistributeCb.checked = false;
                     renderSelectedQuestions();
                 });
             });
         }
+
+        // Initial render & sync existing scale display
+        (function initEditScoreState() {
+            const initialTotal = selectedQuestions.reduce((sum, q) => sum + (parseFloat(q.point) || 0), 0);
+            const initScale = initialTotal > 0 ? Number(initialTotal.toFixed(2)) : 10;
+            scoreScaleInput.value = initScale;
+            updateScoreScalePresetUI(initScale);
+            renderSelectedQuestions();
+        })();
 
         // Modal Helpers
         function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
@@ -799,6 +919,7 @@
                     });
                 }
             });
+            distributePointsEqual();
             renderSelectedQuestions();
             closeModal('bankModal');
         });
@@ -841,6 +962,7 @@
                             point: 1,
                             category_name: newQ.category ? newQ.category.name : null
                         });
+                        distributePointsEqual();
                         renderSelectedQuestions();
                         closeModal('manualModal');
                     }

@@ -13,11 +13,14 @@ class ExamAnswer extends Model
         'text_answer',
         'is_correct',
         'points_earned',
-        'answered_at'
+        'teacher_comment',
+        'answered_at',
+        'graded_at'
     ];
 
     protected $casts = [
         'answered_at' => 'datetime',
+        'graded_at' => 'datetime',
         'is_correct' => 'boolean',
     ];
 

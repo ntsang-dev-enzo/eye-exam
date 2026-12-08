@@ -142,6 +142,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/de-thi/{exam}/giam-sat', [\App\Http\Controllers\Teacher\ExamController::class, 'monitor'])->name('exams.monitor');
         Route::get('/de-thi/{exam}/api-monitor', [\App\Http\Controllers\Teacher\ExamController::class, 'apiMonitor'])->name('exams.api-monitor');
         Route::get('/de-thi/{exam}/sinh-vien/{attempt}/hanh-vi', [\App\Http\Controllers\Teacher\ExamController::class, 'studentBehavior'])->name('exams.student-behavior');
+        Route::get('/de-thi/{exam}/luot-thi/{attempt}/cham-tu-luan', [\App\Http\Controllers\Teacher\ExamController::class, 'getEssayGrading'])->name('exams.essay-grading');
+        Route::post('/de-thi/{exam}/luot-thi/{attempt}/cham-tu-luan', [\App\Http\Controllers\Teacher\ExamController::class, 'saveEssayGrading'])->name('exams.save-essay-grading');
 
         // Classes
         Route::get('/lop-hoc', [TeacherClassController::class, 'index'])->name('classes.index');
