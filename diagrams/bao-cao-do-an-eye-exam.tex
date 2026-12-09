@@ -1,0 +1,1030 @@
+% !TEX program = xelatex
+% ==============================================================================
+% BÁO CÁO ĐỒ ÁN 1 - HỆ THỐNG THI TRỰC TUYẾN VÀ GIÁM SÁT CHỐNG GIAN LẬN
+% Định dạng chuẩn theo Phụ lục II (Quyết định số 345/QĐ-ĐHKTCN ngày 08/04/2025)
+% Trường Đại học Kỹ thuật - Công nghệ Cần Thơ (CTUT)
+% Biên dịch bằng: xelatex bao-cao-do-an-eye-exam.tex (chạy 2 lần để cập nhật mục lục)
+%
+% CẤU TRÚC FILE LATEX THEO THỨ TỰ TỪ TRÊN XUỐNG (ĐỂ DỄ CHỈNH SỬA):
+%   [PHẦN 0]  Thông tin đồ án & Danh sách 3 sinh viên (dòng 60 - 80)
+%   [PHẦN 1]  Trang bìa chính (BM 2.1) - không đánh số trang
+%   [PHẦN 2]  Trang bìa phụ (BM 2.2)   - không đánh số trang
+%   [PHẦN 3]  Lời cảm ơn               (trang i)
+%   [PHẦN 4]  Tóm lược                 (trang ii)
+%   [PHẦN 5]  Mục lục                  (tự động)
+%   [PHẦN 6]  Danh mục các từ viết tắt và thuật ngữ
+%   [PHẦN 7]  Danh mục hình vẽ         (tự động)
+%   [PHẦN 8]  Danh mục bảng biểu       (tự động)
+%   [PHẦN 9]  Lời mở đầu               (bắt đầu trang 1)
+%   [PHẦN 10] Chương 1: Tổng quan lý thuyết và cơ sở nghiên cứu
+%   [PHẦN 11] Chương 2: Phương tiện nghiên cứu - Phương pháp nghiên cứu
+%   [PHẦN 12] Chương 3: Kết quả và thảo luận
+%   [PHẦN 13] Chương 4: Kết luận và đề xuất (kiến nghị)
+%   [PHẦN 14] Tài liệu tham khảo
+%   [PHẦN 15] Phụ lục
+% ==============================================================================
+
+\documentclass[a4paper,12pt,oneside]{report}
+
+% --- Ngôn ngữ & Phông chữ (Times New Roman 13pt chuẩn quy định) ---
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+% Thiết lập chính xác cỡ chữ nội dung 13pt, giãn dòng 1.2 (13 * 1.2 = 15.6pt)
+\renewcommand{\normalsize}{\fontsize{13pt}{15.6pt}\selectfont}
+\normalsize
+
+% --- Canh lề chuẩn mục 1.2.1.2: Trái 3cm, Phải 2cm, Trên 2cm, Dưới 2cm, Header/Footer 1cm ---
+\usepackage[
+    a4paper,
+    left=3cm,
+    right=2cm,
+    top=2cm,
+    bottom=2cm,
+    headheight=16pt,
+    headsep=0.5cm,
+    footskip=1cm
+]{geometry}
+
+% --- Gói hỗ trợ trình bày, bảng 3 dòng, hình ảnh, công thức, TikZ ---
+\usepackage{indentfirst}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{titletoc}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, fit, backgrounds, calc}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=black,
+    pdftitle={Xây dựng hệ thống thi trực tuyến và giám sát chống gian lận},
+    pdfauthor={Nguyễn Trung Sang, Trần Đặng Phúc Tấn, Hồ Phương Nam}
+}
+
+% ==============================================================================
+% [PHẦN 0] THÔNG TIN ĐỒ ÁN (CHỈNH SỬA TRỰC TIẾP TẠI ĐÂY)
+% ==============================================================================
+\newcommand{\TenTruong}{TRƯỜNG ĐẠI HỌC KỸ THUẬT - CÔNG NGHỆ CẦN THƠ}
+\newcommand{\TenKhoa}{KHOA CÔNG NGHỆ THÔNG TIN}
+\newcommand{\LoaiBaoCao}{BÁO CÁO ĐỒ ÁN 1}
+\newcommand{\TenNganh}{Khoa học dữ liệu}
+\newcommand{\TenDeTaiCover}{XÂY DỰNG HỆ THỐNG THI TRỰC TUYẾN VÀ \\ GIÁM SÁT CHỐNG GIAN LẬN}
+\newcommand{\TenDeTai}{XÂY DỰNG HỆ THỐNG THI TRỰC TUYẾN VÀ GIÁM SÁT CHỐNG GIAN LẬN}
+
+% Thông tin 3 sinh viên thực hiện:
+\newcommand{\SVMot}{NGUYỄN TRUNG SANG}
+\newcommand{\MSSVMot}{KHDL2411057}
+\newcommand{\SVHai}{TRẦN ĐẶNG PHÚC TẤN}
+\newcommand{\MSSVHai}{KHDL2411052}
+\newcommand{\SVBa}{HỒ PHƯƠNG NAM}
+\newcommand{\MSSVBa}{KHDL2411004}
+
+\newcommand{\TenCBHD}{ThS. ĐẶNG THỊ DUNG}
+\newcommand{\NamBaoCao}{2026}
+
+% --- Khoảng cách dòng, cách đoạn 6pt, thụt đầu dòng 1cm (mục 1.2.1.1) ---
+\setstretch{1.2}
+\setlength{\parindent}{1cm}
+\setlength{\parskip}{6pt}
+\sloppy
+
+% --- Khi xuống dòng thủ công (\\ hoặc \newline) trong đoạn văn bản căn đều, tự động căn đều hàng trên ---
+\makeatletter
+\def\@gnewline #1{%
+  \ifvmode
+    \@nolnerr
+  \else
+    \unskip \reserved@e {\reserved@f #1}\nobreak \ifdim\rightskip=0pt \break \else \hfil\break \fi
+  \fi}
+\makeatother
+
+% --- Đánh số trang ở giữa phía trên (mục 1.2.1.3) ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\fontsize{13pt}{15.6pt}\selectfont\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyhead[C]{\fontsize{13pt}{15.6pt}\selectfont\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% --- Quy định kích thước và sắp xếp các đề mục (Bảng 1.1) ---
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{3}
+
+\renewcommand{\chaptername}{CHƯƠNG}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH MỤC HÌNH VẼ}
+\renewcommand{\listtablename}{DANH MỤC BẢNG BIỂU}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+
+% Tên chương: 14pt, CHỮ IN HOA, ĐẬM, Giữa
+\titleformat{\chapter}[block]
+    {\centering\fontsize{14pt}{16.8pt}\selectfont\bfseries\MakeUppercase}
+    {CHƯƠNG \thechapter:}
+    {0.5em}
+    {}
+\titlespacing*{\chapter}{0pt}{0pt}{12pt}
+
+% Tiểu mục cấp 1 (1.1., 1.2.,...): 13pt, CHỮ IN HOA, ĐẬM, Đều
+\titleformat{\section}
+    {\fontsize{13pt}{15.6pt}\selectfont\bfseries\MakeUppercase}
+    {\thesection.}
+    {0.5em}
+    {}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+
+% Tiểu mục cấp 2 (1.1.1., 1.1.2.,...): 13pt, Chữ thường, đậm, Đều
+\titleformat{\subsection}
+    {\fontsize{13pt}{15.6pt}\selectfont\bfseries}
+    {\thesubsection.}
+    {0.5em}
+    {}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
+
+% Tiểu mục cấp 3 (1.1.1.1.,...): 13pt, Chữ thường, đậm, nghiêng, Đều
+\titleformat{\subsubsection}
+    {\fontsize{13pt}{15.6pt}\selectfont\bfseries\itshape}
+    {\thesubsubsection.}
+    {0.5em}
+    {}
+\titlespacing*{\subsubsection}{0pt}{6pt}{2pt}
+
+% Định dạng Mục lục, Danh mục hình, Danh mục bảng (đánh số tự động, xuống dòng hợp lý, không ngắt từ)
+\cftsetrmarg{3.0em}
+\cftsetpnumwidth{2.2em}
+\renewcommand{\cftchapfont}{\fontsize{13pt}{15.6pt}\selectfont\bfseries}
+\renewcommand{\cftsecfont}{\fontsize{13pt}{15.6pt}\selectfont}
+\renewcommand{\cftsubsecfont}{\fontsize{13pt}{15.6pt}\selectfont}
+\renewcommand{\cftsubsubsecfont}{\fontsize{13pt}{15.6pt}\selectfont}
+\renewcommand{\cftchappagefont}{\fontsize{13pt}{15.6pt}\selectfont\bfseries}
+\renewcommand{\cftsecpagefont}{\fontsize{13pt}{15.6pt}\selectfont}
+\renewcommand{\cftsubsecpagefont}{\fontsize{13pt}{15.6pt}\selectfont}
+\renewcommand{\cftsubsubsecpagefont}{\fontsize{13pt}{15.6pt}\selectfont}
+\renewcommand{\cftchapdotsep}{\cftdotsep}
+\renewcommand{\cftchappresnum}{CHƯƠNG }
+\renewcommand{\cftchapaftersnum}{:}
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsubsecaftersnum}{.}
+\renewcommand{\cftsubsubsecaftersnum}{.}
+\setlength{\cftchapindent}{0pt}
+\setlength{\cftsecindent}{1.2em}
+\setlength{\cftsubsecindent}{2.8em}
+\setlength{\cftsubsubsecindent}{4.4em}
+\setlength{\cftchapnumwidth}{7.4em}
+\setlength{\cftsecnumwidth}{2.8em}
+\setlength{\cftsubsecnumwidth}{3.6em}
+\setlength{\cftsubsubsecnumwidth}{4.6em}
+
+\setlength{\cftfigindent}{0pt}
+\setlength{\cfttabindent}{0pt}
+\renewcommand{\cftfigfont}{\fontsize{13pt}{15.6pt}\selectfont}
+\renewcommand{\cfttabfont}{\fontsize{13pt}{15.6pt}\selectfont}
+\renewcommand{\cftfigpagefont}{\fontsize{13pt}{15.6pt}\selectfont}
+\renewcommand{\cfttabpagefont}{\fontsize{13pt}{15.6pt}\selectfont}
+\renewcommand{\cftfigpresnum}{Hình }
+\renewcommand{\cftfigaftersnum}{.}
+\setlength{\cftfignumwidth}{5.8em}
+\renewcommand{\cfttabpresnum}{Bảng }
+\renewcommand{\cfttabaftersnum}{.}
+\setlength{\cfttabnumwidth}{5.8em}
+
+% Định dạng Tên bảng (13pt, đậm, trái, phía trên) & Tên hình (13pt, đậm, giữa, phía dưới)
+\DeclareCaptionFont{cap13bf}{\fontsize{13pt}{15.6pt}\selectfont\bfseries}
+\captionsetup[table]{
+    position=top,
+    justification=raggedright,
+    singlelinecheck=false,
+    font=cap13bf,
+    labelfont=cap13bf,
+    textfont=cap13bf,
+    labelsep=period,
+    skip=4pt
+}
+\captionsetup[figure]{
+    position=bottom,
+    justification=centering,
+    font=cap13bf,
+    labelfont=cap13bf,
+    textfont=cap13bf,
+    labelsep=period,
+    skip=6pt
+}
+
+% Chú thích bảng & chú thích hình: 11pt, chữ thường, nghiêng
+\newcommand{\tablenote}[1]{%
+    \vspace{3pt}\noindent{\fontsize{11pt}{13.2pt}\selectfont\textit{#1}}\par
+}
+\newcommand{\figurenote}[1]{%
+    \vspace{2pt}\begin{center}{\fontsize{11pt}{13.2pt}\selectfont\textit{#1}}\end{center}
+}
+
+% Khung viền bìa xanh dương chuẩn BM 2.1 và BM 2.2
+\newcommand{\DrawCoverBorder}{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[color=blue!80!black, line width=2.5pt]
+            ($(current page.north west)+(1.5cm,-1.5cm)$) rectangle
+            ($(current page.south east)+(-1.5cm,1.5cm)$);
+    \end{tikzpicture}%
+}
+
+% Định dạng Tài liệu tham khảo: số trong ngoặc vuông [1], hàng sau lùi vào 1cm (mục 1.3.3)
+\makeatletter
+\renewenvironment{thebibliography}[1]
+     {\chapter*{\bibname}%
+      \addcontentsline{toc}{chapter}{\bibname}%
+      \list{\@biblabel{\@arabic\c@enumiv}}%
+           {\settowidth\labelwidth{\@biblabel{#1}}%
+            \leftmargin 1cm
+            \itemindent -1cm
+            \advance\leftmargin\labelsep
+            \@openbib@code
+            \usecounter{enumiv}%
+            \let\p@enumiv\@empty
+            \renewcommand\theenumiv{\@arabic\c@enumiv}}%
+      \sloppy
+      \clubpenalty4000
+      \@clubpenalty \clubpenalty
+      \widowpenalty4000%
+      \sfcode`\.\@m}
+     {\def\@noitemerr
+       {\@latex@warning{Empty `thebibliography' environment}}%
+      \endlist}
+\makeatother
+
+% ==============================================================================
+\begin{document}
+
+% ==============================================================================
+% [PHẦN 1] TRANG BÌA CHÍNH (BM 2.1) - Không đánh số trang
+% ==============================================================================
+\newgeometry{left=2.2cm, right=2.2cm, top=2.2cm, bottom=2.2cm}
+\begin{titlepage}
+    \thispagestyle{empty}
+    \DrawCoverBorder
+    \begin{center}
+        {\fontsize{14pt}{16.8pt}\selectfont \TenTruong\par}
+        \vspace{4pt}
+        {\fontsize{14pt}{16.8pt}\selectfont\bfseries \TenKhoa\par}
+        \vspace{-2pt}
+        \rule{5.5cm}{0.8pt}
+
+        \vspace{1.3cm}
+        \IfFileExists{ctut-logo.png}{%
+            \includegraphics[width=3.6cm]{ctut-logo.png}
+        }{%
+            \fbox{\parbox[c][3.2cm]{3.2cm}{\centering Logo CTUT}}
+        }
+
+        \vspace{1.4cm}
+        {\fontsize{16pt}{19.2pt}\selectfont\bfseries \LoaiBaoCao\par}
+        \vspace{10pt}
+        {\fontsize{14pt}{16.8pt}\selectfont\bfseries Ngành: \TenNganh\par}
+
+        \vspace{1.4cm}
+        {\fontsize{18pt}{24pt}\selectfont\bfseries\color{blue!75!black} \TenDeTaiCover\par}
+
+        \vspace{1.8cm}
+        {\fontsize{14pt}{20pt}\selectfont\bfseries
+        \begin{tabular}{@{}l@{\hspace{1.0cm}}l@{}}
+            \SVMot & MSSV: \MSSVMot \\
+            \SVHai & MSSV: \MSSVHai \\
+            \SVBa  & MSSV: \MSSVBa  \\
+        \end{tabular}\par}
+
+        \vfill
+        {\fontsize{14pt}{16.8pt}\selectfont\bfseries Cần Thơ, năm \NamBaoCao\par}
+    \end{center}
+\end{titlepage}
+
+% ==============================================================================
+% [PHẦN 2] TRANG BÌA PHỤ (BM 2.2) - Không đánh số trang
+% ==============================================================================
+\begin{titlepage}
+    \thispagestyle{empty}
+    \DrawCoverBorder
+    \begin{center}
+        {\fontsize{14pt}{16.8pt}\selectfont \TenTruong\par}
+        \vspace{4pt}
+        {\fontsize{14pt}{16.8pt}\selectfont\bfseries \TenKhoa\par}
+
+        \vspace{1.1cm}
+        \IfFileExists{ctut-logo.png}{%
+            \includegraphics[width=3.6cm]{ctut-logo.png}
+        }{%
+            \fbox{\parbox[c][3.2cm]{3.2cm}{\centering Logo CTUT}}
+        }
+
+        \vspace{1.2cm}
+        {\fontsize{16pt}{19.2pt}\selectfont\bfseries \LoaiBaoCao\par}
+        \vspace{8pt}
+        {\fontsize{14pt}{16.8pt}\selectfont\bfseries Ngành: \TenNganh\par}
+
+        \vspace{1.2cm}
+        {\fontsize{18pt}{24pt}\selectfont\bfseries\color{blue!75!black} \TenDeTaiCover\par}
+    \end{center}
+
+    \vspace{1.4cm}
+    \noindent
+    \begin{tabular}{@{}p{0.40\textwidth}p{0.58\textwidth}@{}}
+        {\fontsize{13.5pt}{18pt}\selectfont Giảng viên hướng dẫn:} &
+        {\fontsize{13.5pt}{18pt}\selectfont Sinh viên thực hiện:} \\[4pt]
+        {\fontsize{13.5pt}{18pt}\selectfont\bfseries \TenCBHD} &
+        {\fontsize{13.5pt}{18pt}\selectfont\bfseries \SVMot{} -- \MSSVMot} \\[3pt]
+        & {\fontsize{13.5pt}{18pt}\selectfont\bfseries \SVHai{} -- \MSSVHai} \\[3pt]
+        & {\fontsize{13.5pt}{18pt}\selectfont\bfseries \SVBa{} -- \MSSVBa} \\
+    \end{tabular}
+
+    \vfill
+    \begin{center}
+        {\fontsize{14pt}{16.8pt}\selectfont\bfseries Cần Thơ, năm \NamBaoCao\par}
+    \end{center}
+\end{titlepage}
+\restoregeometry
+
+% ==============================================================================
+% PHẦN MỞ ĐẦU (Đánh số trang La Mã: i, ii, iii,... - 2 trang bìa không có số)
+% ==============================================================================
+\newpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ==============================================================================
+% [PHẦN 3] LỜI CẢM ƠN
+% ==============================================================================
+\chapter*{LỜI CẢM ƠN}
+\addcontentsline{toc}{chapter}{LỜI CẢM ƠN}
+
+Trong suốt quá trình học tập tại \TenTruong{} và thời gian thực hiện đồ án này, nhóm chúng em đã nhận được nhiều sự quan tâm, chỉ bảo tận tình và tạo điều kiện thuận lợi từ quý Thầy, Cô, gia đình và bạn bè.
+
+Trước tiên, chúng em xin gửi lời cảm ơn chân thành và sâu sắc nhất đến \TenCBHD{}, người đã trực tiếp định hướng đề tài, tận tình hướng dẫn phương pháp nghiên cứu, góp ý chuyên môn và theo sát tiến độ giúp nhóm hoàn thiện đồ án đúng kế hoạch.
+
+Chúng em xin trân trọng cảm ơn quý Thầy, Cô giảng viên \TenKhoa{}, Trường Đại học Kỹ thuật - Công nghệ Cần Thơ đã truyền đạt những kiến thức nền tảng quý báu về khoa học dữ liệu, công nghệ phần mềm, cơ sở dữ liệu, an toàn thông tin và trí tuệ nhân tạo trong suốt khóa học, tạo hành trang vững chắc để chúng em áp dụng vào thực tiễn đề tài.
+
+Cuối cùng, chúng em xin cảm ơn gia đình, người thân và bạn bè đã luôn động viên, hỗ trợ tinh thần để nhóm hoàn thành tốt Đồ án 1 này. Dù đã có nhiều cố gắng, báo cáo khó tránh khỏi những thiếu sót nhất định; chúng em rất mong nhận được ý kiến đóng góp quý báu từ quý Thầy, Cô.
+
+% ==============================================================================
+% [PHẦN 4] TÓM LƯỢC (TÓM TẮT)
+% ==============================================================================
+\chapter*{TÓM LƯỢC}
+\addcontentsline{toc}{chapter}{TÓM LƯỢC}
+
+Cùng với quá trình chuyển đổi số trong giáo dục đại học, hình thức kiểm tra, đánh giá trực tuyến ngày càng được áp dụng rộng rãi nhờ tính linh hoạt và khả năng tự động hóa chấm điểm. Tuy nhiên, thách thức lớn nhất của thi trực tuyến là nguy cơ gian lận thi cử như thi hộ, sử dụng điện thoại, tra cứu tài liệu, chuyển cửa sổ trình duyệt hoặc có người hỗ trợ ngoài khung hình, đồng thời phải đảm bảo quyền riêng tư đối với dữ liệu sinh trắc học khuôn mặt của thí sinh.
+
+Đồ án \textit{``\TenDeTai''} được thực hiện nhằm xây dựng một nền tảng thi trực tuyến toàn diện kết hợp giám sát chống gian lận đa tầng theo kiến trúc \textbf{Hybrid Edge-Cloud \& AI Microservice}. Phần lõi ứng dụng Web được phát triển bằng \textbf{Laravel 12 (PHP 8.2+)} và cơ sở dữ liệu quan hệ quản lý đầy đủ cơ cấu đào tạo (Khoa, Bộ môn, Học kỳ, Môn học, Khóa học, Lớp học phần), ngân hàng câu hỏi trắc nghiệm và tự luận, giao đề thi theo lớp và xoay vòng SOLE (1-2, 1-2-3, 1-2-3-4), chấm thi tự động/tự luận, tài liệu học tập và báo cáo thống kê.
+
+Ở tầng trí tuệ nhân tạo, hệ thống kết hợp xử lý biên phía trình duyệt bằng \textbf{MediaPipe Face Mesh} (468/478 điểm mốc 3D theo dõi hướng quay đầu Yaw/Pitch liên tục quá 10 giây và đếm số khuôn mặt) cùng \textbf{YOLOv8n} chạy qua \textbf{ONNX Runtime Web} (WASM/WebGL) để phát hiện vật thể cấm (điện thoại, sách vở, laptop phụ) ngay trên máy thí sinh. Phía máy chủ, microservice \textbf{Python Flask} tích hợp \textbf{InsightFace (ArcFace 512D)} đảm nhiệm đăng ký Face ID 3 góc, xác thực khuôn mặt trước giờ thi (ngưỡng $\ge 65\%$) và đối soát kép ảnh chụp định kỳ trong lúc thi. Toàn bộ ảnh sinh trắc học và ảnh giám sát được mã hóa lưu trữ bằng \textbf{AES-256-CBC}. Kết quả kiểm thử chức năng bằng PHPUnit cho thấy hệ thống vận hành ổn định, đáp ứng tốt các yêu cầu nghiệp vụ, giám sát thời gian thực và bảo mật dữ liệu.
+
+% ==============================================================================
+% [PHẦN 5] MỤC LỤC (ĐÁNH SỐ TRANG TỰ ĐỘNG)
+% ==============================================================================
+\newpage
+{
+    \hyphenpenalty=10000
+    \exhyphenpenalty=10000
+    \tableofcontents
+}
+
+% ==============================================================================
+% [PHẦN 6] DANH MỤC CÁC TỪ VIẾT TẮT VÀ THUẬT NGỮ (Xếp theo thứ tự ABC)
+% ==============================================================================
+\newpage
+\chapter*{DANH MỤC CÁC TỪ VIẾT TẮT VÀ THUẬT NGỮ}
+\addcontentsline{toc}{chapter}{DANH MỤC CÁC TỪ VIẾT TẮT VÀ THUẬT NGỮ}
+
+\begin{longtable}{@{}p{3.2cm}p{5.5cm}p{6.5cm}@{}}
+    \toprule
+    \textbf{Từ viết tắt} & \textbf{Thuật ngữ tiếng Anh} & \textbf{Nghĩa tiếng Việt / Giải thích} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Từ viết tắt} & \textbf{Thuật ngữ tiếng Anh} & \textbf{Nghĩa tiếng Việt / Giải thích} \\
+    \midrule
+    \endhead
+    \bottomrule
+    \endfoot
+    AES-256-CBC & Advanced Encryption Standard 256-bit CBC & Chuẩn mã hóa đối xứng 256-bit chế độ Cipher Block Chaining \\
+    AI & Artificial Intelligence & Trí tuệ nhân tạo \\
+    API & Application Programming Interface & Giao diện lập trình ứng dụng \\
+    BBox & Bounding Box & Khung bao xác định vị trí đối tượng trong ảnh \\
+    COCO & Common Objects in Context & Bộ dữ liệu chuẩn nhận diện đối tượng \\
+    CRUD & Create, Read, Update, Delete & Bốn thao tác dữ liệu cơ bản \\
+    CSV & Comma-Separated Values & Định dạng tệp văn bản phân tách bằng dấu phẩy \\
+    CUDA & Compute Unified Device Architecture & Nền tảng tính toán song song trên GPU NVIDIA \\
+    DFD & Data Flow Diagram & Sơ đồ luồng dữ liệu \\
+    DOM & Document Object Model & Mô hình đối tượng tài liệu trên trình duyệt \\
+    ERD & Entity Relationship Diagram & Sơ đồ thực thể liên kết \\
+    FK & Foreign Key & Khóa ngoại trong cơ sở dữ liệu quan hệ \\
+    GPU & Graphics Processing Unit & Bộ xử lý đồ họa \\
+    HMAC & Hash-based Message Authentication Code & Mã xác thực thông điệp dựa trên hàm băm \\
+    HTTP & HyperText Transfer Protocol & Giao thức truyền tải siêu văn bản \\
+    JSON & JavaScript Object Notation & Định dạng trao đổi dữ liệu nhẹ \\
+    MVC & Model - View - Controller & Mô hình kiến trúc phần mềm 3 lớp \\
+    ONNX & Open Neural Network Exchange & Định dạng trao đổi mô hình học sâu mở \\
+    PK & Primary Key & Khóa chính trong cơ sở dữ liệu quan hệ \\
+    RAM & Random Access Memory & Bộ nhớ truy cập ngẫu nhiên \\
+    RBAC & Role-Based Access Control & Kiểm soát truy cập dựa trên vai trò \\
+    REST & Representational State Transfer & Kiến trúc thiết kế dịch vụ Web phi trạng thái \\
+    SOLE & - & Cơ chế phân bổ đề thi xoay vòng chống nhìn bài \\
+    SQL & Structured Query Language & Ngôn ngữ truy vấn có cấu trúc \\
+    WASM & WebAssembly & Định dạng mã nhị phân chạy hiệu năng cao trên trình duyệt \\
+    WebGL & Web Graphics Library & Thư viện tăng tốc đồ họa GPU trên trình duyệt \\
+    WebRTC & Web Real-Time Communication & Giao thức truy cập camera và truyền thông thời gian thực \\
+    YOLO & You Only Look Once & Thuật toán học sâu phát hiện đối tượng thời gian thực \\
+\end{longtable}
+
+% ==============================================================================
+% [PHẦN 7] DANH MỤC HÌNH VẼ (ĐÁNH SỐ TRANG TỰ ĐỘNG)
+% ==============================================================================
+\newpage
+{
+    \hyphenpenalty=10000
+    \exhyphenpenalty=10000
+    \listoffigures
+}
+\addcontentsline{toc}{chapter}{DANH MỤC HÌNH VẼ}
+
+% ==============================================================================
+% [PHẦN 8] DANH MỤC BẢNG BIỂU (ĐÁNH SỐ TRANG TỰ ĐỘNG)
+% ==============================================================================
+\newpage
+{
+    \hyphenpenalty=10000
+    \exhyphenpenalty=10000
+    \listoftables
+}
+\addcontentsline{toc}{chapter}{DANH MỤC BẢNG BIỂU}
+
+% ==============================================================================
+% PHẦN NỘI DUNG CHÍNH (Đánh số trang Ả Rập: 1, 2, 3,...)
+% ==============================================================================
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ==============================================================================
+% [PHẦN 9] LỜI MỞ ĐẦU (Bắt đầu đánh số trang Ả Rập: 1, 2, 3,...)
+% ==============================================================================
+\chapter*{LỜI MỞ ĐẦU}
+\addcontentsline{toc}{chapter}{LỜI MỞ ĐẦU}
+
+\section*{1. Lý do chọn đề tài}
+Trong bối cảnh chuyển đổi số giáo dục đại học đang diễn ra mạnh mẽ, các hệ thống thi trực tuyến giúp tiết kiệm đáng kể chi phí tổ chức, in ấn đề thi, rút ngắn thời gian chấm bài và hỗ trợ lưu trữ kết quả tập trung. Tuy nhiên, khi triển khai đánh giá trực tuyến hoặc thi tại phòng máy quy mô lớn, vấn đề đảm bảo tính công bằng và liêm chính học thuật luôn là rào cản lớn nhất. Thí sinh có thể nhờ người thi hộ, sử dụng điện thoại di động, đặt tài liệu giấy hoặc thiết bị thứ hai ngoài vùng quan sát, chuyển tab trình duyệt để tra cứu đáp án hoặc thoát chế độ toàn màn hình.
+
+Các hệ thống thi trực tuyến truyền thống thường chỉ dừng lại ở mức giới hạn thời gian hoặc chặn chuyển tab đơn giản, chưa có khả năng nhận diện danh tính sinh trắc học liên tục và phân tích hành vi qua camera. Ngược lại, nếu đẩy toàn bộ luồng video về máy chủ để chạy các mô hình phát hiện vật thể nặng sẽ gây quá tải băng thông và tài nguyên tính toán. Xuất phát từ thực tiễn đó, đề tài \textit{``\TenDeTai''} được thực hiện nhằm kết hợp sức mạnh của thị giác máy tính tại biên (Client-Side Edge AI) với xác thực sinh trắc học chuyên sâu phía máy chủ và cơ chế mã hóa dữ liệu nhạy cảm.
+
+\section*{2. Mục tiêu nghiên cứu}
+Mục tiêu tổng quát của đồ án là thiết kế và xây dựng hoàn chỉnh hệ thống thi trực tuyến EYE-EXAM có khả năng giám sát chống gian lận thông minh theo thời gian thực. Các mục tiêu cụ thể bao gồm:
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt]
+    \item Xây dựng nền tảng quản lý đào tạo và tổ chức thi trực tuyến đầy đủ nghiệp vụ cho 3 nhóm người dùng: Quản trị viên, Giảng viên và Sinh viên.
+    \item Tích hợp quy trình đăng ký khuôn mặt đa góc (Face ID 3 góc) và xác thực khuôn mặt trước giờ thi bằng mạng học sâu InsightFace ArcFace 512D.
+    \item Triển khai cơ chế giám sát đa tầng kết hợp Client-Side Edge AI (MediaPipe Face Mesh và YOLOv8n qua ONNX Runtime Web), kiểm soát trình duyệt (Anti-Cheat DOM) và chụp ảnh kiểm tra chéo định kỳ trên máy chủ.
+    \item Bảo vệ dữ liệu ảnh sinh trắc học và ảnh giám sát bằng thuật toán mã hóa AES-256-CBC kết hợp truyền phát giải mã trực tiếp trên RAM theo phân quyền RBAC.
+\end{itemize}
+
+\section*{3. Đối tượng và phạm vi nghiên cứu}
+\textbf{Đối tượng nghiên cứu:} Quy trình tổ chức thi trực tuyến tại cơ sở giáo dục đại học; các kỹ thuật nhận diện khuôn mặt (InsightFace ArcFace, RetinaFace), ước lượng tư thế đầu (MediaPipe Face Mesh), phát hiện vật thể cấm (YOLOv8n ONNX) và kỹ thuật mã hóa lưu trữ đối xứng (AES-256-CBC).
+
+\textbf{Phạm vi nghiên cứu:} Đồ án tập trung xây dựng hệ thống Web Laravel 12 kết hợp Python AI Microservice chạy cục bộ/mạng nội bộ, hỗ trợ câu hỏi trắc nghiệm và tự luận, giám sát qua webcam trình duyệt và không gian phòng thi có kết nối Internet (hỗ trợ đồng bộ bài làm Offline tạm thời qua LocalStorage khi mất kết nối ngắn hạn).
+
+\section*{4. Phương pháp nghiên cứu}
+Đề tài áp dụng kết hợp phương pháp nghiên cứu lý thuyết (tổng hợp tài liệu về Laravel MVC, Computer Vision, ArcFace, YOLOv8, chuẩn mã hóa AES-256), phương pháp phân tích thiết kế hướng cấu trúc và hướng đối tượng (Use Case, DFD, ERD), phương pháp thực nghiệm lập trình và kiểm thử tự động (Feature Testing bằng PHPUnit).
+
+\section*{5. Cấu trúc của đồ án}
+Ngoài phần mở đầu, tài liệu tham khảo và phụ lục, nội dung chính của đồ án gồm 4 chương:
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt]
+    \item \textbf{Chương 1: Tổng quan lý thuyết và cơ sở nghiên cứu.} Trình bày tình hình nghiên cứu liên quan, cơ sở lý thuyết về Web, AI Proctoring, bảo mật dữ liệu và mô hình đề xuất.
+    \item \textbf{Chương 2: Phương tiện nghiên cứu - Phương pháp nghiên cứu.} Mô tả môi trường phát triển, phân tích yêu cầu, sơ đồ Use Case, sơ đồ DFD các mức, sơ đồ ERD và thiết kế thuật toán.
+    \item \textbf{Chương 3: Kết quả và thảo luận.} Trình bày sản phẩm phần mềm hoàn chỉnh theo từng phân hệ, kết quả kiểm thử tự động, ưu điểm và hạn chế.
+    \item \textbf{Chương 4: Kết luận và đề xuất (kiến nghị).} Tổng kết các kết quả đạt được và đề xuất hướng phát triển mở rộng trong tương lai.
+\end{itemize}
+
+% ==============================================================================
+% CHƯƠNG 1: TỔNG QUAN LÝ THUYẾT VÀ CƠ SỞ NGHIÊN CỨU
+% ==============================================================================
+\chapter{TỔNG QUAN LÝ THUYẾT VÀ CƠ SỞ NGHIÊN CỨU}
+
+\section{Tình hình nghiên cứu trong và ngoài nước}
+Trên thế giới, nhiều giải pháp giám sát thi trực tuyến tự động (Automated Online Proctoring) như ProctorU, Respondus Monitor, Proctorio hoặc Mercer Mettl đã được ứng dụng rộng rãi tại các trường đại học và tổ chức khảo thí quốc tế \cite{proctoring_survey}. Các hệ thống này thường kết hợp khóa trình duyệt (lockdown browser), ghi hình webcam và phát hiện bất thường bằng thị giác máy tính. Tuy nhiên, phần lớn các nền tảng thương mại có chi phí bản quyền cao, phụ thuộc hạ tầng đám mây nước ngoài và lưu trữ dữ liệu sinh trắc học tập trung ngoài tầm kiểm soát của cơ sở đào tạo.
+
+Tại Việt Nam, các trường đại học thường sử dụng hệ thống quản lý học tập mã nguồn mở như Moodle kết hợp Safe Exam Browser hoặc các phần mềm thi trắc nghiệm nội bộ. Các giải pháp này đáp ứng tốt khâu ngân hàng câu hỏi và chấm điểm tự động, nhưng còn hạn chế trong việc xác thực sinh trắc học khuôn mặt trước khi vào phòng thi, phát hiện điện thoại/tài liệu theo thời gian thực hoặc giám sát tập trung trực quan cho giảng viên. Một số nghiên cứu gần đây đã ứng dụng mô hình nhận diện khuôn mặt dựa trên Deep Learning và phát hiện đối tượng họ YOLO \cite{yolov8_ultralytics, insightface_arcface} vào giám sát phòng thi, song nếu xử lý toàn bộ khung hình trên máy chủ sẽ đòi hỏi GPU cấu hình rất lớn khi số lượng thí sinh tăng cao.
+
+Từ khoảng trống thực tiễn đó, đồ án đề xuất mô hình \textbf{Hybrid Edge-Cloud}: chuyển toàn bộ tác vụ phát hiện hướng nhìn (MediaPipe Face Mesh) và phát hiện vật thể cấm (YOLOv8 Nano qua ONNX Runtime Web) về thực thi ngay trên trình duyệt thí sinh, trong khi máy chủ AI chuyên trách nhiệm vụ đòi hỏi độ chính xác sinh trắc học cao (InsightFace ArcFace 512D), kết hợp mã hóa AES-256-CBC toàn bộ ảnh lưu trữ.
+
+\section{Cơ sở lý thuyết và công nghệ nền tảng}
+
+\subsection{Kiến trúc ứng dụng Web với Laravel Framework và mô hình MVC}
+Hệ thống lõi của EYE-EXAM được xây dựng trên nền tảng \textbf{Laravel 12} (PHP $\ge 8.2$) theo mẫu kiến trúc \textbf{Model -- View -- Controller (MVC)} \cite{laravel_docs}. Trong mô hình này:
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt]
+    \item \textbf{Model (Eloquent ORM):} Đại diện cho các thực thể dữ liệu và mối quan hệ trong cơ sở dữ liệu như \texttt{User}, \texttt{Faculty}, \texttt{Department}, \texttt{Semester}, \texttt{Subject}, \texttt{SchoolClass}, \texttt{Question}, \texttt{Exam}, \texttt{ExamAttempt}, \texttt{ExamProctorSnapshot}, \texttt{AntiCheatLog} và \texttt{Document}.
+    \item \textbf{View (Blade Template \& Tailwind CSS 4):} Hiển thị giao diện người dùng tương tác trực quan cho từng vai trò, tích hợp JavaScript xử lý WebRTC, LocalStorage và AJAX polling.
+    \item \textbf{Controller \& Middleware:} Tiếp nhận yêu cầu HTTP, kiểm tra phân quyền truy cập theo vai trò (\texttt{CheckRole}), khóa điều hướng khi thí sinh đang trong lượt thi (\texttt{CheckActiveExam}) và điều phối dịch vụ \texttt{AiProctorService}, \texttt{SecureMediaService}.
+\end{itemize}
+
+\subsection{Sinh trắc học khuôn mặt với InsightFace ArcFace 512D và RetinaFace}
+Để đảm bảo đúng thí sinh dự thi và chống thi hộ, microservice Python Flask sử dụng bộ thư viện \textbf{InsightFace} (gói mô hình \texttt{buffalo\_sc}) với hai thành phần cốt lõi \cite{insightface_arcface}:
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt]
+    \item \textbf{RetinaFace (Face Detection \& 5 Keypoints):} Định vị khung bao khuôn mặt (\textit{bounding box}) và 5 điểm mốc giải phẫu gồm 2 tâm mắt, chóp mũi và 2 khóe miệng. Các tọa độ này giúp đánh giá độ chính giữa khung hình, kích thước khuôn mặt, độ sắc nét qua phương sai Laplacian và góc quay đầu trước khi trích xuất đặc trưng.
+    \item \textbf{ArcFace (Additive Angular Margin Loss):} Ánh xạ vùng khuôn mặt đã căn chỉnh thành một vector đặc trưng chuẩn hóa L2 gồm 512 chiều (\textit{512-dimensional embedding}). Độ tương đồng giữa vector khuôn mặt quét được $u$ và vector đăng ký $v$ được tính bằng độ tương đồng Cosine (Cosine Similarity) theo công thức (1.1):
+\end{itemize}
+
+\begin{equation}
+    \text{Similarity}(u, v) = \frac{u \cdot v}{\|u\|_2 \|v\|_2} \times 100\%
+\end{equation}
+
+Trong hệ thống EYE-EXAM, ngưỡng tương đồng tối thiểu để xác thực vào phòng thi được thiết lập là $\ge 65\%$ (kèm kiểm tra không có điện thoại, chỉ 1 người, không mờ và nhìn trực diện), còn ngưỡng đối soát định kỳ trong phòng thi được điều chỉnh linh hoạt theo cự ly ngồi của thí sinh (từ $38\%$ đến $52\%$).
+
+\subsection{Thị giác máy tính phía trình duyệt: MediaPipe Face Mesh và YOLOv8n}
+Nhằm giảm tải hoàn toàn tác vụ quét vật thể cho máy chủ, trình duyệt thí sinh đóng vai trò nút tính toán biên (\textit{Edge Computing}):
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt]
+    \item \textbf{MediaPipe Face Mesh:} Mô hình mạng nơ-ron nhẹ dự đoán 468/478 điểm mốc khuôn mặt 3D theo thời gian thực qua WebAssembly/SIMD \cite{mediapipe_facemesh}. Từ các điểm mốc mắt, mũi và miệng, hệ thống tính toán góc quay ngang (Yaw) và góc cúi/ngẩng (Pitch) cũng như đếm số lượng khuôn mặt trong khung hình. Nếu thí sinh quay đầu hoặc cúi nhìn xuống liên tục vượt quá 10 giây, hệ thống kích hoạt cảnh báo và gửi ảnh chụp về máy chủ.
+    \item \textbf{YOLOv8 Nano trên ONNX Runtime Web:} Mô hình \texttt{yolov8n.onnx} (kích thước đầu vào $320 \times 320$ pixel) chạy trực tiếp trên trình duyệt thông qua \texttt{ort.min.js} (WebGL/WASM) \cite{yolov8_ultralytics, onnxruntime_web} để nhận diện các lớp vật thể cấm thuộc tập COCO gồm \texttt{person} (ID 0), \texttt{laptop} (ID 63), \texttt{cell phone} (ID 67) và \texttt{book} (ID 73).
+\end{itemize}
+
+\subsection{An toàn thông tin với mã hóa AES-256-CBC}
+Ảnh khuôn mặt đăng ký, ảnh xác thực vào phòng thi và ảnh chụp giám sát định kỳ đều là dữ liệu sinh trắc học nhạy cảm. Thay vì lưu ảnh JPEG thuần trong thư mục công khai \texttt{public/storage}, hệ thống sử dụng lớp \texttt{SecureMediaService} để mã hóa dữ liệu nhị phân bằng thuật toán \textbf{AES-256-CBC} thông qua khóa bí mật ứng dụng (\texttt{APP\_KEY}) và kiểm tra toàn vẹn HMAC-SHA256 trước khi ghi tệp \texttt{.enc} vào thư mục riêng tư \texttt{storage/app/private/}.
+
+\section{Mô hình hệ thống đề xuất}
+Kiến trúc tổng thể của hệ thống EYE-EXAM kết hợp 3 khối thành phần phối hợp nhịp nhàng như thể hiện ở Hình~\ref{fig:architecture}: (1) Trình duyệt người dùng chạy Edge AI và Anti-Cheat DOM; (2) Máy chủ Web Laravel 12 quản lý nghiệp vụ, CSDL quan hệ và lưu trữ mã hóa AES-256-CBC; (3) Microservice AI Python Flask (cổng 5001) chuyên trách InsightFace ArcFace 512D.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.8cm and 1.1cm,
+        box/.style={rectangle, rounded corners=4pt, draw=#1, fill=#1!10, thick, text width=5.0cm, align=center, minimum height=1.2cm, font=\fontsize{11pt}{13.5pt}\selectfont},
+        sub/.style={rectangle, rounded corners=3pt, draw=#1, fill=white, text width=4.5cm, align=left, font=\fontsize{10pt}{12pt}\selectfont, inner sep=5pt},
+        arr/.style={-{Stealth[length=2.5mm]}, thick, draw=slate!70!black}
+    ]
+        \definecolor{slate}{RGB}{51,65,85}
+        \node[box=blue!70!black] (client) {\textbf{Trình duyệt Người dùng}\\(WebRTC, Blade, Alpine/JS)};
+        \node[sub=blue!50!black, below=0.25cm of client] (client_sub) {
+            $\bullet$ MediaPipe Face Mesh (Yaw/Pitch)\\
+            $\bullet$ YOLOv8n ONNX Runtime Web\\
+            $\bullet$ Anti-Cheat DOM \& LocalStorage
+        };
+
+        \node[box=teal!70!black, right=1.3cm of client] (laravel) {\textbf{Laravel 12 Web Core}\\(Cổng 8000 -- PHP 8.2+)};
+        \node[sub=teal!50!black, below=0.25cm of laravel] (laravel_sub) {
+            $\bullet$ Quản lý Đào tạo, Đề thi, SOLE\\
+            $\bullet$ CSDL MySQL / SQLite (24 bảng)\\
+            $\bullet$ Mã hóa AES-256-CBC \& Stream RAM
+        };
+
+        \node[box=orange!80!black, below=1.6cm of laravel_sub] (ai) {\textbf{Python AI Microservice}\\(Flask Cổng 5001 -- GPU/CPU)};
+        \node[sub=orange!60!black, below=0.25cm of ai] (ai_sub) {
+            $\bullet$ InsightFace ArcFace 512D\\
+            $\bullet$ RetinaFace (5 điểm mốc, mờ, tâm)\\
+            $\bullet$ API: extract, verify, analyze, compare
+        };
+
+        \draw[->, >=Stealth, thick] (client.east) -- node[above, font=\fontsize{10pt}{12pt}\selectfont]{} (laravel.west);
+        \draw[->, >=Stealth, thick] (laravel_sub.south) -- node[right, font=\fontsize{10pt}{12pt}\selectfont, align=left]{HTTP REST API\\(Base64 + Embedding)} (ai.north);
+    \end{tikzpicture}
+    \caption{Kiến trúc tổng thể Hybrid Edge-Cloud và AI Microservice của hệ thống EYE-EXAM}
+    \label{fig:architecture}
+\end{figure}
+
+% ==============================================================================
+% CHƯƠNG 2: PHƯƠNG TIỆN NGHIÊN CỨU - PHƯƠNG PHÁP NGHIÊN CỨU
+% ==============================================================================
+\chapter{PHƯƠNG TIỆN NGHIÊN CỨU - PHƯƠNG PHÁP NGHIÊN CỨU}
+
+\section{Phương tiện nghiên cứu}
+Hệ thống được phát triển và thử nghiệm trên môi trường phần cứng và công cụ phần mềm chuẩn hóa nhằm đảm bảo khả năng triển khai đa nền tảng (Windows/Linux/macOS). Chi tiết các công cụ và thư viện sử dụng được tổng hợp trong Bảng~\ref{tab:tools}.
+
+\begin{table}[htbp]
+    \caption{Danh mục phương tiện, công cụ và thư viện phát triển hệ thống}
+    \label{tab:tools}
+    \centering
+    \begin{tabular}{@{}p{3.6cm}p{4.8cm}p{6.6cm}@{}}
+        \toprule
+        \textbf{Thành phần} & \textbf{Công nghệ / Phiên bản} & \textbf{Vai trò trong hệ thống} \\
+        \midrule
+        Ngôn ngữ & PHP $\ge 8.2$, Python $\ge 3.10$, JavaScript (ES6+) & Phát triển Web Backend, AI Microservice và logic trình duyệt \\
+        Web Framework & Laravel Framework 12.x & Routing, Eloquent ORM, Middleware RBAC, AES-256 Crypt \\
+        Giao diện Web & Blade, Tailwind CSS 4.x, Vite 7.x, Axios & Xây dựng giao diện đáp ứng cho Admin, Giảng viên, Sinh viên \\
+        Cơ sở dữ liệu & MySQL 8.0+ / MariaDB / SQLite & Lưu trữ dữ liệu học vụ, đề thi, kết quả, log giám sát \\
+        AI Backend & Flask $\ge 3.0$, InsightFace $\ge 0.7.3$, OpenCV, PyTorch & Trích xuất embedding 512D, xác thực và phân tích ảnh giám sát \\
+        AI Client (Edge) & MediaPipe Face Mesh, ONNX Runtime Web, YOLOv8n & Theo dõi hướng quay đầu, đếm mặt và phát hiện vật thể cấm \\
+        Kiểm thử & PHPUnit 11.5+, Mockery & Kiểm thử tích hợp (Feature Tests) các luồng nghiệp vụ chính \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Nội dung công việc thực hiện và phương pháp nghiên cứu}
+
+\subsection{Nội dung công việc thực hiện đồ án}
+Toàn bộ nội dung công việc của đồ án được triển khai tuần tự theo từng giai đoạn từ khảo sát, thiết kế hệ thống, xây dựng phần mềm đến tích hợp AI và kiểm thử. Các hạng mục công việc cụ thể, sản phẩm đầu ra và vị trí cài đặt tương ứng trong dự án được tổng hợp trong Bảng~\ref{tab:work_plan}.
+
+\begin{table}[htbp]
+    \caption{Tổng hợp nội dung công việc thực hiện đồ án theo trình tự trước sau}
+    \label{tab:work_plan}
+    \centering
+    \begin{tabular}{@{}p{1.2cm}p{4.3cm}p{5.5cm}p{4.0cm}@{}}
+        \toprule
+        \textbf{GĐ} & \textbf{Hạng mục công việc} & \textbf{Chi tiết thực hiện} & \textbf{Sản phẩm đầu ra} \\
+        \midrule
+        1 & Khảo sát \& Đặc tả yêu cầu & Phân tích nghiệp vụ thi trực tuyến, phân quyền 3 vai trò (Admin, GV, SV) và yêu cầu chống gian lận AI & Đặc tả yêu cầu chức năng, phi chức năng \\
+        2 & Phân tích \& Thiết kế hệ thống & Xây dựng sơ đồ Use Case (4 trang), DFD mức 0--2 (4 trang), chuẩn hóa 24 bảng dữ liệu và sơ đồ ERD & \texttt{use-case}, \texttt{dfd}, \texttt{erd-eye-exam.drawio}, 40 migrations \\
+        3 & Xây dựng phân hệ Admin & Cài đặt xác thực, phân quyền \texttt{CheckRole}, CRUD người dùng, Reset Face ID, Khoa/Bộ môn/Học kỳ/Môn/Lớp, Import Excel & Các Controller thuộc \texttt{Admin/} \& giao diện Blade \\
+        4 & Xây dựng phân hệ Giảng viên & Cài đặt ngân hàng câu hỏi (MC/Tự luận), cấu hình đề thi, giao đề SOLE, tài liệu học tập, Live Monitor 5s, chấm tự luận, xuất báo cáo & Các Controller thuộc \texttt{Teacher/} \& Policy \\
+        5 & Xây dựng phân hệ Sinh viên & Cài đặt \texttt{CheckActiveExam}, làm bài thi, auto-save AJAX, đồng bộ Offline LocalStorage, máy tính khoa học, xem lại bài & Các Controller thuộc \texttt{Student/} \& JS phòng thi \\
+        6 & Tích hợp AI Proctoring \& Bảo mật & Cài đặt Flask \texttt{app.py} (InsightFace ArcFace 512D), MediaPipe, YOLOv8n ONNX client, mã hóa AES-256-CBC và stream RAM & \texttt{ai\_service/app.py}, \texttt{AiProctorService}, \texttt{SecureMediaService} \\
+        7 & Kiểm thử \& Hoàn thiện tài liệu & Viết kịch bản Feature Tests bằng PHPUnit kiểm chứng nghiệp vụ, bảo mật, AI proctoring và hoàn thiện báo cáo & 7 tệp test tại \texttt{tests/Feature/} \& Báo cáo ĐATN \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Phương pháp nghiên cứu và quy trình phát triển}
+Đề tài thực hiện theo quy trình phát triển phần mềm lặp và tăng trưởng (\textit{Iterative and Incremental Development}), gồm các bước: (1) Khảo sát nghiệp vụ thi trực tuyến và đặc tả yêu cầu các vai trò; (2) Thiết kế mô hình dữ liệu quan hệ chuẩn hóa; (3) Xây dựng các phân hệ quản trị, giảng viên và sinh viên trên Laravel; (4) Tích hợp và hiệu chỉnh tham số nhận diện AI trên cả trình duyệt và Flask Microservice; (5) Bổ sung mã hóa AES-256-CBC và viết bộ kiểm thử tự động PHPUnit xác minh tính đúng đắn.
+
+\subsection{Phân tích yêu cầu chức năng và phi chức năng}
+
+\subsubsection{Yêu cầu chức năng theo vai trò người dùng}
+Hệ thống phục vụ 3 tác nhân con người và 1 dịch vụ AI độc lập:
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt]
+    \item \textbf{Quản trị viên (Admin):} Quản lý tài khoản người dùng và ảnh đại diện; đặt lại hồ sơ Face ID khi sinh viên cần cập nhật; quản lý cơ cấu đào tạo theo cây phân cấp Khoa $\rightarrow$ Bộ môn $\rightarrow$ Học kỳ $\rightarrow$ Môn học (kèm phân công giảng viên đạt chuẩn) $\rightarrow$ Khóa học $\rightarrow$ Lớp học phần; ghi danh sinh viên thủ công hoặc nhập hàng loạt từ tệp Excel; theo dõi giám sát các kỳ thi toàn hệ thống.
+    \item \textbf{Giảng viên (Teacher):} Quản lý danh mục và ngân hàng câu hỏi (trắc nghiệm và tự luận); tạo, cấu hình đề thi (thời gian, số lượt thi tối đa, trộn câu hỏi/đáp án, bật/tắt các quy tắc Anti-Cheat và camera AI, cho phép xem điểm/xem lại bài); giao đề thi theo lớp hoặc chia xoay vòng SOLE (1-2, 1-2-3, 1-2-3-4); quản lý tài liệu học tập theo danh mục; giám sát phòng thi trực tiếp (Live Monitor 5 giây); hậu kiểm bảng so sánh 3 ảnh kèm bounding box và timeline vi phạm; chấm điểm tự luận kèm nhận xét; xem báo cáo thống kê và xuất Excel, PDF, CSV.
+    \item \textbf{Sinh viên (Student):} Xem thông tin lớp học phần và tài liệu học tập; đăng ký Face ID 3 góc (chính diện, nghiêng trái, nghiêng phải); xem danh sách kỳ thi hoặc nhập mã đề; xác thực khuôn mặt trước giờ thi ($\ge 65\%$); làm bài thi với tự động lưu đáp án, đồng bộ Offline khi mất mạng, máy tính khoa học và hộp ghi chú an toàn; nộp bài, xem điểm và xem lại bài thi (khi được phép).
+    \item \textbf{Dịch vụ AI Proctoring:} Cung cấp các API REST gồm kiểm tra sức khỏe (\texttt{/health}), trích xuất embedding 512D (\texttt{/api/face/extract-embedding}), xác thực khuôn mặt vào thi (\texttt{/api/face/verify}), phân tích ảnh giám sát (\texttt{/api/proctor/analyze}) và so sánh trực tiếp 2 ảnh (\texttt{/api/face/compare}).
+\end{itemize}
+
+\subsubsection{Yêu cầu phi chức năng}
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt]
+    \item \textbf{Bảo mật và riêng tư:} Mật khẩu băm một chiều; kiểm soát truy cập theo vai trò (RBAC); ảnh Face ID và ảnh phòng thi mã hóa AES-256-CBC, giải mã trên RAM qua \texttt{SecureMediaController}.
+    \item \textbf{Hiệu năng và tính sẵn sàng:} Xử lý YOLOv8n và MediaPipe tại trình duyệt để giảm tải CPU/GPU máy chủ; cơ chế đồng bộ Offline qua LocalStorage giúp không mất bài làm khi mạng chập chờn; fallback an toàn khi dịch vụ AI tạm gián đoạn để không làm đứt quãng bài thi.
+\end{itemize}
+
+\section{Phân tích và thiết kế hệ thống}
+
+\subsection{Mô hình hóa chức năng với Sơ đồ Use Case}
+Sơ đồ Use Case tổng quan của hệ thống được thiết kế đầy đủ trong tệp nguồn \texttt{diagrams/use-case-eye-exam.drawio} (gồm 4 trang: Tổng quan, Phân hệ Admin, Phân hệ Giảng viên và Phân hệ Sinh viên \& AI Proctoring). Hình~\ref{fig:usecase} minh họa sơ đồ Use Case tổng quan thể hiện mối quan hệ tương tác giữa 4 tác nhân và các nhóm chức năng cốt lõi.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.72, transform shape,
+        actor/.style={rectangle, rounded corners=3pt, draw=slate, fill=gray!10, thick, minimum width=2.5cm, minimum height=1.0cm, align=center, font=\fontsize{10pt}{12pt}\selectfont\bfseries},
+        uc/.style={ellipse, draw=blue!70!black, fill=blue!6, thick, text width=3.4cm, align=center, minimum height=0.9cm, font=\fontsize{9.5pt}{11.5pt}\selectfont},
+        ucai/.style={ellipse, draw=red!70!black, fill=red!6, thick, text width=3.4cm, align=center, minimum height=0.9cm, font=\fontsize{9.5pt}{11.5pt}\selectfont}
+    ]
+        \definecolor{slate}{RGB}{51,65,85}
+        \draw[thick, draw=slate] (-6.3,-5.6) rectangle (6.3,4.9);
+        \node[font=\fontsize{11.5pt}{13.5pt}\selectfont\bfseries] at (0,4.5) {Hệ thống EYE-EXAM};
+
+        \node[actor] (adm) at (-8.5, 2.7) {Quản trị viên\\(Admin)};
+        \node[actor] (tch) at (-8.5,-1.8) {Giảng viên\\(Teacher)};
+        \node[actor] (stu) at ( 8.5, 1.5) {Sinh viên\\(Student)};
+        \node[actor] (ai)  at ( 8.5,-3.3) {AI Proctoring\\Service};
+
+        \node[uc] (u1) at (-3.25, 3.3) {Quản lý Tài khoản,\\Reset Face ID};
+        \node[uc] (u2) at (-3.25, 1.8) {Quản lý Khoa, Bộ môn,\\Học kỳ, Lớp, Excel};
+        \node[uc] (u3) at (-3.25, 0.2) {Quản lý Câu hỏi, Đề thi\\\& Giao đề SOLE};
+        \node[uc] (u4) at (-3.25,-1.4) {Quản lý Tài liệu\\học tập};
+        \node[uc] (u5) at (-3.25,-3.0) {Live Monitor, Chấm Tự luận\\\& Đối soát 3 ảnh};
+        \node[uc] (u6) at (-3.25,-4.5) {Báo cáo Thống kê,\\Xuất Excel/PDF/CSV};
+
+        \node[uc] (u7) at ( 3.25, 3.1) {Đăng nhập \& Truy xuất\\ảnh AES-256};
+        \node[uc] (u8) at ( 3.25, 1.5) {Đăng ký Face ID\\3 góc};
+        \node[ucai] (u9) at ( 3.25,-0.1) {Tham gia thi \& Xác thực\\Face ID ($\ge 65\%$)};
+        \node[ucai] (u10) at ( 3.25,-1.9) {Làm bài, Auto-save,\\Sync Offline \& Nộp bài};
+        \node[ucai] (u11) at ( 3.25,-3.9) {Giám sát MediaPipe,\\YOLOv8, ArcFace};
+
+        \draw (adm) -- (u1); \draw (adm) -- (u2); \draw (adm) -- (u7);
+        \draw (tch) -- (u3); \draw (tch) -- (u4); \draw (tch) -- (u5); \draw (tch) -- (u6); \draw (tch) -- (u7);
+        \draw (stu) -- (u7); \draw (stu) -- (u8); \draw (stu) -- (u9); \draw (stu) -- (u10);
+        \draw (u8) -- (ai); \draw (u9) -- (ai); \draw (u11) -- (ai);
+        \draw[->, dashed] (u10) -- node[right, font=\fontsize{8.5pt}{10pt}\selectfont]{$\ll$include$\gg$} (u11);
+    \end{tikzpicture}
+    \caption{Sơ đồ Use Case tổng quan hệ thống EYE-EXAM}
+    \label{fig:usecase}
+\end{figure}
+
+\subsection{Mô hình hóa luồng xử lý với Sơ đồ Luồng dữ liệu (DFD)}
+Luồng xử lý và trao đổi dữ liệu của toàn bộ đồ án được phân rã theo chuẩn Gane \& Sarson thành 3 mức (4 trang chi tiết trong \texttt{diagrams/dfd-eye-exam.drawio}): Mức 0 (Ngữ cảnh), Mức 1 (7 tiến trình và 8 kho dữ liệu) và Mức 2 (phân rã quy trình đào tạo/đề thi và quy trình thi/giám sát AI). Hình~\ref{fig:dfd0} trình bày Sơ đồ Luồng dữ liệu Mức 0 và Hình~\ref{fig:dfd1} trình bày cấu trúc Sơ đồ Luồng dữ liệu Mức 1.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.80, transform shape,
+        ext/.style={rectangle, draw=slate, fill=gray!10, thick, minimum width=3.0cm, minimum height=1.15cm, align=center, font=\fontsize{10pt}{12pt}\selectfont\bfseries},
+        proc/.style={ellipse, draw=blue!75!black, fill=blue!10, very thick, text width=3.8cm, align=center, minimum height=2.2cm, font=\fontsize{11pt}{13pt}\selectfont\bfseries},
+        flw/.style={-{Stealth[length=2.2mm]}, thick, draw=slate},
+        lbl/.style={font=\fontsize{8.5pt}{10pt}\selectfont, fill=white, inner sep=1.5pt, align=center}
+    ]
+        \definecolor{slate}{RGB}{51,65,85}
+        \node[proc] (sys) at (0,0) {0.\\HỆ THỐNG\\EYE-EXAM};
+        \node[ext] (adm) at (-6.8, 2.5) {Quản trị viên\\(Admin)};
+        \node[ext] (tch) at (-6.8,-2.5) {Giảng viên\\(Teacher)};
+        \node[ext] (stu) at ( 6.8, 2.5) {Sinh viên\\(Student)};
+        \node[ext] (ai)  at ( 6.8,-2.5) {Dịch vụ AI\\(Flask 5001)};
+
+        \draw[flw] (adm.east) to[bend left=12] node[lbl, above]{User, Khoa/Lớp, Excel, Reset Face} (sys.north west);
+        \draw[flw] (sys.west) to[bend left=12] node[lbl, below]{Báo cáo, Monitor, Ảnh giải mã} (adm.south);
+
+        \draw[flw] (tch.north) to[bend left=12] node[lbl, above]{Câu hỏi, Đề SOLE, Tài liệu, Điểm} (sys.south west);
+        \draw[flw] (sys.south) to[bend left=14] node[lbl, below]{Monitor 5s, Ảnh đối soát, Excel/PDF} (tch.east);
+
+        \draw[flw] (stu.west) to[bend right=12] node[lbl, above]{Face ID, Bài làm, Snapshot, Log} (sys.north east);
+        \draw[flw] (sys.east) to[bend right=12] node[lbl, below]{Đề thi, Kết quả, Tài liệu} (stu.south);
+
+        \draw[flw] (sys.south east) to[bend left=12] node[lbl, above]{Ảnh Base64, Embedding, Detections} (ai.north);
+        \draw[flw] (ai.west) to[bend left=12] node[lbl, below]{Vector 512D, \% Khớp, Vi phạm} (sys.south);
+    \end{tikzpicture}
+    \caption{Sơ đồ Luồng dữ liệu Mức 0 (Context Diagram) hệ thống EYE-EXAM}
+    \label{fig:dfd0}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        scale=0.78, transform shape,
+        proc/.style={rectangle, rounded corners=6pt, draw=blue!70!black, fill=blue!7, thick, text width=3.8cm, minimum height=1.0cm, align=center, font=\fontsize{9.5pt}{11.5pt}\selectfont\bfseries},
+        ds/.style={rectangle, draw=orange!75!black, fill=yellow!12, thick, text width=4.3cm, minimum height=0.68cm, align=left, font=\fontsize{9pt}{11pt}\selectfont},
+        flw/.style={-{Stealth[length=2mm]}, thick, draw=slate}
+    ]
+        \definecolor{slate}{RGB}{51,65,85}
+        \node[proc] (p1) at (-5.6, 3.2) {1.0 Xác thực \& Hồ sơ Face ID};
+        \node[proc] (p2) at (-5.6, 1.4) {2.0 Tổ chức Đào tạo \& Lớp};
+        \node[proc] (p3) at (-5.6,-0.5) {3.0 Câu hỏi, Đề SOLE \& Tài liệu};
+        \node[proc] (p7) at (-5.6,-2.4) {7.0 Live Monitor, Báo cáo \& RAM};
+
+        \node[proc] (p4) at ( 0.0, 2.2) {4.0 Tổ chức Thi \& Làm bài};
+        \node[proc] (p6) at ( 0.0, 0.5) {6.0 Chấm điểm \& Xem lại};
+        \node[proc] (p5) at ( 0.0,-1.3) {5.0 Giám sát Anti-Cheat \& AI};
+
+        \node[ds] (d1) at ( 5.8, 3.2) {D1 | users (Tài khoản, 512D)};
+        \node[ds] (d2) at ( 5.8, 2.1) {D2 | academic\_structure};
+        \node[ds] (d3) at ( 5.8, 1.0) {D3-D5 | question, exams, docs};
+        \node[ds] (d6) at ( 5.8,-0.1) {D6 | exam\_results};
+        \node[ds] (d7) at ( 5.8,-1.2) {D7 | proctoring\_logs};
+        \node[ds] (d8) at ( 5.8,-2.4) {D8 | private\_storage (.enc)};
+
+        \draw[flw] (p1.east) -- (d1.west);
+        \draw[flw] (p2.east) -- ++(0.6,0) |- (d2.west);
+        \draw[flw] (p3.east) -- ++(0.9,0) |- (d3.west);
+        \draw[flw] (p4.east) -- ++(0.6,0) |- (d6.west);
+        \draw[flw] (p6.east) -- ++(0.4,0) |- (d6.west);
+        \draw[flw] (p5.east) -- (d7.west);
+        \draw[flw] (p5.south east) |- (d8.west);
+        \draw[flw] (p7.east) -| ($(d6.west)+(-0.7,0)$) -- (d6.west);
+        \draw[flw] (d8.south) -- ++(0,-0.4) -| (p7.south);
+    \end{tikzpicture}
+    \caption{Cấu trúc tiến trình và kho dữ liệu trong DFD Mức 1}
+    \label{fig:dfd1}
+\end{figure}
+
+\subsection{Thiết kế cơ sở dữ liệu quan hệ (ERD)}
+Cơ sở dữ liệu của hệ thống EYE-EXAM gồm \textbf{24 bảng nghiệp vụ} (chi tiết đầy đủ từng thuộc tính, kiểu dữ liệu và 48 liên kết khóa ngoại được mô tả trực quan trong \texttt{diagrams/erd-eye-exam.drawio}), chia thành 5 phân nhóm logic như Bảng~\ref{tab:erd_groups}.
+
+\begin{table}[htbp]
+    \caption{Phân nhóm 24 bảng dữ liệu nghiệp vụ trong cơ sở dữ liệu EYE-EXAM}
+    \label{tab:erd_groups}
+    \centering
+    \begin{tabular}{@{}p{3.8cm}p{5.4cm}p{5.8cm}@{}}
+        \toprule
+        \textbf{Phân nhóm} & \textbf{Danh sách bảng} & \textbf{Chức năng lưu trữ chính} \\
+        \midrule
+        Tổ chức đào tạo & \texttt{faculties}, \texttt{departments}, \texttt{semesters}, \texttt{subjects}, \texttt{courses}, \texttt{course\_subject}, \texttt{subject\_teacher}, \texttt{subject\_user} & Cây tổ chức Khoa -- Bộ môn -- Học kỳ -- Môn học, khóa học và phân công giảng viên đạt chuẩn \\
+        Người dùng \& Lớp học & \texttt{users}, \texttt{classes}, \texttt{class\_students}, \texttt{class\_subject\_teacher} & Tài khoản (Admin/GV/SV), vector Face ID 512D, lớp học phần và danh sách ghi danh \\
+        Câu hỏi \& Đề thi & \texttt{categories}, \texttt{questions}, \texttt{answers}, \texttt{exams}, \texttt{exam\_questions}, \texttt{exam\_assignments} & Danh mục, câu hỏi trắc nghiệm/tự luận, cấu hình đề thi, chính sách chống gian lận và giao đề SOLE \\
+        Làm bài \& Giám sát AI & \texttt{exam\_attempts}, \texttt{exam\_answers}, \texttt{anti\_cheat\_logs}, \texttt{exam\_proctor\_snapshots} & Lượt thi, điểm tự động/tự luận, nhận xét GV, log hành vi trình duyệt và snapshot AI \\
+        Tài liệu học tập & \texttt{document\_categories}, \texttt{documents} & Danh mục và tệp tài liệu PDF, DOC, DOCX, ZIP theo lớp và môn học \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{Thiết kế kiến trúc xử lý và các thuật toán chính}
+
+\subsubsection{Thuật toán xác thực Face ID trước giờ thi và đối soát kép trong lúc thi}
+Trước khi mở phiên thi (\texttt{ExamAttempt}), ảnh chụp từ webcam sinh viên đi qua kiểm tra 4 điều kiện chất lượng tại \texttt{/api/face/verify}: không chứa điện thoại di động (từ Client YOLOv8), chỉ có đúng 1 khuôn mặt nằm ở trung tâm ($0{,}25 \le c_x \le 0{,}75$ và $0{,}18 \le c_y \le 0{,}82$), tỷ lệ chiều cao khuôn mặt đủ gần ($h_{\text{face}}/h \ge 0{,}20$ và $w_{\text{face}} \ge 75\text{ px}$), độ sắc nét Laplacian $\ge 26{,}0$ và nhìn trực diện ($|\text{yaw}| \le 0{,}22$, $0{,}28 \le \text{pitch} \le 0{,}78$). Sau đó, độ tương đồng ArcFace phải đạt $\ge 65\%$.
+
+Trong quá trình làm bài, mỗi khi trình duyệt gửi snapshot định kỳ hoặc khi phát hiện vi phạm từ Client Edge AI, hàm \texttt{/api/proctor/analyze} thực hiện \textbf{so khớp kép} lấy giá trị cực đại giữa ảnh hồ sơ gốc (3 góc) và ảnh xác thực đầu buổi thi:
+\begin{equation}
+    S_{\text{proctor}} = \max\left(\text{Sim}(e_{\text{snap}}, e_{\text{enrolled}}),\; \text{Sim}(e_{\text{snap}}, e_{\text{entry}})\right)
+\end{equation}
+Lưu đồ quy trình xác thực và giám sát được trình bày ở Hình~\ref{fig:proctor_flow}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.55cm and 0.9cm,
+        stepbox/.style={rectangle, rounded corners=4pt, draw=blue!70!black, fill=blue!7, thick, text width=5.6cm, align=center, minimum height=0.85cm, font=\fontsize{10pt}{12pt}\selectfont},
+        dec/.style={diamond, aspect=2.4, draw=orange!80!black, fill=orange!10, thick, text width=3.4cm, align=center, font=\fontsize{9.5pt}{11pt}\selectfont},
+        warn/.style={rectangle, rounded corners=4pt, draw=red!70!black, fill=red!8, thick, text width=4.6cm, align=center, minimum height=0.85cm, font=\fontsize{9.5pt}{11.5pt}\selectfont},
+        arr/.style={-{Stealth[length=2mm]}, thick, draw=slate}
+    ]
+        \definecolor{slate}{RGB}{51,65,85}
+        \node[stepbox] (s1) {1. Sinh viên đăng ký Face ID 3 góc\\(Lưu vector 512D + ảnh .enc AES-256)};
+        \node[stepbox, below=of s1] (s2) {2. Chụp ảnh xác thực vào phòng thi\\(/api/face/verify)};
+        \node[dec, below=of s2] (d1) {Trung tâm, rõ nét,\\nhìn thẳng \& $\ge 65\%$?};
+        \node[warn, right=1.1cm of d1] (w1) {Từ chối vào thi,\\yêu cầu quét lại};
+        \node[stepbox, below=of d1] (s3) {3. Tạo ExamAttempt + Token phiên thi\\(Lưu ảnh xác thực .enc)};
+        \node[stepbox, below=of s3] (s4) {4. Làm bài + Client Edge AI\\(MediaPipe >10s, YOLOv8, DOM) + Snapshot};
+        \node[stepbox, below=of s4] (s5) {5. /api/proctor/analyze (Đối soát kép)\\Lưu Snapshot .enc \& AntiCheatLog};
+
+        \draw[arr] (s1) -- (s2);
+        \draw[arr] (s2) -- (d1);
+        \draw[arr] (d1) -- node[above, font=\fontsize{9pt}{11pt}\selectfont]{Sai} (w1);
+        \draw[arr] (w1.north) |- (s2.east);
+        \draw[arr] (d1) -- node[right, font=\fontsize{9pt}{11pt}\selectfont]{Đạt} (s3);
+        \draw[arr] (s3) -- (s4);
+        \draw[arr] (s4) -- (s5);
+    \end{tikzpicture}
+    \caption{Lưu đồ quy trình xác thực Face ID và giám sát AI Proctoring}
+    \label{fig:proctor_flow}
+\end{figure}
+
+\subsubsection{Thuật toán phân bổ đề xoay vòng SOLE}
+Để hạn chế thí sinh ngồi cạnh nhau nhìn bài trong cùng phòng thi, chức năng giao đề (\texttt{Teacher\textbackslash{}AssignmentController}) hỗ trợ chế độ phân bổ xoay vòng theo chỉ số sinh viên $i \in \{0, 1, \dots, n-1\}$ và số lượng đề thi được chọn $m$:
+\begin{equation}
+    \text{ExamIndex}(i) = i \bmod \min(d, m), \quad d \in \{2, 3, 4, m\}
+\end{equation}
+với $d=2$ cho chế độ \texttt{sole\_1\_2}, $d=3$ cho \texttt{sole\_1\_2\_3}, $d=4$ cho \texttt{sole\_1\_2\_3\_4} và $d=m$ cho chế độ \texttt{sole} tổng quát.
+
+% ==============================================================================
+% CHƯƠNG 3: KẾT QUẢ VÀ THẢO LUẬN
+% ==============================================================================
+\chapter{KẾT QUẢ VÀ THẢO LUẬN}
+
+\section{Kết quả xây dựng hệ thống EYE-EXAM}
+Đồ án đã hoàn thành xây dựng ứng dụng Web Laravel 12 và dịch vụ AI Python Flask hoạt động đồng bộ, đáp ứng toàn diện các nghiệp vụ thi trực tuyến và giám sát thông minh.
+
+\subsection{Phân hệ Quản trị viên (Admin)}
+Phân hệ Admin cung cấp bảng điều khiển tổng quan và các mô-đun quản trị chuẩn hóa:
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt]
+    \item \textbf{Quản lý người dùng và Face ID:} Tìm kiếm, lọc, thêm/sửa/xóa tài khoản (chỉ cho phép tạo vai trò Giảng viên và Sinh viên qua giao diện chuẩn), quản lý ảnh đại diện mã hóa và thao tác \textit{Reset Face ID} để sinh viên đăng ký lại khuôn mặt khi có thay đổi ngoại hình.
+    \item \textbf{Quản lý cơ cấu học vụ và ghi danh:} Quản lý Khoa, Bộ môn, Học kỳ (chuyển đổi học kỳ hiện tại), Môn học kèm danh sách giảng viên đủ chuẩn giảng dạy (\texttt{subject\_teacher}), Khóa học, Lớp học phần (kiểm tra sĩ số tối đa \texttt{max\_students}) và nhập danh sách sinh viên hàng loạt từ tệp Excel.
+    \item \textbf{Giám sát toàn hệ thống:} Theo dõi danh sách kỳ thi và truy cập màn hình Live Monitor của mọi kỳ thi đang diễn ra.
+\end{itemize}
+
+\subsection{Phân hệ Giảng viên (Teacher)}
+Giảng viên sở hữu bộ công cụ đầy đủ cho toàn bộ vòng đời tổ chức thi:
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt]
+    \item \textbf{Ngân hàng câu hỏi và Đề thi:} Phân loại câu hỏi theo danh mục môn học, chuyển danh mục hàng loạt; hỗ trợ câu hỏi trắc nghiệm (A/B/C/D) và câu hỏi tự luận; cấu hình linh hoạt thời lượng, số lượt thi tối đa (hoặc không giới hạn), trộn câu hỏi/đáp án, bật tắt 6 quy tắc Anti-Cheat và camera AI, kiểm soát quyền xem điểm (\texttt{allow\_view\_score}) và xem lại bài chi tiết (\texttt{allow\_review}).
+    \item \textbf{Giao đề thi và Tài liệu học tập:} Hỗ trợ giao toàn bộ hoặc chia xoay vòng SOLE (1-2, 1-2-3, 1-2-3-4) cho nhiều lớp cùng lúc; quản lý thư mục và tài liệu học tập (PDF, DOC, DOCX, ZIP) cho từng lớp -- môn học phụ trách với chính sách phân quyền \texttt{DocumentPolicy} và \texttt{DocumentCategoryPolicy}.
+    \item \textbf{Giám sát trực tiếp, Hậu kiểm và Chấm điểm:} Phòng Live Monitor cập nhật trạng thái thí sinh qua AJAX mỗi 5 giây; giao diện chi tiết hành vi hiển thị bảng đối soát 3 ảnh (ảnh hồ sơ gốc, ảnh vào thi, ảnh trong lúc thi), lightbox bounding box từ YOLOv8 và dòng thời gian vi phạm; công cụ chấm điểm tự luận kèm nhận xét từng câu và xuất bảng điểm Excel, PDF, báo cáo CSV.
+\end{itemize}
+
+\subsection{Phân hệ Sinh viên (Student) và quy trình thi trực tuyến}
+Sinh viên được trải nghiệm giao diện thi tập trung, chống gian lận nhưng vẫn thân thiện khi gặp sự cố mạng:
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt]
+    \item \textbf{Đăng ký và Xác thực Face ID:} Hướng dẫn chụp 3 góc mặt và quét tự động (Zero-Click) trước khi vào thi; bắt buộc sinh viên phải có Face ID mới được tạo lượt thi mới.
+    \item \textbf{Phòng thi an toàn:} Tích hợp middleware \texttt{CheckActiveExam} giữ sinh viên ở phiên thi đang làm dở; cung cấp máy tính khoa học và hộp ghi chú an toàn; tự động lưu từng câu trả lời và đồng bộ lại toàn bộ đáp án cùng log vi phạm từ LocalStorage khi kết nối mạng khôi phục (\texttt{syncOffline}).
+    \item \textbf{Công bố kết quả:} Tự động chấm câu trắc nghiệm ngay khi nộp bài; hiển thị trạng thái chờ chấm nếu bài có phần tự luận; tôn trọng cờ \texttt{allow\_view\_score} và \texttt{allow\_review}.
+\end{itemize}
+
+\subsection{Dịch vụ AI Proctoring và cơ chế bảo mật dữ liệu}
+Tất cả 5 nhóm route truyền phát ảnh trong \texttt{SecureMediaController} (\texttt{snapshot}, \texttt{verification}, \texttt{face}, \texttt{avatar}, \texttt{log}) đều kiểm tra quyền sở hữu và vai trò trước khi gọi \texttt{SecureMediaService::getDecrypted()} giải mã tệp \texttt{.enc} trong RAM. Phía AI Service hỗ trợ tự động nhận diện NVIDIA CUDA GPU (nếu có) hoặc tự chuyển về CPU, đồng thời loại bỏ hoàn toàn tác vụ YOLO nặng khỏi máy chủ bằng cách dùng kết quả phát hiện vật thể từ trình duyệt thí sinh.
+
+\section{Kết quả kiểm thử chức năng}
+Hệ thống được kiểm chứng bằng bộ kiểm thử tích hợp (Feature Tests) viết trên PHPUnit tại thư mục \texttt{tests/Feature/} với tổng cộng 40 ca kiểm thử thuộc 7 tệp kiểm thử nghiệp vụ như thống kê ở Bảng~\ref{tab:feature_tests}.
+
+\begin{table}[htbp]
+    \caption{Thống kê các nhóm kịch bản kiểm thử tích hợp trong mã nguồn}
+    \label{tab:feature_tests}
+    \centering
+    \begin{tabular}{@{}p{6.6cm}p{1.6cm}p{6.8cm}@{}}
+        \toprule
+        \textbf{Tệp kiểm thử} & \textbf{Số test} & \textbf{Phạm vi nghiệp vụ được kiểm chứng} \\
+        \midrule
+        {\fontsize{11.5pt}{14pt}\selectfont\texttt{AdminUserManagementTest.php}} & 2 & Phân quyền tạo SV/GV, chặn tạo Admin, sửa và xóa tài khoản \\
+        {\fontsize{11.5pt}{14pt}\selectfont\texttt{AdminClassEnrollmentTest.php}} & 2 & Giao diện lớp học, ghi danh và xóa SV có kiểm tra sĩ số, vai trò \\
+        {\fontsize{11.5pt}{14pt}\selectfont\texttt{DocumentManagementTest.php}} & 16 & Phân quyền \texttt{DocumentPolicy}, upload PDF/DOCX/ZIP, chặn tệp \texttt{.exe}/quá cỡ, tải và xem PDF inline \\
+        {\fontsize{11.5pt}{14pt}\selectfont\texttt{TeacherExamAndCategoryTest.php}} & 7 & Quản lý danh mục, ngân hàng câu hỏi, cấu hình Anti-Cheat, lưu bài real-time và đồng bộ Offline \\
+        {\fontsize{11.5pt}{14pt}\selectfont\texttt{ExamNewFeaturesTest.php}} & 7 & Lọc học kỳ, ẩn/hiện điểm (\texttt{allow\_view\_score}), giao đề SOLE, bài thi tự luận, xem lại bài và sắp xếp bảng kết quả \\
+        {\fontsize{11.5pt}{14pt}\selectfont\texttt{ExamProctorRealtimeTest.php}} & 3 & Nhận diện điện thoại từ Client YOLOv8, quay đầu quá 10 giây và phát hiện nhiều người trong khung hình \\
+        {\fontsize{11.5pt}{14pt}\selectfont\texttt{TeacherReportTest.php}} & 1 & Bảng điều khiển báo cáo thống kê và xuất dữ liệu CSV \\
+        \midrule
+        \textbf{Tổng cộng} & \textbf{38*} & \textit{*Cộng thêm 2 kiểm thử mẫu mặc định (\texttt{ExampleTest}) thành 40 ca kiểm thử} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Thảo luận: Ưu điểm và hạn chế}
+
+\subsection{Ưu điểm đạt được}
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt]
+    \item \textbf{Tối ưu chi phí hạ tầng máy chủ:} Nhờ chuyển MediaPipe Face Mesh và YOLOv8n về trình duyệt thí sinh, máy chủ chỉ tập trung vào InsightFace ArcFace cho ảnh chụp định kỳ và bước vào thi, giúp mở rộng số lượng thí sinh đồng thời tốt hơn.
+    \item \textbf{Độ tin cậy và tính minh bạch cao:} Việc kết hợp đối soát kép giữa ảnh hồ sơ 3 góc và ảnh lúc mới vào phòng thi giúp giảm báo động giả do thay đổi ánh sáng phòng thi, đồng thời vẫn lưu trữ đầy đủ bằng chứng (ảnh, bounding box, timeline) cho giảng viên hậu kiểm.
+    \item \textbf{An toàn dữ liệu sinh trắc học:} Dữ liệu ảnh được mã hóa AES-256-CBC ở trạng thái nghỉ và không bao giờ giải mã ra tệp tạm trên ổ đĩa.
+    \item \textbf{Nghiệp vụ đào tạo hoàn chỉnh:} Đáp ứng từ cấu trúc Khoa -- Bộ môn -- Học kỳ -- Lớp học phần đến phân bổ đề SOLE và chấm tự luận.
+\end{itemize}
+
+\subsection{Hạn chế còn tồn tại}
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt]
+    \item Hiệu năng chạy YOLOv8n trên trình duyệt phụ thuộc vào cấu hình máy tính cá nhân của thí sinh (WebGL/WASM); trên thiết bị quá yếu có thể làm giảm tốc độ khung hình.
+    \item Hiện tại cơ chế cập nhật Live Monitor dùng AJAX Polling chu kỳ 5 giây thay vì WebSocket hai chiều thực sự; chưa có tính năng khóa cưỡng bức hoàn toàn ở mức hệ điều hành như các trình duyệt chuyên dụng (Safe Exam Browser).
+    \item Bộ nhận diện YOLOv8n sử dụng trọng số pretrained COCO nên chưa nhận diện được các thiết bị gian lận siêu nhỏ hoặc tai nghe ngụy trang chuyên dụng.
+\end{itemize}
+
+% ==============================================================================
+% CHƯƠNG 4: KẾT LUẬN VÀ ĐỀ XUẤT (KIẾN NGHỊ)
+% ==============================================================================
+\chapter{KẾT LUẬN VÀ ĐỀ XUẤT (KIẾN NGHỊ)}
+
+\section{Kết luận}
+Đồ án \textit{``\TenDeTai''} đã hoàn thành đúng theo mục tiêu và phạm vi đề ra. Hệ thống kết hợp hài hòa giữa kiến trúc ứng dụng Web hiện đại trên nền tảng Laravel 12 và năng lực thị giác máy tính đa tầng (InsightFace ArcFace 512D, RetinaFace, MediaPipe Face Mesh, YOLOv8n ONNX Runtime Web). Các chức năng trọng tâm từ quản trị học vụ, ngân hàng câu hỏi, phân bổ đề SOLE, làm bài trực tuyến hỗ trợ đồng bộ Offline, chấm điểm tự động và tự luận cho đến giám sát gian lận theo thời gian thực và mã hóa AES-256-CBC đều đã được hiện thực hóa đầy đủ, chặt chẽ và kiểm chứng thông qua mã nguồn cùng các ca kiểm thử tích hợp.
+
+\section{Đề xuất và hướng phát triển}
+Để hệ thống ngày càng hoàn thiện và sẵn sàng triển khai ở quy mô lớn trong thực tiễn đào tạo, có thể phát triển thêm một số hướng sau:
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt]
+    \item \textbf{Nâng cấp giao tiếp thời gian thực bằng WebSocket (Laravel Reverb):} Thay thế cơ chế Polling 5 giây trong Live Monitor để đẩy cảnh báo vi phạm tức thì và hỗ trợ giảng viên gửi nhắc nhở trực tiếp tới màn hình thí sinh.
+    \item \textbf{Bổ sung phân tích âm thanh (Audio Proctoring):} Kết hợp phát hiện tiếng nói nhiều người hoặc âm thanh bất thường từ micro nhằm tăng cường khả năng phát hiện gian lận khi người hỗ trợ đứng ngoài góc quay camera.
+    \item \textbf{Phát hiện giả mạo khuôn mặt (Face Anti-Spoofing / Liveness Detection):} Yêu cầu thí sinh thực hiện cử động ngẫu nhiên (chớp mắt, quay nhẹ đầu) khi xác thực để chống giả mạo bằng ảnh tĩnh hoặc video phát lại trên màn hình điện thoại.
+    \item \textbf{Huấn luyện tinh chỉnh mô hình phát hiện vật thể chuyên biệt:} Tinh chỉnh YOLOv8 trên bộ dữ liệu ảnh phòng thi thực tế nhằm nhận diện chính xác hơn tài liệu viết tay, đồng hồ thông minh và các thiết bị hỗ trợ gian lận khác.
+\end{itemize}
+
+% ==============================================================================
+% TÀI LIỆU THAM KHẢO (Chuẩn hệ thống Vancouver mục 1.3.3)
+% ==============================================================================
+\newpage
+\begin{thebibliography}{99}
+
+\bibitem{proctoring_survey}
+Nigam A., Pasricha R., Singh T., Churi P. (2021), A Systematic Review on AI-Based Proctoring Systems: Past, Present and Future, \textit{Education and Information Technologies}, 26(5), tr. 6421-6445.
+
+\bibitem{insightface_arcface}
+Deng J., Guo J., Xue N., Zafeiriou S. (2019), ArcFace: Additive Angular Margin Loss for Deep Face Recognition, \textit{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, Long Beach, CA, tr. 4690-4699.
+
+\bibitem{retinaface}
+Deng J., Guo J., Ververas E., Kotsia I., Zafeiriou S. (2020), RetinaFace: Single-Shot Multi-Level Face Localisation in the Wild, \textit{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, Seattle, WA, tr. 5203-5212.
+
+\bibitem{mediapipe_facemesh}
+Lugaresi C., Tang J., Nash H., McClanahan C., Uboweja E., Hays M., Zhang F., Chang C.L., Yong M.G., Lee J., Chang W.T., Hua W., Georg M., Grundmann M. (2019), MediaPipe: A Framework for Building Perception Pipelines, \textit{arXiv preprint arXiv:1906.08172}.
+
+\bibitem{yolov8_ultralytics}
+Jocher G., Chaurasia A., Qiu J. (2023), \textit{Ultralytics YOLOv8}, <https://github.com/ultralytics/ultralytics>, truy cập ngày 01/12/2026.
+
+\bibitem{onnxruntime_web}
+Microsoft Corporation (2024), \textit{ONNX Runtime Web: Run ONNX Models in the Browser via WebGL and WebAssembly}, <https://onnxruntime.ai/docs/tutorials/web/>, truy cập ngày 01/12/2026.
+
+\bibitem{laravel_docs}
+Otwell T. (2025), \textit{Laravel 12 Documentation: Architecture Concepts, Eloquent ORM and Encryption}, <https://laravel.com/docs/12.x>, truy cập ngày 01/12/2026.
+
+\end{thebibliography}
+
+% ==============================================================================
+% PHỤ LỤC (Đánh số trang bằng chữ số La Mã theo mục 1.2.1.3)
+% ==============================================================================
+\newpage
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+\chapter*{PHỤ LỤC}
+\addcontentsline{toc}{chapter}{PHỤ LỤC}
+
+\section*{PHỤ LỤC A: HƯỚNG DẪN CÀI ĐẶT VÀ VẬN HÀNH HỆ THỐNG}
+Để vận hành đầy đủ hệ thống EYE-EXAM trong môi trường phát triển cục bộ, thực hiện tuần tự các bước sau (theo tệp \texttt{README.md} của đồ án):
+\begin{enumerate}[leftmargin=1.5cm, itemsep=3pt]
+    \item Cài đặt thư viện PHP bằng Composer: \texttt{composer install}.
+    \item Cài đặt thư viện giao diện JavaScript: \texttt{npm install}.
+    \item Cài đặt thư viện dịch vụ AI Python: \texttt{pip install -r ai\_service/requirements.txt}.
+    \item Thiết lập tệp cấu hình môi trường \texttt{.env} (kết nối cơ sở dữ liệu và biến \texttt{AI\_SERVICE\_URL=http://127.0.0.1:5001}), tạo khóa bảo mật \texttt{php artisan key:generate}, chạy \texttt{php artisan migrate:fresh --seed}.
+    \item Khởi động đồng thời 3 tiến trình:
+    \begin{itemize}[leftmargin=1.0cm]
+        \item Dịch vụ AI Proctoring: \texttt{python ai\_service/app.py} (cổng 5001).
+        \item Máy chủ Web Laravel: \texttt{php artisan serve} (cổng 8000).
+        \item Máy chủ biên dịch tài nguyên Vite: \texttt{npm run dev}.
+    \end{itemize}
+\end{enumerate}
+
+\section*{PHỤ LỤC B: TỔNG HỢP CÁC API VÀ NHÓM ROUTE CHÍNH}
+Các nhóm định tuyến chính trong tệp \texttt{routes/web.php} của đồ án bao gồm:
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt]
+    \item \textbf{Xác thực chung:} \texttt{/dang-nhap}, \texttt{/dang-xuat}, \texttt{/secure-media/\{snapshot|verification|face|avatar|log\}/...}.
+    \item \textbf{Phân hệ Admin (\texttt{/admin/*}):} \texttt{/tong-quan}, \texttt{/users}, \texttt{/khoa}, \texttt{/bo-mon}, \texttt{/hoc-ky}, \texttt{/mon-hoc}, \texttt{/lop-hoc}, \texttt{/khoa-hoc}, \texttt{/de-thi}.
+    \item \textbf{Phân hệ Giảng viên (\texttt{/giang-vien/*}):} \texttt{/tong-quan}, \texttt{/danh-muc-mon-hoc}, \texttt{/cau-hoi}, \texttt{/de-thi}, \texttt{/giao-de-thi}, \texttt{/lop-hoc}, \texttt{/khoa-hoc-cua-toi}, \texttt{/bao-cao-thong-ke}.
+    \item \textbf{Phân hệ Sinh viên (\texttt{/sinh-vien/*}):} \texttt{/tong-quan}, \texttt{/dang-ky-khuon-mat}, \texttt{/ky-thi-cua-toi}, \texttt{/de-thi/\{exam\}/lam-bai}, \texttt{/attempt/\{attempt\}/save-answer}, \texttt{/attempt/\{attempt\}/sync-offline}, \texttt{/attempt/\{attempt\}/proctor-snapshot}, \texttt{/lop-hoc-cua-toi}, \texttt{/thong-tin}.
+\end{itemize}
+
+\section*{PHỤ LỤC C: TÀI LIỆU SƠ ĐỒ KỸ THUẬT ĐI KÈM}
+Toàn bộ các sơ đồ thiết kế hệ thống chi tiết ở định dạng Draw.io được lưu tại thư mục \texttt{diagrams/} gồm:
+\begin{itemize}[leftmargin=1.5cm, itemsep=2pt]
+    \item \texttt{erd-eye-exam.drawio}: Sơ đồ thực thể liên kết đầy đủ 24 bảng nghiệp vụ và 48 liên kết khóa ngoại.
+    \item \texttt{use-case-eye-exam.drawio}: Sơ đồ Use Case tổng quan và chi tiết theo 4 trang (Tổng quan, Admin, Giảng viên, Sinh viên \& AI Proctoring).
+    \item \texttt{dfd-eye-exam.drawio}: Sơ đồ luồng dữ liệu phân rã đầy đủ 3 mức (Mức 0, Mức 1 và 2 trang Mức 2).
+\end{itemize}
+
+\end{document}

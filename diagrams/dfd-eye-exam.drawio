@@ -1,0 +1,635 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-09T14:00:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="dfd_l0" name="1. DFD Mức 0 - Ngữ cảnh">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1650" pageHeight="1020" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="dfd_l0_v_11" value="SƠ ĐỒ LUỒNG DỮ LIỆU MỨC 0 (CONTEXT DIAGRAM) — HỆ THỐNG EYE-EXAM" style="text;html=1;strokeColor=none;fillColor=#f1f5f9;align=center;fontSize=17;fontStyle=1;fontColor=#0f172a;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1570" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l0_v_12" value="Quản trị viên
+(Admin)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="90" y="180" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l0_v_13" value="Giảng viên
+(Teacher)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="90" y="700" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l0_v_14" value="Sinh viên
+(Student)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="180" width="200" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l0_v_15" value="Dịch vụ AI Proctoring
+(Python Flask - Port 5001
+InsightFace ArcFace 512D)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1330" y="700" width="240" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l0_v_16" value="0.
+HỆ THỐNG THI TRỰC TUYẾN &amp;
+GIÁM SÁT CHỐNG GIAN LẬN AI
+(EYE-EXAM)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#2563eb;strokeWidth=2.5;fontStyle=1;fontSize=14;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="635" y="395" width="380" height="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l0_e_17" value="Tài khoản, Avatar, Lệnh Reset Face ID,
+Khoa/Bộ môn/Học kỳ/Môn học/Khóa học/Lớp,
+DS ghi danh &amp; Import Excel sinh viên" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l0_v_12" target="dfd_l0_v_16">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="205"/>
+              <mxPoint x="430" y="425"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dfd_l0_e_18" value="Dashboard quản trị, DS lớp &amp; sinh viên,
+Live Monitor toàn hệ thống, Ảnh Face ID giải mã" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l0_v_16" target="dfd_l0_v_12">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="375" y="470"/>
+              <mxPoint x="375" y="245"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dfd_l0_e_19" value="Danh mục &amp; Ngân hàng câu hỏi, Cấu hình đề thi,
+Giao đề theo lớp/SOLE, Tài liệu học tập,
+Điểm &amp; nhận xét chấm tự luận" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l0_v_13" target="dfd_l0_v_16">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="375" y="720"/>
+              <mxPoint x="375" y="515"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dfd_l0_e_20" value="Live Monitor (5s), Timeline vi phạm &amp; Ảnh đối soát,
+Bảng kết quả, Báo cáo thống kê, File Excel/PDF/CSV" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l0_v_16" target="dfd_l0_v_13">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="445" y="545"/>
+              <mxPoint x="445" y="755"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dfd_l0_e_21" value="Thông tin đăng nhập, Ảnh Face ID 3 góc,
+Mã đề &amp; Ảnh xác thực mặt, Bài làm &amp; Sync Offline,
+Snapshot webcam + Log MediaPipe/YOLOv8/Anti-Cheat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l0_v_14" target="dfd_l0_v_16">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1190" y="205"/>
+              <mxPoint x="1190" y="425"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dfd_l0_e_22" value="Đề thi &amp; Tài liệu học tập, Kết quả xác thực Face ID,
+Cảnh báo vi phạm, Điểm số &amp; Xem lại bài thi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l0_v_16" target="dfd_l0_v_14">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1245" y="470"/>
+              <mxPoint x="1245" y="245"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dfd_l0_e_23" value="Ảnh Base64 (đăng ký / xác thực / giám sát),
+Enrolled embedding 512D, Ảnh đối chiếu, Detections client" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l0_v_16" target="dfd_l0_v_15">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1180" y="520"/>
+              <mxPoint x="1180" y="725"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dfd_l0_e_24" value="Vector ArcFace 512D, % Tương đồng, BBox,
+Trạng thái khớp mặt &amp; Vi phạm gaze/blur/khoảng cách" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l0_v_15" target="dfd_l0_v_16">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1110" y="765"/>
+              <mxPoint x="1110" y="550"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="dfd_l1" name="2. DFD Mức 1 - Toàn hệ thống">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2500" pageHeight="1800" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="dfd_l1_v_11" value="SƠ ĐỒ LUỒNG DỮ LIỆU MỨC 1 (LEVEL 1 DFD) — TOÀN BỘ HỆ THỐNG EYE-EXAM" style="text;html=1;strokeColor=none;fillColor=#f1f5f9;align=center;fontSize=17;fontStyle=1;fontColor=#0f172a;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="2420" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_12" value="Quản trị viên
+(Admin)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="60" y="260" width="180" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_13" value="Giảng viên
+(Teacher)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="60" y="960" width="180" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_14" value="Sinh viên
+(Student)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="2250" y="520" width="180" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_15" value="Dịch vụ AI Proctoring
+(Flask / InsightFace ArcFace)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="2230" y="1140" width="210" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_16" value="1.0
+Xác thực, Phân quyền &amp;
+Quản lý Tài khoản / Face ID" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#dbeafe;strokeColor=#2563eb;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="420" y="130" width="255" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_17" value="2.0
+Quản lý Tổ chức Đào tạo,
+Lớp học phần &amp; Ghi danh" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#dbeafe;strokeColor=#2563eb;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="420" y="340" width="255" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_18" value="3.0
+Quản lý Câu hỏi, Đề thi,
+Giao đề SOLE &amp; Tài liệu" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="420" y="620" width="255" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_19" value="4.0
+Tổ chức Thi, Xác thực vào phòng,
+Làm bài &amp; Đồng bộ Offline" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#fef3c7;strokeColor=#d97706;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="410" width="270" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_20" value="5.0
+Giám sát Anti-Cheat &amp;
+AI Proctoring Thời gian thực" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#fee2e2;strokeColor=#dc2626;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="940" width="270" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_21" value="6.0
+Chấm điểm (Tự động / Tự luận)
+&amp; Xem lại bài thi" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#fef3c7;strokeColor=#d97706;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="670" width="270" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_22" value="7.0
+Live Monitor, Báo cáo Thống kê,
+Xuất File &amp; Stream Ảnh RAM" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#e0e7ff;strokeColor=#4f46e5;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="420" y="1280" width="265" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_23" value="D1 | users (Tài khoản, Avatar, Face Embedding 512D)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="830" y="140" width="310" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_24" value="D2 | academic_structure (Khoa, BM, HK, Môn, Khóa, Lớp)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="830" y="350" width="320" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_25" value="D3 | question_bank (categories, questions, answers)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="830" y="560" width="310" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_26" value="D4 | exams_assignments (exams, exam_questions, assignments)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="830" y="675" width="330" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_27" value="D5 | documents (document_categories, documents)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="830" y="800" width="310" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_28" value="D6 | exam_results (exam_attempts, exam_answers)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1720" y="600" width="310" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_29" value="D7 | proctoring_logs (snapshots, anti_cheat_logs)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1720" y="1080" width="310" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_v_30" value="D8 | private_storage (Ảnh AES-256 .enc &amp; Tài liệu)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="830" y="1460" width="320" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_31" value="Tạo/Sửa User, Avatar, Reset Face ID" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_12" target="dfd_l1_v_16">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_32" value="Khoa, Bộ môn, Học kỳ, Môn, Lớp, Import Excel" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_12" target="dfd_l1_v_17">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_33" value="Xem Live Monitor toàn hệ thống / Ảnh Face ID" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_12" target="dfd_l1_v_22">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_34" value="Câu hỏi, Đề thi, Phân bổ SOLE, Tài liệu" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_13" target="dfd_l1_v_18">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_35" value="Điểm &amp; Nhận xét tự luận" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_13" target="dfd_l1_v_21">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_36" value="Yêu cầu Live Monitor, Hành vi, Báo cáo, Xuất File" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_13" target="dfd_l1_v_22">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_37" value="Live Monitor, So sánh 3 ảnh, Excel/PDF/CSV" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_22" target="dfd_l1_v_13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_38" value="Đăng nhập, Ảnh Face ID 3 góc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_14" target="dfd_l1_v_16">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_39" value="Mã đề, Ảnh vào thi, Đáp án / Sync Offline" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_14" target="dfd_l1_v_19">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_40" value="Đề thi, Trạng thái xác thực" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_19" target="dfd_l1_v_14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_41" value="Điểm &amp; Xem lại bài thi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_21" target="dfd_l1_v_14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_42" value="Snapshot webcam, MediaPipe/YOLOv8, Anti-Cheat DOM" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_14" target="dfd_l1_v_20">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_43" value="Cảnh báo vi phạm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_20" target="dfd_l1_v_14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_44" value="Danh sách bài thi &amp; Tài liệu học tập" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_18" target="dfd_l1_v_14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_45" value="3 ảnh Face ID -&gt; extract-embedding" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_16" target="dfd_l1_v_15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_46" value="Ảnh vào thi -&gt; verify (&gt;= 65%)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_19" target="dfd_l1_v_15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_47" value="Snapshot + Detections -&gt; proctor/analyze" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_20" target="dfd_l1_v_15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_48" value="Tỷ lệ khớp, vi phạm gaze/blur/khoảng cách" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_15" target="dfd_l1_v_20">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_49" value="Lưu/Đọc User &amp; Vector 512D" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_16" target="dfd_l1_v_23">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_50" value="Lưu ảnh Face ID / Avatar mã hóa .enc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_16" target="dfd_l1_v_30">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_51" value="Lưu/Đọc Khoa, BM, HK, Môn, Lớp, SV" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_17" target="dfd_l1_v_24">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_52" value="Lấy DS Giảng viên / Sinh viên" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_17" target="dfd_l1_v_23">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_53" value="Lưu/Đọc Danh mục &amp; Câu hỏi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_18" target="dfd_l1_v_25">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_54" value="Lưu/Đọc Đề thi &amp; Phân bổ giao đề" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_18" target="dfd_l1_v_26">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_55" value="Lưu/Đọc Danh mục &amp; Tài liệu" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_18" target="dfd_l1_v_27">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_56" value="Lưu file tài liệu tải lên" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_18" target="dfd_l1_v_30">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_57" value="Nội dung câu hỏi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_25" target="dfd_l1_v_19">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_58" value="Thông tin đề thi &amp; quyền vào thi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_26" target="dfd_l1_v_19">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_59" value="Face embedding 512D" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_23" target="dfd_l1_v_19">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_60" value="Ghi nhận lượt thi &amp; câu trả lời" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_19" target="dfd_l1_v_28">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_61" value="Lưu ảnh xác thực vào thi .enc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_19" target="dfd_l1_v_30">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_62" value="Đáp án đúng &amp; Điểm câu hỏi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_25" target="dfd_l1_v_21">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_63" value="Cập nhật điểm, trạng thái chấm, nhận xét" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_21" target="dfd_l1_v_28">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_64" value="Lưu Snapshot &amp; AntiCheatLog" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_20" target="dfd_l1_v_29">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_65" value="Cập nhật cheat_warnings / out_of_screen_time" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_20" target="dfd_l1_v_28">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_66" value="Lưu ảnh snapshot phòng thi .enc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_20" target="dfd_l1_v_30">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_67" value="Dữ liệu điểm &amp; lượt thi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_28" target="dfd_l1_v_22">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_68" value="Dữ liệu log vi phạm &amp; snapshot" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_29" target="dfd_l1_v_22">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l1_e_69" value="Đọc &amp; Giải mã AES-256 trên RAM" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l1_v_30" target="dfd_l1_v_22">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="dfd_l2_admin_teacher" name="3. DFD Mức 2 - Đào tạo &amp; Đề thi">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2300" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="dfd_l2_admin_teacher_v_11" value="SƠ ĐỒ LUỒNG DỮ LIỆU MỨC 2 — PHÂN RÃ QUẢN LÝ ĐÀO TẠO, CÂU HỎI, ĐỀ THI &amp; TÀI LIỆU (2.0 &amp; 3.0)" style="text;html=1;strokeColor=none;fillColor=#f1f5f9;align=center;fontSize=17;fontStyle=1;fontColor=#0f172a;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="2220" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_v_12" value="Quản trị viên
+(Admin)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="60" y="260" width="180" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_v_13" value="Giảng viên
+(Teacher)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="60" y="960" width="180" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_v_14" value="Sinh viên
+(Student)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="2040" y="960" width="180" height="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_v_15" value="2.1
+Quản lý Khoa, Bộ môn,
+Học kỳ &amp; Môn học" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#dbeafe;strokeColor=#2563eb;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="420" y="120" width="240" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_v_16" value="2.2
+Quản lý Lớp học phần &amp;
+Phân công Giảng viên" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#dbeafe;strokeColor=#2563eb;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="420" y="280" width="240" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_v_17" value="2.3
+Ghi danh &amp; Import Excel
+Sinh viên vào lớp" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#dbeafe;strokeColor=#2563eb;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="420" y="440" width="240" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_v_18" value="3.1
+Quản lý Danh mục &amp;
+Ngân hàng Câu hỏi" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="420" y="660" width="240" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_v_19" value="3.2
+Tạo Đề thi &amp; Cấu hình
+Anti-Cheat / Camera AI" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="420" y="840" width="240" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_v_20" value="3.3
+Giao Đề thi theo Lớp &amp;
+Xoay vòng SOLE (1-2-3-4)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="420" y="1020" width="240" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_v_21" value="3.4
+Quản lý Danh mục &amp;
+Tài liệu học tập" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#e1d5e7;strokeColor=#9333ea;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="420" y="1200" width="240" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_v_22" value="D1 | users (GV, SV)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="140" width="280" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_v_23" value="D2 | academic_structure (Khoa, BM, HK, Môn, Lớp)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="320" width="320" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_v_24" value="D3 | question_bank (categories, questions, answers)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="680" width="320" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_v_25" value="D4 | exams_assignments (exams, exam_questions, assignments)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="920" width="340" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_v_26" value="D5 | documents (document_categories, documents)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1060" y="1210" width="320" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_v_27" value="D8 | private_storage (File tài liệu tải lên)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="1210" width="290" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_28" value="Thông tin Khoa/BM/HK/Môn &amp; GV đạt chuẩn" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_12" target="dfd_l2_admin_teacher_v_15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_29" value="Thông tin Lớp, Phòng, Sĩ số, GV" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_12" target="dfd_l2_admin_teacher_v_16">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_30" value="DS sinh viên / File Excel" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_12" target="dfd_l2_admin_teacher_v_17">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_31" value="Lưu faculties, departments, semesters, subjects" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_15" target="dfd_l2_admin_teacher_v_23">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_32" value="Đọc DS giảng viên" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_15" target="dfd_l2_admin_teacher_v_22">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_33" value="Lưu classes, class_subject_teacher" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_16" target="dfd_l2_admin_teacher_v_23">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_34" value="Kiểm tra/Đối chiếu mã sinh viên" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_17" target="dfd_l2_admin_teacher_v_22">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_35" value="Lưu class_students" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_17" target="dfd_l2_admin_teacher_v_23">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_36" value="Danh mục, Nội dung câu hỏi, Đáp án, Giải thích" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_13" target="dfd_l2_admin_teacher_v_18">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_37" value="Thông số đề, Câu hỏi chọn, Bật/Tắt Anti-Cheat &amp; AI" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_13" target="dfd_l2_admin_teacher_v_19">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_38" value="Chọn lớp, DS sinh viên, Kiểu chia All / SOLE" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_13" target="dfd_l2_admin_teacher_v_20">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_39" value="Danh mục, File tài liệu (PDF/DOCX/ZIP)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_13" target="dfd_l2_admin_teacher_v_21">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_40" value="Lưu categories, questions, answers" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_18" target="dfd_l2_admin_teacher_v_24">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_41" value="Chọn câu hỏi đưa vào đề thi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_24" target="dfd_l2_admin_teacher_v_19">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_42" value="Lưu exams &amp; exam_questions" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_19" target="dfd_l2_admin_teacher_v_25">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_43" value="DS lớp &amp; sinh viên thuộc lớp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_23" target="dfd_l2_admin_teacher_v_20">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_44" value="Lưu exam_assignments (chia xoay vòng SOLE)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_20" target="dfd_l2_admin_teacher_v_25">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_45" value="Lưu metadata tài liệu &amp; danh mục" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_21" target="dfd_l2_admin_teacher_v_26">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_46" value="Lưu file tài liệu lên storage" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_21" target="dfd_l2_admin_teacher_v_27">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_47" value="Hiển thị danh sách kỳ thi được giao" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_25" target="dfd_l2_admin_teacher_v_14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_admin_teacher_e_48" value="Danh sách &amp; đường dẫn tải tài liệu lớp học" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_admin_teacher_v_26" target="dfd_l2_admin_teacher_v_14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="dfd_l2_exam_ai" name="4. DFD Mức 2 - Thi, Chấm &amp; AI Proctoring">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2350" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="dfd_l2_exam_ai_v_11" value="SƠ ĐỒ LUỒNG DỮ LIỆU MỨC 2 — QUY TRÌNH THI TRỰC TUYẾN, CHẤM THI &amp; GIÁM SÁT AI PROCTORING (4.0, 5.0, 6.0, 7.0)" style="text;html=1;strokeColor=none;fillColor=#f1f5f9;align=center;fontSize=17;fontStyle=1;fontColor=#0f172a;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="2270" height="42" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_v_12" value="Sinh viên
+(Trình duyệt + Webcam)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="60" y="470" width="190" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_v_13" value="Giảng viên / Admin
+(Giám sát &amp; Chấm thi)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="60" y="1220" width="190" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_v_14" value="AI Proctoring Microservice
+(Flask Port 5001
+InsightFace ArcFace 512D)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;fontStyle=1;fontSize=12;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="2060" y="520" width="230" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_v_15" value="4.1
+Đăng ký Face ID 3 góc
+(Trích xuất 512D &amp; Mã hóa)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#dbeafe;strokeColor=#2563eb;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="440" y="110" width="250" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_v_16" value="4.2
+Xác thực khuôn mặt
+trước giờ thi (&gt;= 65%)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#fef3c7;strokeColor=#d97706;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="440" y="310" width="250" height="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_v_17" value="4.3
+Làm bài, Auto-Save,
+Sync Offline &amp; Rời/Nộp bài" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#fef3c7;strokeColor=#d97706;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="440" y="520" width="250" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_v_18" value="5.1
+Client Edge Vision &amp; Anti-Cheat
+(MediaPipe, YOLOv8n, DOM)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#fee2e2;strokeColor=#dc2626;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="440" y="740" width="265" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_v_19" value="5.2
+Phân tích Snapshot &amp;
+Ghi nhận Vi phạm AI Proctoring" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#fee2e2;strokeColor=#dc2626;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="620" width="270" height="95" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_v_20" value="6.1
+Chấm tự động Trắc nghiệm &amp;
+Chấm Tự luận Giảng viên" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="440" y="970" width="265" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_v_21" value="7.1
+Live Monitor (5s), Hậu kiểm
+&amp; Xuất Excel / PDF / CSV" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#e0e7ff;strokeColor=#4f46e5;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="440" y="1210" width="265" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_v_22" value="7.2
+SecureMediaController
+(Kiểm tra quyền &amp; Giải mã RAM)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=18;fillColor=#e0e7ff;strokeColor=#4f46e5;strokeWidth=1.8;fontStyle=1;fontSize=11.5;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="1210" width="270" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_v_23" value="D1 | users (face_embedding 512D, face_images)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="130" width="320" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_v_24" value="D4 | exams &amp; questions (Cấu hình, Câu hỏi, Đáp án)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="330" width="330" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_v_25" value="D6 | exam_attempts &amp; exam_answers" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="560" width="290" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_v_26" value="D7 | exam_proctor_snapshots &amp; anti_cheat_logs" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="840" width="310" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_v_27" value="D8 | storage/app/private (.enc AES-256-CBC)" style="shape=partialRectangle;whiteSpace=wrap;html=1;top=1;bottom=1;left=1;right=0;fillColor=#fefce8;strokeColor=#ca8a04;strokeWidth=1.5;align=left;spacingLeft=10;fontStyle=1;fontSize=11;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="1560" y="1230" width="310" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_28" value="3 ảnh (chính diện, trái, phải)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_12" target="dfd_l2_exam_ai_v_15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_29" value="Ảnh webcam vào thi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_12" target="dfd_l2_exam_ai_v_16">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_30" value="Câu trả lời / Dữ liệu LocalStorage Offline" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_12" target="dfd_l2_exam_ai_v_17">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_31" value="Video WebRTC + Sự kiện tab/fullscreen/copy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_12" target="dfd_l2_exam_ai_v_18">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_32" value="POST /api/face/extract-embedding" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_15" target="dfd_l2_exam_ai_v_14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_33" value="Vector ArcFace 512D trung bình" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_14" target="dfd_l2_exam_ai_v_15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_34" value="Lưu face_embedding &amp; face_images" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_15" target="dfd_l2_exam_ai_v_23">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_35" value="Mã hóa AES-256 lưu faces/{id}/*.enc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_15" target="dfd_l2_exam_ai_v_27">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_36" value="Đọc enrolled_embedding &amp; ảnh gốc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_23" target="dfd_l2_exam_ai_v_16">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_37" value="POST /api/face/verify (tâm, mờ, yaw/pitch, khớp)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_16" target="dfd_l2_exam_ai_v_14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_38" value="matched, similarity (%)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_14" target="dfd_l2_exam_ai_v_16">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_39" value="Tạo exam_attempt (face_verified_at, token)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_16" target="dfd_l2_exam_ai_v_25">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_40" value="Lưu verification/*.enc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_16" target="dfd_l2_exam_ai_v_27">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_41" value="Danh sách câu hỏi &amp; cấu hình đề" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_24" target="dfd_l2_exam_ai_v_17">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_42" value="Lưu exam_answers, submitted_at" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_17" target="dfd_l2_exam_ai_v_25">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_43" value="Hiển thị đề thi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_17" target="dfd_l2_exam_ai_v_12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_44" value="Snapshot định kỳ/bất thường + YOLOv8 + face_count" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_18" target="dfd_l2_exam_ai_v_19">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_45" value="Ghi log tab_switch/fullscreen_exit/copy_paste" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_18" target="dfd_l2_exam_ai_v_26">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_46" value="POST /api/proctor/analyze (đối soát ArcFace kép)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_19" target="dfd_l2_exam_ai_v_14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_47" value="status, violations, face_similarity, gaze_info" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_14" target="dfd_l2_exam_ai_v_19">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_48" value="Lưu ExamProctorSnapshot &amp; AntiCheatLog" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_19" target="dfd_l2_exam_ai_v_26">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_49" value="Cập nhật cheat_warnings" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_19" target="dfd_l2_exam_ai_v_25">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_50" value="Lưu proctor/{attempt_id}/snap_*.enc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_19" target="dfd_l2_exam_ai_v_27">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_51" value="Bài làm trắc nghiệm &amp; tự luận" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_25" target="dfd_l2_exam_ai_v_20">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_52" value="Đáp án đúng &amp; điểm tối đa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_24" target="dfd_l2_exam_ai_v_20">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_53" value="Điểm &amp; nhận xét câu tự luận" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_13" target="dfd_l2_exam_ai_v_20">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_54" value="Cập nhật score_value, grading_status, graded_at" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_20" target="dfd_l2_exam_ai_v_25">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_55" value="Kết quả điểm &amp; xem lại bài thi" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_20" target="dfd_l2_exam_ai_v_12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_56" value="DS thí sinh đang thi / bảng điểm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_25" target="dfd_l2_exam_ai_v_21">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_57" value="Timeline vi phạm &amp; Bounding Box" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_26" target="dfd_l2_exam_ai_v_21">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_58" value="Live Monitor, Đối soát 3 ảnh, File Excel/PDF/CSV" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_21" target="dfd_l2_exam_ai_v_13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_59" value="GET /secure-media/{snapshot|verification|face|log}" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_13" target="dfd_l2_exam_ai_v_22">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_60" value="Đọc file .enc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_27" target="dfd_l2_exam_ai_v_22">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="dfd_l2_exam_ai_e_61" value="Stream ảnh JPEG giải mã trong RAM" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=classic;endFill=1;strokeWidth=1.4;strokeColor=#334155;fontSize=10;fontColor=#0f172a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dfd_l2_exam_ai_v_22" target="dfd_l2_exam_ai_v_13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
